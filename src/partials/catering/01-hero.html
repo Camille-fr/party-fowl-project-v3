@@ -1,0 +1,137 @@
+<!-- /src/partials/catering/01-hero.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Party Fowl — Catering Landing</title>
+  <meta
+    name="description"
+    content="Party Fowl Catering landing page for bold offices, private tables, and event drop-offs with precise service and serious flavor."
+  />
+  <link rel="stylesheet" href="../../styles/nonhome-global.css" />
+  <link rel="stylesheet" href="../../styles/non-home-pages.css" />
+  <link rel="stylesheet" href="../../styles/catering.css" />
+  <link rel="stylesheet" href="../../assets/css/shared/titles.css" />
+  <link rel="stylesheet" href="../../assets/css/shared/neon-title-wave.css" />
+  <link rel="stylesheet" href="../../assets/css/shared/buttons.css" />
+</head>
+<body class="catering-hero-body">
+  <section class="pf-catering-hero" aria-labelledby="cateringHeroTitle">
+    <div class="pf-catering-hero__grid">
+      <div class="pf-catering-hero__copy">
+        <h1 id="cateringHeroTitle" class="hero-title pf-title pf-title--hero pf-title-wrap pf-title--neon">
+          <span class="pf-title__line pf-title__line--primary neon-title-line" data-neon-line>Catering</span>
+          <span class="pf-title__line pf-title__line--secondary pf-catering-hero__tagline">Bring Bold Celebrate to the table</span>
+        </h1>
+        <p class="pf-catering-hero__lede">
+          Large trays, dedicated crews, and citywide delivery for offices, private tables, and pop-ups alike.
+          Lock in the heat, the stacking power, and the polished service so your event feels effortless from the first bite.
+        </p>
+        <div class="pf-catering-hero__nav" role="navigation" aria-label="Jump to catering slides">
+          <a
+            class="btn-pill btn-pill--compact pf-catering-hero__nav-btn"
+            title="Catering menu"
+            href="#catering-menu"
+            data-slide-target="menu"
+          >
+            Catering menu
+          </a>
+          <a
+            class="btn-pill btn-pill--compact pf-catering-hero__nav-btn"
+            title="Pickup catering"
+            href="#catering-pickup"
+            data-slide-target="pickup"
+          >
+            Pickup catering
+          </a>
+          <a
+            class="btn-pill btn-pill--compact pf-catering-hero__nav-btn"
+            title="Private event"
+            href="#catering-private-event"
+            data-slide-target="private-event"
+          >
+            Private event
+          </a>
+          <a
+            class="btn-pill btn-pill--compact pf-catering-hero__nav-btn"
+            title="Book a party"
+            href="#catering-book-party"
+            data-slide-target="book-party"
+          >
+            Book a party
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script>
+    (function () {
+      if (!window.parent || window.parent === window) return;
+
+      let parentDocument;
+      try {
+        parentDocument = window.parent.document;
+      } catch (error) {
+        return;
+      }
+      if (!parentDocument) return;
+
+      const pivotLinks = document.querySelectorAll('[data-slide-target]');
+      if (!pivotLinks.length) return;
+
+      const scrollToSlide = (target) => {
+        if (!target) return false;
+        try {
+          const selector = `[data-slide-id="catering-${target}"]`;
+          const targetSection = parentDocument.querySelector(selector);
+          if (!targetSection) return false;
+          targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          try {
+            window.parent.history.replaceState(null, '', `#catering-${target}`);
+          } catch (error) {
+            // ignore if history manipulation is restricted
+          }
+          return true;
+        } catch (error) {
+          return false;
+        }
+      };
+
+      pivotLinks.forEach((link) => {
+        link.addEventListener('click', (event) => {
+          const target = link.dataset.slideTarget;
+          if (!target) return;
+          if (scrollToSlide(target)) {
+            event.preventDefault();
+          }
+        });
+      });
+    })();
+  </script>
+  <script src="../../scripts/neon-title-wave.js" defer></script>
+  <script>
+    (function () {
+      if (!window.parent || window.parent === window) return;
+      const slideId = 'hero';
+      const targetOrigin =
+        window.location.origin || `${window.location.protocol}//${window.location.host}`;
+      const dispatchMessage = () => {
+        try {
+          window.parent.postMessage({ type: 'pfCateringFontReady', slideId }, targetOrigin);
+        } catch (_) {
+          window.parent.postMessage({ type: 'pfCateringFontReady', slideId }, '*');
+        }
+      };
+      const fire = () => {
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(dispatchMessage).catch(dispatchMessage);
+        } else {
+          window.setTimeout(dispatchMessage, 0);
+        }
+      };
+      fire();
+    })();
+  </script>
+</body>
+</html>

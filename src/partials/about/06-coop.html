@@ -1,0 +1,353 @@
+<section class="slice slice--06-coop" aria-label="Coop slide">
+  <span class="slice06__neon slice06__neon--top" aria-hidden="true"></span>
+  <div class="slice06__wrap">
+    <!-- LEFT: Bubble (bigger + higher, no crop) -->
+    <figure class="slice06__bubble" aria-label="Bubble video (no crop)">
+      <video
+        class="slice06__bubbleVideo"
+        src="/Users/demmerez/Git_App_Libray/bowen/partyfowlv3/src/assets/img/about/Coop/bubble.mp4"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+      ></video>
+    </figure>
+
+    <!-- RIGHT: Coop (much lower) -->
+    <figure class="slice06__coop" aria-label="Coop video in circle with thin red neon outline">
+      <div class="slice06__coopHalo" aria-hidden="true"></div>
+
+      <!-- This wrapper is the TRUE circular mask.
+           Neon sits on top of it, not outside breaking the silhouette. -->
+      <div class="slice06__coopMask" role="img" aria-label="Coop circular video">
+        <video
+          class="slice06__coopVideo"
+          src="/Users/demmerez/Git_App_Libray/bowen/partyfowlv3/src/assets/img/about/Coop/coop-présentation.mp4"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+        ></video>
+        <span class="slice06__coopNeon" aria-hidden="true"></span>
+      </div>
+    </figure>
+  </div>
+
+  <style>
+    .slice--06-coop{
+      background:#000;
+      width:100%;
+      min-height:100svh;
+      display:grid;
+      place-items:center;
+      overflow:hidden;
+      position: relative;
+      isolation: isolate;
+      margin-bottom: calc(var(--pf-section-gap) * -1);
+      padding-bottom: var(--pf-section-gap);
+    }
+
+    /* Bottom blue-violet lift (sampled from coop video bg ≈ rgb(15,11,24)) */
+    .slice--06-coop::before{
+      content:"";
+      position:absolute;
+      left:0;
+      right:0;
+      bottom:0;
+      height: 52svh;
+      pointer-events:none;
+      z-index: 5;
+      background: linear-gradient(
+        to top,
+        rgba(15,11,24,.95) 0%,
+        rgba(15,11,24,.55) 28%,
+        rgba(15,11,24,.18) 52%,
+        rgba(0,0,0,0) 78%
+      );
+      mix-blend-mode: normal;
+    }
+
+    /* Ultra-thin red neon line at the very bottom */
+    .slice--06-coop::after{
+      content:"";
+      position:absolute;
+      left:0;
+      right:0;
+      bottom:0;
+      height: 1px;
+      pointer-events:none;
+      z-index: 6;
+      background: rgba(255,40,40,.9);
+      box-shadow:
+        0 0 6px rgba(255,40,40,.35),
+        0 0 14px rgba(255,40,40,.18);
+      opacity: .95;
+    }
+
+    .slice06__neon {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 1px;
+      pointer-events: none;
+      z-index: 7;
+      background: rgba(255,40,40,.9);
+      box-shadow:
+        0 0 6px rgba(255,40,40,.35),
+        0 0 14px rgba(255,40,40,.18);
+      opacity: .95;
+    }
+
+    .slice06__neon--top {
+      top: 0;
+    }
+
+    .slice06__wrap{
+      width:min(1320px,100%);
+      min-height:100svh;
+      box-sizing:border-box;
+      padding:clamp(18px,3.2vw,48px);
+      display:grid;
+      gap:clamp(18px,3vw,46px);
+      align-items:center;
+      grid-template-columns:1fr;
+      grid-template-rows:auto auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (min-width:980px){
+      .slice06__wrap{
+        grid-template-columns:1.35fr .65fr;
+        grid-template-rows:1fr;
+        align-items:center;
+      }
+    }
+
+    /* =============================
+       Bubble: bigger + higher
+       ============================= */
+    .slice06__bubble{
+      margin:0;
+      width:100%;
+      height:min(78svh, 920px);
+      min-height:380px;
+
+      border-radius:clamp(18px,2.2vw,28px);
+      background:
+        radial-gradient(120% 100% at 50% 10%, rgba(255,255,255,.06), transparent 55%),
+        rgba(255,255,255,.02);
+      box-shadow:
+        0 24px 80px rgba(0,0,0,.75),
+        0 0 0 1px rgba(255,255,255,.06) inset;
+      overflow:hidden;
+      position:relative;
+      display:grid;
+      place-items:center;
+      isolation:isolate;
+
+      transform: translateY(-18px);
+    }
+
+    @media (min-width:980px){
+      .slice06__bubble{
+        transform: translateY(-26px);
+      }
+    }
+
+    .slice06__bubbleVideo{
+      width:100%;
+      height:100%;
+      display:block;
+      background:#000;
+      object-fit:contain; /* NO CROP */
+      object-position:center;
+      filter:saturate(1.02) contrast(1.02);
+    }
+
+    .slice06__bubble::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      background: radial-gradient(80% 70% at 50% 40%, transparent 42%, rgba(0,0,0,.62) 100%);
+      opacity:.55;
+      mix-blend-mode:multiply;
+    }
+
+    /* =============================
+       Coop: MUCH lower than bubble
+       ============================= */
+    .slice06__coop{
+      margin:0;
+      display:grid;
+      place-items:center;
+      position:relative;
+
+      /* push it clearly lower */
+      transform: translateY(42px);
+    }
+
+    @media (min-width:980px){
+      .slice06__coop{
+        transform: translateY(72px);
+      }
+    }
+
+    /* soft ambient glow behind the circle (doesn't affect masking) */
+    .slice06__coopHalo{
+      position:absolute;
+      width:min(62vmin, 520px);
+      aspect-ratio:1/1;
+      border-radius:999px;
+      background: radial-gradient(circle at 50% 50%,
+        rgba(255, 44, 44, .16),
+        rgba(255, 44, 44, .06) 42%,
+        rgba(0,0,0,0) 74%);
+      filter: blur(9px);
+      opacity:.8;
+      pointer-events:none;
+      transform: translateZ(0);
+    }
+
+    /* TRUE circular mask */
+    .slice06__coopMask{
+      width:min(50vmin, 440px);
+      aspect-ratio:1/1;
+      border-radius:999px;
+      background:#000;
+
+      /* The important parts: */
+      overflow:hidden;            /* mask the video */
+      isolation:isolate;          /* keep effects inside */
+      position:relative;
+      display:grid;
+      place-items:center;
+
+      box-shadow:
+        0 26px 90px rgba(0,0,0,.82),
+        0 0 0 1px rgba(255,255,255,.06) inset;
+    }
+
+    /* If a browser is extra annoying, this ensures the video is clipped to a circle */
+    @supports (clip-path: circle(50% at 50% 50%)) {
+      .slice06__coopMask{
+        clip-path: circle(50% at 50% 50%);
+      }
+    }
+
+    .slice06__coopVideo{
+      width:100%;
+      height:100%;
+      display:block;
+      background:#000;
+      object-fit:cover;
+      object-position:center;
+
+      /* avoids subpixel edge artifacts */
+      transform: translateZ(0) scale(1.001);
+      backface-visibility:hidden;
+    }
+
+    /* Neon outline INSIDE the masked circle so no corners ever show behind it */
+    .slice06__coopNeon{
+      position:absolute;
+      inset:0;
+      border-radius:999px;
+      pointer-events:none;
+
+      /* a very thin red outline */
+      box-shadow:
+        0 0 0 1px rgba(255, 40, 40, .92) inset,
+        0 0 10px rgba(255, 40, 40, .22),
+        0 0 18px rgba(255, 40, 40, .14);
+
+      /* tiny conic shimmer, still INSIDE */
+      background:
+        conic-gradient(from 180deg,
+          rgba(255,60,60,.00),
+          rgba(255,60,60,.10),
+          rgba(255,60,60,.00),
+          rgba(255,60,60,.06),
+          rgba(255,60,60,.00));
+      mix-blend-mode: screen;
+      opacity:.55;
+    }
+
+    @media (min-width:980px){
+      .slice06__coopMask{ width:min(28vw, 410px); }
+      .slice06__coopHalo{ width:min(34vw, 500px); }
+    }
+
+    @media (max-width: 720px) {
+      .slice--06-coop{
+        min-height: min(660px, 100svh);
+        padding-bottom: clamp(20px, 4vw, 36px);
+      }
+      .slice06__wrap{
+        padding: clamp(14px, 3vw, 28px);
+        gap: clamp(6px, 2vw, 20px);
+      }
+      .slice06__bubble{
+        min-height: 260px;
+        height: auto;
+        transform: translateY(-10px);
+        position: relative;
+        z-index: 1;
+      }
+      .slice06__coop{
+        transform: translateY(-52px);
+        position: relative;
+        z-index: 2;
+      }
+      .slice06__coopMask{
+        width: min(82vw, 320px);
+        aspect-ratio: 1 / 1;
+      }
+      .slice06__coopHalo{
+        width: min(90vw, 340px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      .slice06__bubbleVideo,
+      .slice06__coopVideo{ animation:none; }
+    }
+  </style>
+
+  <script>
+    // Autoplay reliability, because browsers love inventing rules.
+    (function () {
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const vids = Array.from(document.querySelectorAll(".slice--06-coop video"));
+      if (reduceMotion) { vids.forEach(v => { try { v.pause(); } catch(e) {} }); return; }
+
+      const tryPlay = async (v) => {
+        try {
+          v.muted = true;
+          v.playsInline = true;
+          const p = v.play();
+          if (p && typeof p.then === "function") await p;
+        } catch (e) {}
+      };
+
+      vids.forEach(v => {
+        v.setAttribute("muted", "");
+        v.setAttribute("playsinline", "");
+        v.setAttribute("autoplay", "");
+        v.loop = true;
+        v.muted = true;
+
+        v.addEventListener("loadedmetadata", () => tryPlay(v), { once: true });
+        if (v.readyState >= 1) tryPlay(v);
+      });
+
+      const onFirstGesture = () => vids.forEach(v => tryPlay(v));
+      window.addEventListener("pointerdown", onFirstGesture, { once:true });
+      window.addEventListener("touchstart", onFirstGesture, { once:true });
+      window.addEventListener("keydown", onFirstGesture, { once:true });
+    })();
+  </script>
+</section>

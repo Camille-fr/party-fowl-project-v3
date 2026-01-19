@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Party Fowl - About</title>
+  <meta name="description" content="Party Fowl story, manifesto, and the Nashville heat scale that keeps the flock fired up." />
+  <link rel="icon" href="../assets/favicon/favicon.ico" />
+  <link rel="stylesheet" href="../styles/nonhome-global.css" />
+  <link rel="stylesheet" href="../assets/css/shared/titles.css" />
+  <link rel="stylesheet" href="../assets/css/shared/buttons.css" />
+  <link rel="stylesheet" href="../assets/css/slide-06-dont-wait-celebrate.css" />
+  <link rel="stylesheet" href="../styles/non-home-pages.css" />
+  <link rel="stylesheet" href="../styles/about.css" />
+</head>
+<body data-page="about" class="non-home page-about">
+
+  <div data-role="site-header"></div>
+  <div class="about-shell">
+    <main id="aboutMain">
+      <template data-about-partial="hero"></template>
+      <template data-about-partial="story"></template>
+      <template data-about-partial="differentiators"></template>
+      <template data-about-partial="heat"></template>
+      <template data-about-partial="vibe"></template>
+      <template data-about-partial="coop"></template>
+      <template data-about-partial="headed"></template>
+      <template data-about-partial="gallery"></template>
+    </main>
+  </div>
+  <div data-role="cta-dont-wait"></div>
+  <div data-role="site-footer"></div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const fallbackImage = "../assets/img/locations/donelson/hero.webp";
+
+      document.querySelectorAll("img").forEach((img) => {
+        const srcValue = (img.getAttribute("src") || "").split("?")[0].toLowerCase();
+        const attrWidth = Number(img.getAttribute("width"));
+        const attrHeight = Number(img.getAttribute("height"));
+        const renderedWidth = img.width || attrWidth;
+        const renderedHeight = img.height || attrHeight;
+        const isTiny = (renderedWidth && renderedWidth < 140) || (renderedHeight && renderedHeight < 140);
+
+        if (srcValue.endsWith(".svg") || isTiny) {
+          return;
+        }
+
+        img.addEventListener("error", () => {
+          if (img.dataset.fallbackApplied) {
+            return;
+          }
+          img.dataset.fallbackApplied = "1";
+          img.src = fallbackImage;
+        });
+      });
+    });
+  </script>
+  <script src="../scripts/title-system.js" defer></script>
+  <script src="../scripts/scroll-animations.js" defer></script>
+  <script src="../scripts/layout.js" defer></script>
+  <script src="../assets/js/slide-06-dont-wait-celebrate.js" defer></script>
+</body>
+</html>

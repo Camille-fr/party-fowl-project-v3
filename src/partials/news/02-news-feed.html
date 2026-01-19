@@ -1,0 +1,263 @@
+<section class="news-feed" id="news-feed" aria-labelledby="news-feed-title">
+  <div class="pf-container news-feed__surface">
+    <header class="news-feed__header">
+      <div>
+        <h2 id="news-feed-title" class="pf-title pf-title--section pf-title-wrap">
+          <span class="pf-title__line" data-title-split>What’s</span>
+          <span class="pf-title__line pf-title__line--accent" data-title-split>New</span>
+        </h2>
+      </div>
+      <p class="news-feed__copy">
+        Filter by category or search by keyword—no sticky panels, no repeats, just the updates.
+      </p>
+    </header>
+
+    <div class="news-toolbar" aria-label="News filters and search">
+      <div class="news-filters" role="tablist" aria-label="Filter the news feed">
+        <button class="news-filter-btn" type="button" role="tab" aria-selected="true" data-filter="all" data-active="true">All</button>
+        <button class="news-filter-btn" type="button" role="tab" aria-selected="false" data-filter="press" data-active="false">Press</button>
+        <button class="news-filter-btn" type="button" role="tab" aria-selected="false" data-filter="events" data-active="false">Events</button>
+        <button class="news-filter-btn" type="button" role="tab" aria-selected="false" data-filter="deals" data-active="false">Deals</button>
+      </div>
+
+      <div class="news-toolbar__meta">
+        <p class="news-count" aria-live="polite" role="status">Showing <span data-news-count>9</span> updates</p>
+        <div class="news-search">
+          <label class="sr-only" for="news-search">Search news</label>
+          <input id="news-search" type="search" data-news-search placeholder="Search press, events, deals…" autocomplete="off" />
+          <button class="news-search__clear" type="button" data-news-clear hidden aria-label="Clear search">Clear</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="news-empty" data-news-empty hidden>No updates match that search yet. Try clearing the search or switching category.</p>
+
+    <div class="news-grid" data-news-grid>
+      <article
+        class="news-card news-card--featured"
+        role="article"
+        aria-label="Vanderbilt @ Aertson — Opening Week Preview"
+        data-category="press"
+        data-keywords="press vanderbilt aertson opening week preview new location announcement"
+      >
+        <div class="news-card__media">
+          <img
+            alt="Hot chicken sandwich served fresh"
+            loading="lazy"
+            decoding="async"
+            src="../assets/img/news/pf-hot-chicken-sandwich.jpg"
+          />
+        </div>
+        <div class="news-card__body">
+          <div class="news-card__tags">
+            <span class="news-card__tag news-card__tag--press">Press</span>
+          </div>
+          <p class="news-card__date">Jan 2026</p>
+          <h3 class="news-card__title">
+            <span class="pf-title__line news-card__title-line">Vanderbilt @ Aertson — Opening Week Preview</span>
+          </h3>
+          <p class="news-card__description">
+            A quick press-style update with the details you actually need: where the new kitchen lands, what’s on deck, and when to pull up.
+          </p>
+          <a class="btn-pill btn-locations news-card__cta" href="/locations">See locations</a>
+        </div>
+      </article>
+
+      <article
+        class="news-card"
+        role="article"
+        aria-label="Happy Hour — All Day, Every Day"
+        data-category="deals"
+        data-keywords="happy hour deal all day every day $2 beers $3 wells $4 wine $5 margaritas"
+      >
+        <div class="news-card__media">
+          <img alt="Cocktails glowing under neon" loading="lazy" decoding="async" src="../assets/img/news/pf-mimosas.jpg" />
+        </div>
+        <div class="news-card__body">
+          <div class="news-card__tags">
+            <span class="news-card__tag news-card__tag--deal">Deal</span>
+          </div>
+          <p class="news-card__date">Happening Now</p>
+          <h3 class="news-card__title">
+            <span class="pf-title__line news-card__title-line">Happy Hour — All Day, Every Day</span>
+          </h3>
+          <p class="news-card__description">
+            Running now through the end of the year: $2 domestic light beers, $3 single wells, $4 house wines, and $5 house margaritas.
+          </p>
+          <a class="btn-link news-card__cta" href="/menu#happy-hour">See the list</a>
+        </div>
+      </article>
+
+      <article
+        class="news-card"
+        role="article"
+        aria-label="Cheap Chick Monday &amp; Kids Eat Free"
+        data-category="deals"
+        data-keywords="cheap chick monday kids eat free deal family night $2 drafts two-tender basket"
+      >
+        <div class="news-card__media">
+          <img alt="A hot chicken bowl ready to share" loading="lazy" decoding="async" src="../assets/img/news/pf-cobb-salad.jpg" />
+        </div>
+        <div class="news-card__body">
+          <div class="news-card__tags">
+            <span class="news-card__tag news-card__tag--deal">Deal</span>
+          </div>
+          <p class="news-card__date">Mondays</p>
+          <h3 class="news-card__title">
+            <span class="pf-title__line news-card__title-line">Cheap Chick Monday &amp; Kids Eat Free</span>
+          </h3>
+          <p class="news-card__description">
+            Mondays (5 pm – close): $2 domestic drafts and an $8 two-tender basket. Kids eat free with the purchase of an adult entrée.
+          </p>
+          <a class="btn-link news-card__cta" href="/menu">Browse the menu</a>
+        </div>
+      </article>
+
+      <article
+        class="news-card"
+        role="article"
+        aria-label="Local Love / College Night — Wednesdays"
+        data-category="events"
+        data-keywords="local love college night wednesdays shotskis burgers boozy slushies"
+      >
+        <div class="news-card__media">
+          <img alt="Boozy slushies served in neon light" loading="lazy" decoding="async" src="../assets/img/news/pf-boozy-slushies.jpg" />
+        </div>
+        <div class="news-card__body">
+          <div class="news-card__tags">
+            <span class="news-card__tag news-card__tag--event">Event</span>
+          </div>
+          <p class="news-card__date">Wednesdays</p>
+          <h3 class="news-card__title">
+            <span class="pf-title__line news-card__title-line">Local Love / College Night — Wednesdays</span>
+          </h3>
+          <p class="news-card__description">
+            Wednesdays (5 pm – close): $4 shotskis, $5 burgers, and $6 boozy slushies. Rep your school colours and bring the zero-chill energy.
+          </p>
+          <a class="btn-link news-card__cta" href="/locations">Find your spot</a>
+        </div>
+      </article>
+
+      <article
+        class="news-card"
+        role="article"
+        aria-label="Give Back Nights — Community Feed"
+        data-category="events"
+        data-keywords="give back nights community feed thursdays donate proceeds kitchen crew"
+      >
+        <div class="news-card__media">
+          <img alt="Hot chicken trays ready for a community night" loading="lazy" decoding="async" src="../assets/img/news/pf-wings-tray.jpg" />
+        </div>
+        <div class="news-card__body">
+          <div class="news-card__tags">
+            <span class="news-card__tag news-card__tag--event">Event</span>
+          </div>
+          <p class="news-card__date">Thursdays</p>
+          <h3 class="news-card__title">
+            <span class="pf-title__line news-card__title-line">Give Back Nights — Community Feed</span>
+          </h3>
+          <p class="news-card__description">
+            Join our kitchen crew every Thursday as we cook community meals, donate proceeds, and rally local artists for late-night generosity.
+          </p>
+          <a class="btn-link news-card__cta" href="/rewards">Explore rewards</a>
+        </div>
+      </article>
+
+      <article
+        class="news-card"
+        role="article"
+        aria-label="Weekend Brunch — Mimosa Flights"
+        data-category="events"
+        data-keywords="weekend brunch mimosa flights brunch menu"
+      >
+        <div class="news-card__media">
+          <img alt="Mimosas ready for weekend brunch" loading="lazy" decoding="async" src="../assets/img/news/pf-mimosas.jpg" />
+        </div>
+        <div class="news-card__body">
+          <div class="news-card__tags">
+            <span class="news-card__tag news-card__tag--event">Event</span>
+          </div>
+          <p class="news-card__date">Weekends</p>
+          <h3 class="news-card__title">
+            <span class="pf-title__line news-card__title-line">Weekend Brunch — Mimosa Flights</span>
+          </h3>
+          <p class="news-card__description">
+            Brunch plans, locked: build a mimosa flight, add hot chicken &amp; biscuits, and keep the tables loud from first pour to last bite.
+          </p>
+          <a class="btn-link news-card__cta" href="/menu#weekend-brunch">See brunch</a>
+        </div>
+      </article>
+
+      <article
+        class="news-card"
+        role="article"
+        aria-label="Boozy Slushies — Winter Citrus Drop"
+        data-category="deals"
+        data-keywords="boozy slushies winter citrus drop frozen seasonal"
+      >
+        <div class="news-card__media">
+          <img alt="Frozen boozy slushies in bright colors" loading="lazy" decoding="async" src="../assets/img/news/pf-boozy-slushies.jpg" />
+        </div>
+        <div class="news-card__body">
+          <div class="news-card__tags">
+            <span class="news-card__tag news-card__tag--deal">Deal</span>
+          </div>
+          <p class="news-card__date">This Season</p>
+          <h3 class="news-card__title">
+            <span class="pf-title__line news-card__title-line">Boozy Slushies — Winter Citrus Drop</span>
+          </h3>
+          <p class="news-card__description">
+            A bright citrus drop built for cold nights—sweet, sharp, and ready to pair with your preferred heat level.
+          </p>
+          <a class="btn-link news-card__cta" href="/ordersnow">Order slushies</a>
+        </div>
+      </article>
+
+      <article
+        class="news-card"
+        role="article"
+        aria-label="Rewards — Double Points Weekends"
+        data-category="deals"
+        data-keywords="rewards double points weekends earn points free food"
+      >
+        <div class="news-card__media">
+          <img alt="Hot chicken sandwich ready to earn rewards points" loading="lazy" decoding="async" src="../assets/img/news/pf-hot-chicken-sandwich.jpg" />
+        </div>
+        <div class="news-card__body">
+          <div class="news-card__tags">
+            <span class="news-card__tag news-card__tag--deal">Deal</span>
+          </div>
+          <p class="news-card__date">Weekends</p>
+          <h3 class="news-card__title">
+            <span class="pf-title__line news-card__title-line">Rewards — Double Points Weekends</span>
+          </h3>
+          <p class="news-card__description">Stack points faster on weekends—scan, earn, and trade up for heat, sides, and late-night refuels.</p>
+          <a class="btn-link news-card__cta" href="/rewards">Join rewards</a>
+        </div>
+      </article>
+
+      <article
+        class="news-card"
+        role="article"
+        aria-label="Catering — Game-Day Wing Trays Now Booking"
+        data-category="press"
+        data-keywords="press catering game-day wing trays booking party platter"
+      >
+        <div class="news-card__media">
+          <img alt="Hot chicken wings ready for a catering tray" loading="lazy" decoding="async" src="../assets/img/news/pf-wings-tray.jpg" />
+        </div>
+        <div class="news-card__body">
+          <div class="news-card__tags">
+            <span class="news-card__tag news-card__tag--press">Press</span>
+          </div>
+          <p class="news-card__date">Now Booking</p>
+          <h3 class="news-card__title">
+            <span class="pf-title__line news-card__title-line">Catering — Game-Day Wing Trays Now Booking</span>
+          </h3>
+          <p class="news-card__description">Build a tray, pick your heat, and keep the watch party moving. Easy pickup, big portions, zero hesitation.</p>
+          <a class="btn-link news-card__cta" href="/catering">Book catering</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

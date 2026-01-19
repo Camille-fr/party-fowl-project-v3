@@ -1,0 +1,291 @@
+:root {
+  --title-accent: var(--pf-accent, #f40012);
+  --title-accent-2: var(--pf-accent2, #7dc3b8);
+  --title-base-color: var(--pf-text, #fefefe);
+  --title-letter-spacing: 0.08em;
+  --title-line-gap: clamp(4px, 0.4vw, 10px);
+  --title-glow-strength: rgba(244, 0, 18, 0.5);
+  --title-highlight-glow: rgba(125, 195, 184, 0.35);
+  --lede-font: "Newslab", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --lede-color: rgba(255, 255, 255, 0.92);
+  --lede-letter-spacing: 0.02em;
+}
+
+@font-face {
+  font-family: "AshwoodCondensed";
+  src: url("../../fonts/Ashwood Condensed WF Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AshwoodExtraBold";
+  src: url("../../fonts/Ashwood Extra Bold WF Regular.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Adrenaline";
+  src: url("../../fonts/Adrenaline-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Newslab";
+  src: url("../../fonts/Latinotype - Newslab.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.pf-title-wrap {
+  display: block;
+  overflow: visible;
+  padding-block: clamp(6px, 1vw, 12px);
+  padding-inline: clamp(6px, 2vw, 18px);
+  isolation: isolate;
+}
+
+.pf-title {
+  font-family: "AshwoodExtraBold", "AshwoodCondensed", "Adrenaline", system-ui, sans-serif;
+  font-size: clamp(48px, 6vw, 110px);
+  line-height: 0.95;
+  letter-spacing: var(--title-letter-spacing);
+  color: var(--title-accent, var(--title-base-color));
+  margin: 0;
+  display: block;
+  text-transform: none;
+  position: relative;
+  white-space: normal;
+  text-wrap: balance;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+  max-inline-size: min(92vw, 900px);
+}
+
+.pf-title--hero {
+  font-size: clamp(64px, 8vw, 140px);
+  letter-spacing: clamp(0.08em, 0.6vw, 0.16em);
+}
+
+.pf-title-xl {
+  font-size: clamp(58px, 7vw, 136px);
+  letter-spacing: clamp(0.08em, 0.5vw, 0.15em);
+}
+
+.pf-title-lg {
+  font-size: clamp(42px, 5vw, 92px);
+  letter-spacing: 0.09em;
+}
+
+.pf-title-section,
+.pf-title--section {
+  font-size: clamp(30px, 3vw, 58px);
+  letter-spacing: 0.1em;
+}
+
+.pf-title--section-tight {
+  font-size: clamp(28px, 2.7vw, 52px);
+  letter-spacing: 0.09em;
+}
+
+.pf-title--tight {
+  line-height: 1.05;
+  --title-letter-spacing: clamp(0.035em, 0.3vw, 0.1em);
+  --title-line-gap: clamp(2px, 0.25vw, 5px);
+}
+
+.pf-slide-lede {
+  margin: 0;
+  font-family: var(--lede-font);
+  font-size: clamp(0.95rem, 1.28vw, 1.2rem);
+  line-height: 1.6;
+  letter-spacing: var(--lede-letter-spacing);
+  color: var(--lede-color);
+  max-inline-size: min(92vw, 640px);
+  text-wrap: balance;
+  overflow-wrap: normal;
+}
+
+.pf-title__line {
+  display: block;
+  margin: var(--title-line-gap) 0;
+  padding-inline: clamp(8px, 1.4vw, 22px);
+  padding-block: clamp(8px, 1vw, 16px);
+  color: inherit;
+  position: relative;
+  overflow: visible;
+  animation: pfTitleGlow 10s ease-in-out infinite;
+  text-shadow:
+    0 0 28px rgba(244, 0, 18, 0.35),
+    0 0 18px rgba(125, 195, 184, 0.32);
+}
+
+.pf-title__word {
+  display: inline-block;
+  white-space: nowrap;
+  overflow: visible;
+}
+
+.pf-title__line--accent {
+  color: var(--title-accent-2, var(--title-accent, var(--title-base-color)));
+}
+
+.pf-title__letter {
+  display: inline-block;
+  position: relative;
+  padding: 0 0.02em;
+  transform: translateZ(0) scale(var(--scale, 1)) translateY(var(--dy, 0px)) rotate(var(--rot, 0deg));
+  transform-origin: 50% 82%;
+  transition:
+    transform 0s,
+    text-shadow 0.18s ease,
+    filter 0.18s ease;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, filter;
+  z-index: var(--z, 0);
+  text-shadow:
+    0 0 12px rgba(244, 0, 18, 0.35),
+    0 0 18px rgba(125, 195, 184, 0.3),
+    0 0 calc(max(0px, (var(--scale, 1) - 1) * 36px)) var(--title-glow-strength),
+    0 0 calc(max(0px, (var(--scale, 1) - 1) * 20px)) var(--title-highlight-glow);
+  filter: none;
+}
+
+.pf-title__letter::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%) scale(calc(1 + (var(--scale, 1) - 1) * 1.4));
+  width: 1.22em;
+  height: 1.08em;
+  pointer-events: none;
+  border-radius: 50%;
+  background:
+    radial-gradient(48% 46% at 50% 50%, rgba(244, 0, 18, 0.95) 0%, rgba(244, 0, 18, 0.45) 40%, rgba(244, 0, 18, 0) 72%);
+  filter: blur(14px) saturate(120%);
+  opacity: calc(var(--glow, 0) * 0.85);
+  mix-blend-mode: screen;
+  z-index: -1;
+  transition: opacity 0.18s ease-out, filter 0.20s ease-out, transform 0.20s ease-out;
+}
+
+.pf-title__line:hover .pf-title__letter {
+  filter: saturate(1.05);
+}
+
+.pf-title:hover .pf-title__letter {
+  cursor: default;
+}
+
+.pf-title--neon {
+  color: rgba(255, 235, 238, 0.96);
+}
+
+.pf-title--neon .pf-title__line {
+  letter-spacing: clamp(0.12em, 0.45vw, 0.26em);
+  line-height: 1.08;
+  text-transform: none;
+  text-shadow:
+    0 0 18px rgba(244, 0, 18, 0.45),
+    0 0 16px rgba(125, 195, 184, 0.32);
+  padding-block: clamp(10px, 1.2vw, 18px);
+  margin: clamp(4px, 0.4vw, 12px) 0;
+}
+
+.pf-title--neon .neon-letter {
+  display: inline-block;
+  position: relative;
+  padding: 0 0.02em;
+  transform: translateZ(0) scale(var(--scale, 1)) translateY(var(--dy, 0px)) rotate(var(--rot, 0deg));
+  transform-origin: 50% 82%;
+  transition: transform 0s, text-shadow 0.15s ease, filter 0.15s ease;
+  will-change: transform, filter;
+  z-index: var(--z, 0);
+  text-shadow:
+    0 0 24px rgba(244, 0, 18, 0.65),
+    0 0 16px rgba(244, 0, 18, 0.45),
+    0 0 calc(max(0px, (var(--scale, 1) - 1) * 36px)) rgba(244, 0, 18, 0.65),
+    0 0 calc(max(0px, (var(--scale, 1) - 1) * 20px)) rgba(244, 0, 18, 0.32);
+}
+
+.pf-title--neon .neon-letter::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%) scale(calc(1 + (var(--scale, 1) - 1) * 1.4));
+  width: 1.22em;
+  height: 1.08em;
+  pointer-events: none;
+  border-radius: 50%;
+  background:
+    radial-gradient(48% 46% at 50% 50%, rgba(244, 0, 18, 0.95) 0%, rgba(244, 0, 18, 0.45) 40%, rgba(244, 0, 18, 0) 72%);
+  filter: blur(14px) saturate(120%);
+  opacity: calc(var(--glow, 0) * 0.95);
+  mix-blend-mode: screen;
+  z-index: -1;
+  transition: opacity 0.18s ease-out, filter 0.20s ease-out, transform 0.20s ease-out;
+}
+
+.pf-title--neon .pf-title__line:hover .neon-letter::before {
+  filter: blur(18px) saturate(135%);
+  opacity: calc(var(--glow, 0) * 1.15);
+}
+
+.pf-title--neon .pf-title__line:hover .neon-letter {
+  filter: saturate(1.05);
+}
+
+.pf-subtitle,
+[class*="eyebrow"],
+[class*="subtitle"],
+[class*="subcopy"],
+[class*="subtext"],
+[class*="overline"],
+[class*="kicker"],
+[class*="tagline"],
+[class*="caption"] {
+  text-transform: none !important;
+  letter-spacing: 0.08em !important;
+}
+
+@keyframes pfTitleGlow {
+  0%,
+  100% {
+    text-shadow:
+      0 0 32px rgba(244, 0, 18, 0.45),
+      0 0 18px rgba(125, 195, 184, 0.32);
+  }
+  50% {
+    text-shadow:
+      0 0 40px rgba(244, 0, 18, 0.7),
+      0 0 24px rgba(125, 195, 184, 0.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-title__line,
+  .pf-title__letter,
+  .pf-title__letter::before {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+  .pf-title--neon .neon-letter,
+  .pf-title--neon .neon-letter::before {
+    transition: none !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}

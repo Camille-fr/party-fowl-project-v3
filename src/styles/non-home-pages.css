@@ -1,0 +1,157 @@
+:root {
+  --pf-section-pad: clamp(52px, 7vw, 120px);
+  --pf-section-gap: clamp(28px, 4vw, 64px);
+  --pf-body-max: 72ch;
+  --pf-border-subtle: rgba(255, 255, 255, 0.08);
+  --pf-border-strong: rgba(255, 255, 255, 0.16);
+}
+
+body.non-home .page-shell,
+body.non-home .about-shell {
+  width: 100%;
+  margin: 0;
+  position: relative;
+  z-index: 1;
+}
+
+body.non-home main {
+  width: 100%;
+  margin: 0;
+  padding-top: calc(var(--pf-header-height, 92px) + clamp(24px, 4vw, 56px));
+  padding-bottom: clamp(80px, 10vw, 170px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--pf-section-gap);
+}
+
+@media (max-width: 900px) {
+  body.non-home main {
+    padding-top: var(--pf-header-height, 92px);
+    gap: clamp(18px, 4vw, 32px);
+  }
+}
+
+/* Keep the locations hero flush with the viewport (it handles spacing itself). */
+body.non-home.page-locations main {
+  padding-top: 0;
+}
+
+body.non-home.page-locations main.locations-shell {
+  padding-top: var(--pf-header-height, 92px);
+  padding-bottom: 0;
+  gap: 0;
+}
+
+.pf-container {
+  width: min(var(--pf-max), 100%);
+  margin: 0 auto;
+  padding-inline: var(--pf-gutter);
+}
+
+.pf-section,
+.section {
+  width: 100%;
+  margin: 0;
+  padding-block: var(--pf-section-pad);
+  position: relative;
+}
+
+.pf-section--hero,
+.section--hero {
+  min-height: calc(100svh - var(--pf-header-height, 92px));
+  display: flex;
+  align-items: center;
+  padding-block: clamp(64px, 8vw, 140px);
+}
+
+.pf-band {
+  border-top: 1px solid var(--pf-border-subtle);
+  border-bottom: 1px solid var(--pf-border-subtle);
+  background:
+    radial-gradient(120% 120% at 12% 8%, rgba(244, 0, 18, 0.08), transparent 58%),
+    radial-gradient(120% 120% at 88% 18%, rgba(125, 195, 184, 0.1), transparent 58%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.46), rgba(0, 0, 0, 0.22));
+}
+
+.pf-band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--pf-noise);
+  opacity: 0.14;
+  mix-blend-mode: screen;
+}
+
+.pf-full-bleed,
+section.cta[aria-label="CTA Party Fowl"] {
+  width: 100vw;
+  max-width: none;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+}
+
+section.cta[aria-label="CTA Party Fowl"] {
+  padding-inline: 0;
+}
+
+.pf-kicker {
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.74);
+  margin: 0;
+}
+
+.pf-lede {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: clamp(1rem, 1.25vw, 1.2rem);
+  line-height: 1.7;
+  max-width: var(--pf-body-max);
+}
+
+.pf-body {
+  margin: 0;
+  color: var(--pf-muted);
+  max-width: var(--pf-body-max);
+}
+
+.pf-grid {
+  display: grid;
+  gap: clamp(18px, 2.4vw, 34px);
+}
+
+.pf-grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.pf-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 960px) {
+  .pf-grid-2,
+  .pf-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pf-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.pf-reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none !important;
+  }
+}

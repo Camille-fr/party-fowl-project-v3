@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Our Vibe – Zero Chill Since Day One</title>
+
+<style>
+/* ===============================
+   FONT FACES – Party Fowl System
+   =============================== */
+@font-face {
+  font-family: "AshwoodExtraBold";
+  src: url("/Users/demmerez/Git_App_Libray/bowen/partyfowlv3/src/assets/fonts/Ashwood Extra Bold WF Regular.ttf");
+  font-display: swap;
+}
+@font-face {
+  font-family: "AshwoodCondensed";
+  src: url("/Users/demmerez/Git_App_Libray/bowen/partyfowlv3/src/assets/fonts/Ashwood Condensed WF Regular.ttf");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newslab";
+  src: url("/Users/demmerez/Git_App_Libray/bowen/partyfowlv3/src/assets/fonts/Latinotype - Newslab.otf");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Adrenaline";
+  src: url("/Users/demmerez/Git_App_Libray/bowen/partyfowlv3/src/assets/fonts/Adrenaline-Regular.otf");
+  font-display: swap;
+}
+
+/* ===============================
+   ROOT TOKENS
+   =============================== */
+:root {
+  --red: #e10600;
+  --dark: #0b0b0b;
+  --offwhite: #f5f5f5;
+  --heading-gutter: clamp(22px, 6vw, 120px);
+  --heading-red: #d51f26;
+  --heading-red-glow: 0 0 18px rgba(213,31,38,.55);
+  --muted: rgba(243,243,239,.82);
+}
+
+/* ===============================
+   BASE
+   =============================== */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: var(--offwhite);
+}
+
+/* ===============================
+   SLIDE
+   =============================== */
+.section-vibe {
+  position: relative;
+  padding: clamp(64px, 8vw, 120px) var(--pf-gutter) clamp(48px, 6vw, 96px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+/* subtle grain overlay */
+/* ===============================
+   CONTENT
+   =============================== */
+.vibe-inner {
+  position: relative;
+  max-width: 1320px;
+  width: min(1320px, 100%);
+  margin: 0;
+  margin-right: auto;
+  text-align: left;
+}
+
+.section-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.vibe-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  font-family: "Adrenaline", system-ui, sans-serif;
+  font-size: clamp(18px, 1.1vw, 22px);
+  letter-spacing: 0.18em;
+  text-transform: none;
+  color: var(--heading-red);
+  text-shadow: var(--heading-red-glow);
+  opacity: 0.95;
+}
+
+.vibe-label::before {
+  content: "";
+  width: 34px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(213,31,38,0.95), rgba(213,31,38,0.35));
+  box-shadow: var(--heading-red-glow);
+}
+
+.vibe-title {
+  font-family: "AshwoodExtraBold", Impact, sans-serif;
+  font-size: clamp(38px, 4.6vw, 72px);
+  line-height: 1.02;
+  margin: 0 0 18px;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+}
+
+.vibe-title-line {
+  display: block;
+}
+
+.vibe-copy {
+  max-width: min(760px, 100%);
+  margin: 0 0 clamp(28px, 3vw, 36px);
+  font-family: "Newslab", Georgia, serif; /* fallback noted */
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: #eaeaea;
+  text-align: left;
+}
+
+.subhead {
+  margin: 0 0 clamp(28px, 3vw, 36px);
+  color: var(--muted);
+  font-family: "Newslab", Georgia, serif;
+  font-size: clamp(15px, 1.2vw, 18px);
+  line-height: 1.7;
+  max-width: 68ch;
+  text-align: left;
+}
+
+/* ===============================
+   DIVIDER & ACCENT
+   =============================== */
+.vibe-divider {
+  width: 120px;
+  height: 2px;
+  margin: clamp(2rem, 3vw, 3.25rem) 0 clamp(2rem, 3vw, 3.25rem);
+  margin-left: 0;
+  margin-right: auto;
+  background: linear-gradient(90deg, transparent, var(--red), transparent);
+  box-shadow: 0 0 14px rgba(225,6,0,0,0.6);
+}
+
+/* ===============================
+   MOTION
+   =============================== */
+@media (prefers-reduced-motion: no-preference) {
+  .vibe-inner {
+    animation: fadeUp 0.9s ease-out both;
+  }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===============================
+   RESPONSIVE
+   =============================== */
+@media (max-width: 640px) {
+  .section-vibe {
+    padding: 4.5rem 5vw;
+  }
+  .vibe-copy {
+    font-size: 1.05rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .section-vibe {
+    justify-content: center;
+  }
+  .vibe-inner {
+    text-align: center;
+    margin: 0 auto;
+  }
+  .section-heading {
+    align-items: center;
+    text-align: center;
+  }
+  .vibe-divider {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .section-vibe {
+    padding: 3.25rem 5vw 2.75rem;
+    justify-content: center;
+  }
+  .vibe-inner {
+    margin: 0 auto;
+    text-align: center;
+  }
+  .section-heading {
+    align-items: center;
+    text-align: center;
+  }
+  .vibe-divider {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .vibe-copy {
+    margin: 0 auto clamp(28px, 3vw, 36px);
+    text-align: center;
+    font-size: 0.95rem;
+  }
+}
+</style>
+</head>
+
+<body>
+  <section class="section-vibe about-menu-slice about-menu-slice--plain" aria-labelledby="vibe-title">
+    <div class="vibe-inner">
+      <header class="section-heading">
+        <span class="vibe-label">Our vibe</span>
+
+        <h2 id="vibe-title" class="vibe-title">
+          <span class="vibe-title-line" data-title-split>Zero Chill</span>
+          <span class="vibe-title-line" data-title-split>Since Day One</span>
+        </h2>
+        <p class="subhead">
+          Loud rooms, neon walls, and heat on repeat.
+        </p>
+      </header>
+
+      <div class="vibe-divider" aria-hidden="true"></div>
+
+      <p class="vibe-copy">
+        Party Fowl was built on loud rooms, spicy opinions, bad ideas that turn
+        into great stories, and food that hits just as hard as the music. Slang
+        in the air, neon on the walls, and absolutely no chill — that’s been the
+        vibe since day one.
+      </p>
+    </div>
+  </section>
+</body>
+</html>

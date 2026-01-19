@@ -1,0 +1,11 @@
+/menu              /src/pages/menu.html                        200
+/about             /src/pages/about.html                       200
+/catering          /src/pages/catering.html                    200
+/rewards           /src/pages/rewards.html                     200
+/news              /src/pages/news.html                        200
+/events-deals      /news                                       301
+/locations         /src/pages/locations.html                   200
+/location-details  /src/pages/location-details.html            200
+/locations/location-details /src/pages/location-details.html 200
+/ordersnow         /src/pages/ordersnow.html                   200
+/visit             /locations                                  301

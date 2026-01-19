@@ -1,0 +1,419 @@
+<!-- /src/partials/about/02-story.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Our Story</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <style>
+    /* =========================
+       FONT FACES
+       NOTE: keep only the fonts we actually use in this slide.
+       ========================= */
+    @font-face {
+      font-family: 'AshwoodExtraBold';
+      src: url('/Users/demmerez/Git_App_Libray/bowen/partyfowlv3/src/assets/fonts/Ashwood Extra Bold WF Regular.ttf') format('truetype');
+      font-weight: 800;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Newslab';
+      src: url('/Users/demmerez/Git_App_Libray/bowen/partyfowlv3/src/assets/fonts/Latinotype - Newslab.otf') format('opentype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Adrenaline';
+      src: url('/Users/demmerez/Git_App_Libray/bowen/partyfowlv3/src/assets/fonts/Adrenaline-Regular.otf') format('opentype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* =========================
+       TOKENS
+       ========================= */
+    :root {
+      --bg: #07090c;
+      --bg-2: #040507;
+      --text: #f3f3ef;
+      --muted: rgba(243,243,239,.78);
+      --muted-2: rgba(243,243,239,.62);
+      --hairline: rgba(255,255,255,.12);
+      --red: #d51f26;
+      --red-glow: 0 0 18px rgba(213,31,38,.55);
+      --cyan: #3fe3d6; /* neon-turquoise used elsewhere */
+      --cyan-glow: 0 0 18px rgba(63,227,214,.35);
+      --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
+      --heading-gutter: clamp(22px, 6vw, 120px);
+      --heading-red: #d51f26;
+      --heading-red-glow: 0 0 22px rgba(213, 31, 38, .55);
+    }
+
+    /* =========================
+       BASE
+       ========================= */
+    * { box-sizing: border-box; }
+
+    html, body { height: 100%; }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: 'Newslab', Georgia, serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* =========================
+       SLIDE WRAP
+       ========================= */
+    .story-slide {
+      position: relative;
+      isolation: isolate;
+      padding: clamp(84px, 9vw, 140px) var(--heading-gutter) clamp(40px, 5vw, 84px);
+      overflow: hidden;
+      background: transparent;
+    }
+
+    .story-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    .section-heading {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    /* =========================
+       TOPLINE
+       ========================= */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Adrenaline', Impact, sans-serif;
+      font-size: clamp(20px, 1.45vw, 28px);
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--heading-red);
+      text-shadow: var(--heading-red-glow), 0 0 18px rgba(213, 31, 38, .35);
+      margin-bottom: 18px;
+      opacity: .95;
+      font-weight: 400;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(213,31,38,.95), rgba(213,31,38,.35));
+      box-shadow: var(--heading-red-glow);
+    }
+
+    h2 {
+      font-family: 'AshwoodExtraBold', Impact, sans-serif;
+      font-size: clamp(38px, 4.6vw, 72px);
+      line-height: 1.02;
+      margin: 0 0 18px;
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
+      max-width: 100%;
+    }
+
+    .subhead {
+      margin: 0 0 38px;
+      color: var(--muted);
+      font-size: clamp(15px, 1.2vw, 18px);
+      line-height: 1.7;
+      max-width: 68ch;
+    }
+
+    /* =========================
+       CONTENT GRID
+       ========================= */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(34px, 5vw, 84px);
+      align-items: start;
+    }
+
+    .story-col p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: clamp(15px, 1.15vw, 18px);
+      line-height: 1.75;
+    }
+
+    .story-col p strong {
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .story-col p:last-child {
+      margin-bottom: 0;
+    }
+
+    .story-body {
+      width: 100%;
+      overflow-x: hidden;
+      transition: max-height 0.35s ease;
+    }
+
+    .story-scroll-hint {
+      display: none;
+      margin: 24px auto 0;
+      gap: 10px;
+      align-items: center;
+      transition: opacity 0.24s ease, transform 0.24s ease;
+      will-change: opacity, transform;
+    }
+    .story-scroll-hint.is-hidden {
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      height: 0;
+      padding: 0;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .story-scroll-hint .hero-cta__arrow {
+      margin-left: 6px;
+    }
+
+    /* =========================
+       MINIMAL DIVIDER (no CTA)
+       ========================= */
+    .hairline {
+      margin-top: clamp(26px, 4vw, 46px);
+      height: 1px;
+      width: 100%;
+      background: linear-gradient(90deg,
+        rgba(213, 31, 38, 0) 0%,
+        rgba(213, 31, 38, .95) 40%,
+        rgba(213, 31, 38, .95) 60%,
+        rgba(213, 31, 38, 0) 100%);
+      box-shadow: var(--heading-red-glow);
+      filter: drop-shadow(0 0 16px rgba(213, 31, 38, .35));
+    }
+
+    .hairline--top {
+      margin-top: 0;
+      margin-bottom: clamp(22px, 3vw, 38px);
+    }
+
+    /* =========================
+       REVEAL ANIMATION (minimal)
+       ========================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity .6s ease, transform .6s ease;
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    /* =========================
+       RESPONSIVE
+       ========================= */
+    @media (max-width: 980px) {
+      h2 {
+        white-space: normal; /* allow wrap on small screens */
+        text-align: center;
+      }
+      .section-heading {
+        align-items: center;
+        text-align: center;
+      }
+      .story-grid {
+        grid-template-columns: 1fr;
+      }
+      .subhead {
+        max-width: none;
+      }
+      .story-body {
+        max-height: clamp(220px, 34vw, 300px);
+        overflow: hidden;
+      }
+      .story-body.is-expanded {
+        max-height: 9999px;
+      }
+      .story-scroll-hint {
+        display: flex;
+        width: min(340px, 94vw);
+        justify-content: center;
+        align-self: center;
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+    @media (max-width: 640px) {
+      .story-slide {
+        padding: clamp(48px, 7vw, 72px) clamp(16px, 4vw, 32px) clamp(32px, 5vw, 48px);
+      }
+      .story-grid {
+        gap: clamp(18px, 4vw, 30px);
+      }
+      .story-col p {
+        font-size: clamp(14px, 3.5vw, 16px);
+        line-height: 1.75;
+      }
+      h2 {
+        font-size: clamp(32px, 9vw, 46px);
+      }
+      .subhead {
+        font-size: clamp(13px, 3.2vw, 16px);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <section class="story-slide about-menu-slice about-menu-slice--plain" aria-labelledby="story-heading">
+    <div class="story-inner">
+      <div class="hairline hairline--top" aria-hidden="true"></div>
+      <header class="section-heading">
+        <span class="eyebrow reveal">Since 2014</span>
+        <h2 id="story-heading" class="reveal" data-title-split>Our Story</h2>
+        <p class="subhead reveal">
+          Born in Nashville, built on hot chicken, and raised on loud nights. The short version: we don’t do chill.
+        </p>
+      </header>
+
+      <div class="story-body">
+        <div class="story-grid">
+          <div class="story-col">
+            <p class="reveal">
+              Party Fowl opened in <strong>2014</strong> as the <strong>first restaurant dedicated to Nashville Hot Chicken</strong>,
+              with one goal: take a local legend and serve it like a headline.
+            </p>
+            <p class="reveal">
+              We built the menu around what we actually care about: <strong>bold flavor</strong>, <strong>real heat</strong>,
+              and food that fits the way people celebrate. Hot chicken is the anchor, but the vibe is the point.
+            </p>
+            <p class="reveal">
+              Our crew comes from hospitality, music, and the kind of nights where the only plan is “one more.”
+              That energy is baked into everything: the plates, the bar, the pace, the attitude.
+            </p>
+          </div>
+
+          <div class="story-col">
+            <p class="reveal">
+              We’re rooted in Nashville tradition, but we’re not precious about it. You want classic? Cool.
+              You want stacked, sauced, and a little ridiculous? Also cool.
+            </p>
+            <p class="reveal">
+              Since day one, we’ve been about choice: <strong>pick your heat level</strong>, build your order your way,
+              and go from “mild” to “regretfully fearless” without being judged by the internet.
+            </p>
+            <p class="reveal">
+              The mission stayed simple: make hot chicken feel like a party. Not a lecture.
+              Not a “farm-to-table” TED Talk. Just food with a pulse.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="story-scroll-hint hero-cta"
+        aria-expanded="false"
+        aria-label="Reveal the rest of the story"
+      >
+        <span class="story-scroll-hint__text">Scroll for more</span>
+        <span class="hero-cta__arrow" aria-hidden="true">→</span>
+      </button>
+
+      <div class="hairline" aria-hidden="true"></div>
+    </div>
+
+    <script>
+      (function () {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        const els = Array.from(document.querySelectorAll('.reveal'));
+        if (!('IntersectionObserver' in window) || els.length === 0) {
+          els.forEach(el => el.classList.add('is-in'));
+          return;
+        }
+
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-in');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -10% 0px' });
+
+        els.forEach((el, idx) => {
+          el.style.transitionDelay = (idx * 55) + 'ms';
+          io.observe(el);
+        });
+      })();
+    </script>
+
+    <script>
+      (function () {
+        const button = document.querySelector('.story-scroll-hint');
+        const body = document.querySelector('.story-body');
+        const anchor = document.getElementById('differentiators');
+        if (!button || !body) return;
+
+        const isMobile = () => window.matchMedia('(max-width: 980px)').matches;
+
+        const expandStory = () => {
+          body.classList.add('is-expanded');
+          button.classList.add('is-expanded');
+          button.setAttribute('aria-expanded', 'true');
+        };
+
+        const hideButton = () => {
+          button.classList.add('is-hidden');
+          button.setAttribute('aria-hidden', 'true');
+          button.setAttribute('tabindex', '-1');
+        };
+
+        button.addEventListener('click', (event) => {
+          if (!isMobile()) {
+            if (anchor) {
+              anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            return;
+          }
+          if (!body.classList.contains('is-expanded')) {
+            expandStory();
+            hideButton();
+            event.preventDefault();
+          }
+        });
+      })();
+    </script>
+  </section>
+</body>
+</html>

@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>About – Our Differentiators</title>
+  <style>
+    /* =========================
+       Party Fowl – Slide Scoped
+       =========================
+       Assumptions (design.md not readable in this environment):
+       - Headings → Ashwood Extra Bold
+       - Subheads → Ashwood Condensed
+       - Body → Newslab
+       - Accents/labels → Adrenaline
+    */
+
+    @font-face{
+      font-family:"AshwoodExtraBold";
+      src:url("/Users/demmerez/Git_App_Libray/bowen/partyfowlv3/src/assets/fonts/Ashwood Extra Bold WF Regular.ttf") format("truetype");
+      font-weight:800; font-style:normal; font-display:swap;
+    }
+    @font-face{
+      font-family:"AshwoodCondensed";
+      src:url("/Users/demmerez/Git_App_Libray/bowen/partyfowlv3/src/assets/fonts/Ashwood Condensed WF Regular.ttf") format("truetype");
+      font-weight:400; font-style:normal; font-display:swap;
+    }
+    @font-face{
+      font-family:"Newslab";
+      src:url("/Users/demmerez/Git_App_Libray/bowen/partyfowlv3/src/assets/fonts/Latinotype - Newslab.otf") format("opentype");
+      font-weight:400; font-style:normal; font-display:swap;
+    }
+    @font-face{
+      font-family:"Adrenaline";
+      src:url("/Users/demmerez/Git_App_Libray/bowen/partyfowlv3/src/assets/fonts/Adrenaline-Regular.otf") format("opentype");
+      font-weight:400; font-style:normal; font-display:swap;
+    }
+    @font-face{
+      font-family:"Bartender";
+      src:url("/Users/demmerez/Git_App_Libray/bowen/partyfowlv3/src/assets/fonts/Bartender-BoldSansLetterpress.ttf") format("truetype");
+      font-weight:700; font-style:normal; font-display:swap;
+    }
+    @font-face{
+      font-family:"WoodblockSans";
+      src:url("/Users/demmerez/Git_App_Libray/bowen/partyfowlv3/src/assets/fonts/Woodblock-Sans-.otf") format("opentype");
+      font-weight:400; font-style:normal; font-display:swap;
+    }
+    @font-face{
+      font-family:"Buttergone";
+      src:url("/Users/demmerez/Git_App_Libray/bowen/partyfowlv3/src/assets/fonts/Buttergone OTF.otf") format("opentype");
+      font-weight:400; font-style:normal; font-display:swap;
+    }
+
+    :root{
+      --ink:#0a0f14;
+      --ink2:#0b141c;
+      --slate:#0f1a23;
+      --card:#11171e;
+      --card2:#0d1218;
+
+      --cream:#f5f2ea;
+      --muted:rgba(245,242,234,.72);
+
+      --red:#ff2b2b;
+      --redDeep:#c50f17;
+      --heading-gutter: clamp(22px, 6vw, 120px);
+      --heading-red: #d51f26;
+      --heading-red-glow: 0 0 18px rgba(213,31,38,.55);
+      --gold:#f3b43a;
+
+      --stroke: rgba(255,255,255,.10);
+      --stroke2: rgba(255,255,255,.14);
+
+      --glowR: 0 0 10px rgba(255,43,43,.35), 0 0 28px rgba(255,43,43,.18);
+      --glowG: 0 0 10px rgba(243,180,58,.28), 0 0 24px rgba(243,180,58,.16);
+
+      --shadow: 0 20px 70px rgba(0,0,0,.60);
+      --r: 18px;
+      --r2: 22px;
+      --red-glow: 0 0 18px rgba(255,43,43,.35);
+      --cyan-glow: 0 0 18px rgba(63,227,214,.35);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      color: var(--cream);
+      font-family: Newslab, ui-serif, Georgia, serif; /* fallback used */
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .pf-slide{
+      padding: 0;
+    }
+
+    .diff{
+      position:relative;
+      width: 100%;
+      border-radius: 0;
+      overflow:hidden;
+      box-shadow: none;
+      isolation:isolate;
+      padding: clamp(62px, 7vw, 108px) var(--heading-gutter) clamp(40px, 6vw, 84px);
+      min-height: clamp(520px, 64vh, 760px);
+      background: transparent;
+    }
+    .diff::after{
+      content:"";
+      position:absolute;
+      left:0;
+      right:0;
+      bottom:0;
+      height: clamp(160px, 24vh, 280px);
+      background:
+        linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.68) 52%, rgba(0,0,0,.96) 100%);
+      pointer-events:none;
+      z-index:1;
+    }
+
+
+    .inner{
+      position:relative;
+      z-index:2;
+      max-width: 1320px;
+      width: min(1320px, 100%);
+      margin: 0 auto;
+    }
+
+    .section-heading {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: flex-start;
+      text-align: left;
+    }
+
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Adrenaline', Impact, sans-serif;
+      font-size: clamp(18px, 1.1vw, 22px);
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--heading-red);
+      text-shadow: var(--heading-red-glow);
+      margin-bottom: 18px;
+      opacity: .95;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(213,31,38,.95), rgba(213,31,38,.35));
+      box-shadow: var(--heading-red-glow);
+    }
+
+    h2{
+      margin: 0 0 18px;
+      font-family: AshwoodExtraBold, ui-serif, Georgia, serif; /* fallback used */
+      font-size: clamp(40px, 4.3vw, 72px);
+      line-height: .95;
+      letter-spacing: .01em;
+      text-shadow: 0 1px 0 rgba(0,0,0,.35);
+      max-width: min(640px, 100%);
+      overflow-wrap: break-word;
+      word-break: break-word;
+      text-align: left;
+    }
+
+    .subhead{
+      max-width: 68ch;
+      margin: 0 0 38px;
+      font-family: Newslab, ui-serif, Georgia, serif; /* fallback used */
+      font-size: clamp(15px, 1.2vw, 18px);
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: clamp(14px, 1.8vw, 22px);
+      align-items:stretch;
+      margin-top: 8px;
+      perspective: 1200px;
+      justify-content: flex-start;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .card{
+      position:relative;
+      border-radius: 16px;
+      background: #000;
+      border: 1px solid rgba(255,255,255,.10);
+      box-shadow: 0 14px 34px rgba(0,0,0,.52);
+      overflow:hidden;
+      padding: 20px 20px 18px;
+      min-height: 320px;
+      transform-style: preserve-3d;
+      transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease, filter .28s ease;
+      will-change: transform;
+    }
+
+    /* card dust + texture */
+    .card::before{
+      content:"";
+      position:absolute; inset:0;
+      background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,.030) 0px, rgba(255,255,255,.020) 1px, rgba(0,0,0,0) 4px, rgba(0,0,0,0) 9px),
+        radial-gradient(520px 380px at 20% 20%, rgba(255,255,255,.08), rgba(255,255,255,0) 55%),
+        radial-gradient(520px 380px at 80% 70%, rgba(255,255,255,.06), rgba(255,255,255,0) 60%);
+      opacity:.18;
+      mix-blend-mode: overlay;
+      pointer-events:none;
+    }
+
+    .card::after{
+      content:"";
+      position:absolute; inset:0;
+      background: radial-gradient(600px 320px at 50% 110%, rgba(0,0,0,.0), rgba(0,0,0,.55) 70%);
+      opacity:.25;
+      pointer-events:none;
+    }
+
+    .card:nth-child(1){ transform: rotateZ(-4deg) translateY(10px) translateX(-4px); }
+    .card:nth-child(2){ transform: rotateZ(0deg) translateY(0px); }
+    .card:nth-child(3){ transform: rotateZ(4deg) translateY(10px) translateX(4px); }
+
+    .card:hover{
+      transform: translateY(-4px) rotateZ(0deg) scale(1.01);
+      border-color: rgba(255,255,255,.18);
+      box-shadow: 0 22px 60px rgba(0,0,0,.62), 0 0 0 1px rgba(255,255,255,.03) inset;
+      filter: saturate(1.05);
+    }
+
+    /* Photo media (replaces iconWrap) */
+    .cardMedia{
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,0)),
+        linear-gradient(180deg, rgba(17,23,30,.85), rgba(13,18,24,.95));
+      border: 1px solid rgba(255,255,255,.10);
+      box-shadow: 0 14px 34px rgba(0,0,0,.45);
+      transform: translateZ(12px);
+      aspect-ratio: 3/4;
+      position: relative;
+      isolation: isolate;
+    }
+
+    .cardMedia::after{
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(700px 220px at 80% 30%, rgba(255,255,255,.10), rgba(255,255,255,0) 60%),
+        radial-gradient(520px 240px at 18% 78%, rgba(0,0,0,0), rgba(0,0,0,.55) 72%);
+      opacity: .22;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .cardMedia img{
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover; /* fill the frame */
+      object-position: center;
+      background: transparent;
+      filter: contrast(1.05) saturate(1.02);
+      transform: scale(1.04); /* slightly larger to eat the inner gap */
+      position: relative;
+      z-index: 1;
+      padding: 0; /* remove inner margin */
+    }
+
+    /* subtle colored glow per card */
+    .cardMedia.red{ box-shadow: 0 14px 34px rgba(0,0,0,.45), var(--glowR); }
+    .cardMedia.orange{ box-shadow: 0 14px 34px rgba(0,0,0,.45), 0 0 12px rgba(255,140,0,.20), 0 0 26px rgba(255,140,0,.12); }
+    .cardMedia.gold{ box-shadow: 0 14px 34px rgba(0,0,0,.45), var(--glowG); }
+
+    /* tighten body copy once media exists */
+    .card{ padding: 22px 22px 22px; }
+
+    .card h3{
+      margin: 2px 0 10px;
+      font-family: AshwoodCondensed, ui-sans-serif, system-ui, sans-serif; /* fallback used */
+      font-size: 28px;
+      letter-spacing: .03em;
+      color: rgba(255,255,255,.96);
+      transform: translateZ(10px);
+    }
+
+    .card p{
+      margin: 0;
+      color: rgba(255,255,255,.74);
+      font-size: 14px;
+      line-height: 1.6;
+      transform: translateZ(8px);
+      max-width: 34ch;
+    }
+
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .section-heading{
+        align-items: center;
+        text-align: center;
+      }
+      .card:nth-child(1),
+      .card:nth-child(2),
+      .card:nth-child(3){
+        transform: none;
+        min-height: 320px;
+      }
+      .card:hover{ transform: translateY(-5px); }
+      .subhead{ margin-bottom: 18px; }
+      h2 {
+        white-space: normal;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 900px){
+      .diff{
+        padding: clamp(32px, 6vw, 52px);
+      }
+      .cards{
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: clamp(16px, 5vw, 22px);
+        padding: clamp(18px, 5vw, 28px);
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: clamp(20px, 8vw, 30px);
+        -webkit-overflow-scrolling: touch;
+        align-items: stretch;
+        justify-content: center;
+        scroll-behavior: smooth;
+      }
+      .cards::-webkit-scrollbar {
+        height: 4px;
+      }
+      .cards::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.32);
+        border-radius: 999px;
+      }
+      .card{
+        min-height: 320px;
+        padding: clamp(20px, 4vw, 26px);
+        flex: 0 0 min(90vw, 520px);
+        width: min(90vw, 520px);
+        max-width: 520px;
+        scroll-snap-align: center;
+        scroll-snap-stop: always;
+        margin-inline: auto;
+        transform: none;
+      }
+      .cardMedia{
+        min-height: clamp(220px, 48vw, 300px);
+      }
+      .card h3{
+        font-size: clamp(22px, 6vw, 26px);
+        text-align: center;
+      }
+      .card p{
+        font-size: clamp(13px, 3vw, 15px);
+        max-width: 100%;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 720px){
+      .diff{
+        padding-inline: clamp(20px, 5vw, 30px);
+      }
+      .section-heading{
+        align-items: center;
+        text-align: center;
+      }
+      h2{
+        font-size: clamp(32px, 8vw, 44px);
+      }
+    }
+
+    @media (max-width: 560px){
+      .diff{ padding: 22px; border-radius: 0; }
+      .card{ padding: 22px 18px 18px; }
+      .card h3{ font-size: 26px; }
+      h2 {
+        font-size: clamp(26px, 9vw, 34px);
+        text-align: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      .card{ transition:none !important; }
+    }
+  </style>
+</head>
+<body>
+  <section class="pf-slide" aria-label="Our Differentiators">
+    <div class="diff about-menu-slice about-menu-slice--plain" id="differentiators">
+      <div class="inner">
+        <header class="section-heading">
+          <span class="eyebrow">What sets us apart</span>
+
+          <h2 data-title-split>Our Differentiators</h2>
+          <p class="subhead">
+            Three reasons people keep coming back: <strong style="color:rgba(245,242,234,.92); font-weight:600;">Bold Flavor</strong> that hits,
+            <strong style="color:rgba(245,242,234,.92); font-weight:600;">Party Vibes</strong> that carry the night, and
+            <strong style="color:rgba(245,242,234,.92); font-weight:600;">Fun for Any Occasion</strong> from quick bites to full-on celebrations.
+          </p>
+        </header>
+
+        <div class="cards" role="list" aria-label="Three differentiators">
+          <!-- Card 1 -->
+          <article class="card" role="listitem" aria-label="Bold Flavor">
+            <div class="cardMedia red" aria-hidden="true">
+              <img src="../../assets/img/about/Our-Differentiators/01.png" alt="Bold Flavor" loading="lazy" decoding="async" />
+            </div>
+            <h3>Bold Flavor</h3>
+            <p>
+              Crunch, heat, and sauces that don’t play polite. Pick your spice level and let the flavor do the talking.
+            </p>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="card" role="listitem" aria-label="Party Vibes">
+            <div class="cardMedia orange" aria-hidden="true">
+              <img src="../../assets/img/about/Our-Differentiators/02.png" alt="Party Vibes" loading="lazy" decoding="async" />
+            </div>
+            <h3>Party Vibes</h3>
+            <p>
+              Neon energy, cold drinks, loud laughs. This is hot chicken with a nightlife pulse.
+            </p>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="card" role="listitem" aria-label="Fun for Any Occasion">
+            <div class="cardMedia gold" aria-hidden="true">
+              <img src="../../assets/img/about/Our-Differentiators/03.png" alt="Fun for Any Occasion" loading="lazy" decoding="async" />
+            </div>
+            <h3>Fun for Any Occasion</h3>
+            <p>
+              Game days, birthdays, late-night cravings, office feeds. Whatever the plan, we make it easy to go big.
+            </p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

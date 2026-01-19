@@ -1,0 +1,1475 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>Party Fowl — News • Hero</title>
+
+  <style>
+    /* ==========================================================
+       PARTY FOWL — NEWS / HERO (Template #4)
+       Slide scope ONLY. No global nav/footer.
+       Assumptions:
+       - News landing hero includes: title, short intro, quick CTAs,
+         and a premium visual system (neon red glow + grain).
+       - Category bar exists later in page (separate partial), but we
+         include a compact "chips" teaser inside hero for UX.
+       Typography default map (if design.md not loaded here):
+       headings → Ashwood Extra Bold
+       subheads → Ashwood Condensed
+       body → Newslab
+       accents/labels → Adrenaline
+       decorative stamp/seal → Bartender or Woodblock
+       alt display → Buttergone
+       ========================================================== */
+
+    /* -------------------------
+       Fonts (LOCAL ONLY)
+       ------------------------- */
+    @font-face{
+      font-family:"PF-Ashwood-ExtraBold";
+      src:url("/Users/demmerez/Git_App_Libray/bowen/partyfowlv3/src/assets/fonts/Ashwood Extra Bold WF Regular.ttf") format("truetype");
+      font-weight:800;
+      font-style:normal;
+      font-display:swap;
+    }
+    @font-face{
+      font-family:"PF-Ashwood-Condensed";
+      src:url("/Users/demmerez/Git_App_Libray/bowen/partyfowlv3/src/assets/fonts/Ashwood Condensed WF Regular.ttf") format("truetype");
+      font-weight:400;
+      font-style:normal;
+      font-display:swap;
+    }
+    @font-face{
+      font-family:"PF-Newslab";
+      src:url("/Users/demmerez/Git_App_Libray/bowen/partyfowlv3/src/assets/fonts/Latinotype - Newslab.otf") format("opentype");
+      font-weight:400;
+      font-style:normal;
+      font-display:swap;
+    }
+    @font-face{
+      font-family:"PF-Newslab";
+      src:url("/Users/demmerez/Git_App_Libray/bowen/partyfowlv3/src/assets/fonts/Latinotype - Newslab.otf") format("opentype");
+      font-weight:700;
+      font-style:normal;
+      font-display:swap;
+    }
+    @font-face{
+      font-family:"PF-Adrenaline";
+      src:url("/Users/demmerez/Git_App_Libray/bowen/partyfowlv3/src/assets/fonts/Adrenaline-Regular.otf") format("opentype");
+      font-weight:400;
+      font-style:normal;
+      font-display:swap;
+    }
+    @font-face{
+      font-family:"PF-Bartender";
+      src:url("/Users/demmerez/Git_App_Libray/bowen/partyfowlv3/src/assets/fonts/Bartender-BoldSansLetterpress.ttf") format("truetype");
+      font-weight:700;
+      font-style:normal;
+      font-display:swap;
+    }
+    @font-face{
+      font-family:"PF-Buttergone";
+      src:url("/Users/demmerez/Git_App_Libray/bowen/partyfowlv3/src/assets/fonts/Buttergone OTF.otf") format("opentype");
+      font-weight:400;
+      font-style:normal;
+      font-display:swap;
+    }
+    @font-face{
+      font-family:"PF-Woodblock";
+      src:url("/Users/demmerez/Git_App_Libray/bowen/partyfowlv3/src/assets/fonts/Woodblock-Sans-.otf") format("opentype");
+      font-weight:400;
+      font-style:normal;
+      font-display:swap;
+    }
+
+    /* -------------------------
+       Tokens (slide-scoped)
+       ------------------------- */
+    :root{
+      --bg-0:#070708;
+      --bg-1:#0b0b0e;
+      --bg-2:#101015;
+      --ink:#f3f3f4;
+      --muted:rgba(243,243,244,.72);
+      --muted2:rgba(243,243,244,.56);
+
+      --card:#0d0d11cc;
+      --card2:#0c0c10e6;
+      --stroke:rgba(255,255,255,.08);
+      --stroke2:rgba(255,255,255,.12);
+
+      --red:#ff1a2d;
+      --red2:#ff3041;
+      --red3:#ff5a66;
+      --amber:#ffb020;
+
+      --shadow:0 22px 70px rgba(0,0,0,.6);
+      --shadow2:0 12px 40px rgba(0,0,0,.55);
+
+      --glow:0 0 16px rgba(255,26,45,.25), 0 0 48px rgba(255,26,45,.18);
+      --glow2:0 0 10px rgba(255,26,45,.38), 0 0 70px rgba(255,26,45,.20);
+      --glowHard:0 0 12px rgba(255,26,45,.58), 0 0 120px rgba(255,26,45,.22);
+
+      --radius-xl:28px;
+      --radius-lg:18px;
+      --radius-md:14px;
+      --radius-sm:12px;
+
+      --container: min(1200px, calc(100vw - 48px));
+      --containerWide: min(1320px, calc(100vw - 48px));
+
+      --ease: cubic-bezier(.2,.8,.2,1);
+      --ease2: cubic-bezier(.16,1,.3,1);
+      --dur-1:220ms;
+      --dur-2:480ms;
+      --dur-3:900ms;
+
+      --grid-gap:22px;
+    }
+
+    /* -------------------------
+       Base
+       ------------------------- */
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      background:
+        radial-gradient(1200px 700px at 15% 12%, rgba(255,26,45,.16), transparent 62%),
+        radial-gradient(900px 600px at 88% 12%, rgba(255,26,45,.12), transparent 62%),
+        radial-gradient(700px 500px at 50% 92%, rgba(255,26,45,.10), transparent 66%),
+        linear-gradient(180deg, var(--bg-0), var(--bg-1) 40%, var(--bg-0));
+      color:var(--ink);
+      font-family: PF-Newslab, ui-serif, Georgia, "Times New Roman", serif; /* fallback */
+      overflow-x:hidden;
+    }
+
+    .pf-slide{
+      position:relative;
+      min-height: 100vh;
+      isolation:isolate;
+    }
+
+    /* Subtle noise overlay (premium grain) */
+    .pf-slide::before{
+      content:"";
+      position:absolute; inset:-2px;
+      pointer-events:none;
+      background-image:
+        url("https://images.unsplash.com/photo-1542204165-65bf26472b9b?auto=format&fit=crop&w=1200&q=40&sat=-100"); /* film grain-ish texture */
+      opacity:.06;
+      mix-blend-mode: overlay;
+      filter: contrast(1.2) brightness(.9);
+      z-index:0;
+      transform: translateZ(0);
+    }
+
+    /* Soft vignette */
+    .pf-slide::after{
+      content:"";
+      position:absolute; inset:0;
+      pointer-events:none;
+      background:
+        radial-gradient(1100px 640px at 40% 25%, transparent 30%, rgba(0,0,0,.55) 100%),
+        radial-gradient(900px 620px at 70% 85%, transparent 22%, rgba(0,0,0,.56) 100%);
+      z-index:0;
+    }
+
+    /* -------------------------
+       Hero wrapper
+       ------------------------- */
+    .news-hero{
+      position:relative;
+      z-index:1;
+      padding: 34px 0 34px;
+    }
+
+    .news-hero__topline{
+      width: var(--containerWide);
+      margin: 0 auto 18px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 18px;
+    }
+
+    .crumbs{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      opacity:.95;
+      min-width: 0;
+    }
+
+    .crumbs__badge{
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border: 1px solid rgba(255,255,255,.10);
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      white-space: nowrap;
+    }
+
+    .crumbs__dot{
+      width: 9px; height: 9px;
+      border-radius: 999px;
+      background: var(--red);
+      box-shadow: var(--glowHard);
+      flex: 0 0 auto;
+      animation: dotPulse 2.2s var(--ease) infinite;
+    }
+
+    .crumbs__label{
+      font-family: PF-Adrenaline, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; /* fallback */
+      letter-spacing: .14em;
+      font-size: 12px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.82);
+    }
+
+    .crumbs__path{
+      color: rgba(255,255,255,.62);
+      font-size: 13px;
+      overflow:hidden;
+      text-overflow: ellipsis;
+    }
+
+    .quick-actions{
+      display:flex;
+      align-items:center;
+      justify-content:flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .qa-btn{
+      appearance:none;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(12,12,16,.50);
+      color: rgba(255,255,255,.88);
+      padding: 10px 12px;
+      border-radius: 999px;
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      cursor:pointer;
+      transition: transform var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease), background var(--dur-1) var(--ease), box-shadow var(--dur-1) var(--ease), color var(--dur-1) var(--ease);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0,0,0,.28);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .qa-btn::before{
+      content:"";
+      position:absolute; inset:-1px;
+      background: radial-gradient(240px 80px at 18% 18%, rgba(255,26,45,.22), transparent 60%);
+      opacity:0;
+      transition: opacity var(--dur-2) var(--ease);
+      pointer-events:none;
+    }
+
+    .qa-btn:hover{
+      transform: translateY(-2px);
+      border-color: rgba(255,26,45,.40);
+      box-shadow: 0 18px 46px rgba(0,0,0,.38), 0 0 0 1px rgba(255,26,45,.12), var(--glow);
+      background: rgba(16,16,22,.62);
+      color: rgba(255,255,255,.96);
+    }
+    .qa-btn:hover::before{ opacity:1; }
+    .qa-btn:active{ transform: translateY(-1px) scale(.99); }
+    .qa-btn:focus-visible{
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(255,26,45,.22), 0 0 0 1px rgba(255,26,45,.35), var(--glow);
+      border-color: rgba(255,26,45,.55);
+    }
+
+    .qa-btn__icon{
+      width: 18px; height: 18px;
+      color: rgba(255,255,255,.86);
+      filter: drop-shadow(0 0 10px rgba(255,26,45,.16));
+      flex:0 0 auto;
+    }
+    .qa-btn__text{
+      font-family: PF-Ashwood-Condensed, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; /* fallback */
+      letter-spacing: .06em;
+      font-size: 14px;
+      text-transform: uppercase;
+      translate: 0 0.5px;
+      white-space: nowrap;
+    }
+
+    /* -------------------------
+       Main hero grid
+       ------------------------- */
+    .news-hero__grid{
+      width: var(--containerWide);
+      margin: 0 auto;
+      display:grid;
+      grid-template-columns: 1.18fr .82fr;
+      gap: var(--grid-gap);
+      align-items: stretch;
+    }
+
+    /* Left: content panel */
+    .hero-panel{
+      position:relative;
+      border-radius: var(--radius-xl);
+      overflow:hidden;
+      box-shadow: var(--shadow);
+      border:1px solid rgba(255,255,255,.10);
+      background:
+        radial-gradient(800px 360px at 18% 22%, rgba(255,26,45,.18), transparent 60%),
+        radial-gradient(540px 300px at 72% 22%, rgba(255,26,45,.12), transparent 60%),
+        linear-gradient(180deg, rgba(12,12,16,.72), rgba(8,8,10,.82));
+      min-height: 520px;
+    }
+
+    /* Background media */
+    .hero-media{
+      position:absolute; inset:0;
+      z-index:0;
+    }
+
+    .hero-media picture,
+    .hero-media img{
+      width:100%;
+      height:100%;
+      display:block;
+    }
+
+    .hero-media img{
+      object-fit: cover;
+      object-position: 62% 45%;
+      filter: saturate(1.02) contrast(1.05) brightness(.65);
+      transform: scale(1.02);
+      transition: transform 2.6s var(--ease2), filter 1.2s var(--ease);
+      will-change: transform;
+    }
+
+    .hero-panel:hover .hero-media img{
+      transform: scale(1.06);
+      filter: saturate(1.06) contrast(1.08) brightness(.70);
+    }
+
+    /* Media overlays: neon wash + vignette */
+    .hero-media::after{
+      content:"";
+      position:absolute; inset:0;
+      background:
+        radial-gradient(800px 520px at 22% 22%, rgba(255,26,45,.34), transparent 66%),
+        radial-gradient(720px 520px at 78% 18%, rgba(255,26,45,.22), transparent 66%),
+        linear-gradient(90deg, rgba(0,0,0,.82) 0%, rgba(0,0,0,.55) 40%, rgba(0,0,0,.52) 60%, rgba(0,0,0,.78) 100%);
+      opacity: .92;
+      pointer-events:none;
+    }
+
+    .hero-media::before{
+      content:"";
+      position:absolute; inset:0;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.44), rgba(0,0,0,.70)),
+        radial-gradient(760px 600px at 40% 55%, transparent 35%, rgba(0,0,0,.70) 100%);
+      opacity:.90;
+      pointer-events:none;
+      mix-blend-mode: multiply;
+    }
+
+    /* Content inside hero */
+    .hero-content{
+      position:relative;
+      z-index:1;
+      height:100%;
+      padding: 34px 36px 28px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      gap: 22px;
+    }
+
+    .hero-head{
+      max-width: 640px;
+    }
+
+    .kicker{
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(10,10,14,.55);
+      box-shadow: 0 18px 60px rgba(0,0,0,.38);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .kicker__tag{
+      font-family: PF-Adrenaline, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      font-size: 12px;
+      color: rgba(255,255,255,.86);
+      white-space:nowrap;
+    }
+
+    .kicker__sep{
+      width: 1px; height: 14px;
+      background: rgba(255,255,255,.18);
+    }
+
+    .kicker__sub{
+      font-size: 13px;
+      color: rgba(255,255,255,.70);
+      white-space:nowrap;
+    }
+
+    .hero-title{
+      margin: 14px 0 10px;
+      font-family: PF-Ashwood-ExtraBold, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      font-size: clamp(44px, 4.6vw, 78px);
+      line-height: .92;
+      text-shadow:
+        0 2px 0 rgba(0,0,0,.40),
+        0 18px 80px rgba(0,0,0,.55),
+        0 0 26px rgba(255,26,45,.22);
+    }
+
+    .hero-title .neon{
+      color: var(--ink);
+      position:relative;
+      display:inline-block;
+    }
+
+    .hero-title .neon::after{
+      content:"";
+      position:absolute;
+      left:-10px; right:-10px; bottom: 8px;
+      height: 14px;
+      background: radial-gradient(160px 22px at 50% 50%, rgba(255,255,255,.85), transparent 68%);
+      filter: blur(6px);
+      opacity:.55;
+      pointer-events:none;
+      z-index:-1;
+    }
+
+    .hero-subtitle{
+      margin: 0;
+      max-width: 56ch;
+      color: rgba(255,255,255,.76);
+      font-size: 16.5px;
+      line-height: 1.55;
+      letter-spacing: .01em;
+    }
+
+    .hero-subtitle b{
+      color: rgba(255,255,255,.92);
+      font-weight:700;
+    }
+
+    /* CTA row */
+    .hero-actions{
+      display:flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .btn{
+      appearance:none;
+      border:0;
+      cursor:pointer;
+      border-radius: 999px;
+      padding: 12px 16px;
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      text-decoration:none;
+      user-select:none;
+      position:relative;
+      overflow:hidden;
+      transition: transform var(--dur-1) var(--ease), box-shadow var(--dur-1) var(--ease), background var(--dur-1) var(--ease), color var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease);
+      will-change: transform;
+    }
+
+    .btn__label{
+      font-family: PF-Ashwood-Condensed, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-size: 14px;
+      translate: 0 0.5px;
+      white-space: nowrap;
+    }
+
+    .btn__icon{
+      width: 18px; height: 18px;
+      flex:0 0 auto;
+    }
+
+    .btn--primary{
+      background: linear-gradient(180deg, rgba(255,26,45,.98), rgba(200,10,28,.92));
+      color: #0a0a0d;
+      box-shadow: 0 18px 52px rgba(0,0,0,.42), 0 0 0 1px rgba(255,26,45,.35), var(--glow2);
+    }
+
+    .btn--primary::before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(220px 80px at 30% 20%, rgba(255,255,255,.35), transparent 62%);
+      opacity:.75;
+      mix-blend-mode: soft-light;
+      pointer-events:none;
+      transition: opacity var(--dur-2) var(--ease);
+    }
+
+    .btn--primary:hover{
+      transform: translateY(-2px);
+      box-shadow: 0 24px 62px rgba(0,0,0,.52), 0 0 0 1px rgba(255,26,45,.55), var(--glowHard);
+    }
+    .btn--primary:hover::before{ opacity: 1; }
+    .btn--primary:active{ transform: translateY(-1px) scale(.99); }
+
+    .btn--ghost{
+      background: rgba(12,12,16,.52);
+      color: rgba(255,255,255,.92);
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: 0 16px 46px rgba(0,0,0,.40);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .btn--ghost::before{
+      content:"";
+      position:absolute; inset:-1px;
+      background: radial-gradient(240px 90px at 20% 20%, rgba(255,26,45,.22), transparent 60%);
+      opacity:0;
+      transition: opacity var(--dur-2) var(--ease);
+      pointer-events:none;
+    }
+
+    .btn--ghost:hover{
+      transform: translateY(-2px);
+      border-color: rgba(255,26,45,.42);
+      box-shadow: 0 22px 58px rgba(0,0,0,.46), var(--glow);
+    }
+    .btn--ghost:hover::before{ opacity: 1; }
+    .btn--ghost:active{ transform: translateY(-1px) scale(.99); }
+
+    .btn:focus-visible{
+      outline:none;
+      box-shadow: 0 0 0 4px rgba(255,26,45,.22), 0 0 0 1px rgba(255,26,45,.35), var(--glow);
+    }
+
+    /* Chips teaser (Press / Events / Deals) */
+    .chips{
+      display:flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 10px;
+    }
+
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap: 9px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(10,10,14,.46);
+      color: rgba(255,255,255,.84);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 14px 46px rgba(0,0,0,.30);
+      transition: transform var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease), box-shadow var(--dur-1) var(--ease), background var(--dur-1) var(--ease);
+      cursor:pointer;
+      user-select:none;
+    }
+
+    .chip__pill{
+      width: 8px; height: 8px;
+      border-radius: 99px;
+      background: rgba(255,255,255,.35);
+      box-shadow: 0 0 0 1px rgba(255,255,255,.10);
+      transition: background var(--dur-1) var(--ease), box-shadow var(--dur-1) var(--ease);
+      flex:0 0 auto;
+    }
+
+    .chip__text{
+      font-family: PF-Ashwood-Condensed, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-size: 13px;
+      translate: 0 .5px;
+    }
+
+    .chip:hover{
+      transform: translateY(-2px);
+      border-color: rgba(255,26,45,.40);
+      box-shadow: 0 20px 56px rgba(0,0,0,.42), var(--glow);
+      background: rgba(16,16,22,.58);
+    }
+
+    .chip:hover .chip__pill{
+      background: var(--red);
+      box-shadow: 0 0 0 1px rgba(255,26,45,.40), 0 0 18px rgba(255,26,45,.35);
+    }
+
+    .chip[aria-current="true"]{
+      border-color: rgba(255,26,45,.58);
+      background: linear-gradient(180deg, rgba(255,26,45,.22), rgba(14,14,18,.58));
+      box-shadow: 0 22px 62px rgba(0,0,0,.46), 0 0 0 1px rgba(255,26,45,.16), var(--glow2);
+    }
+    .chip[aria-current="true"] .chip__pill{
+      background: var(--red);
+      box-shadow: 0 0 0 1px rgba(255,26,45,.46), 0 0 22px rgba(255,26,45,.38);
+    }
+
+    /* Bottom meta row */
+    .hero-meta{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      border-top: 1px solid rgba(255,255,255,.10);
+      padding-top: 16px;
+      margin-top: 16px;
+    }
+
+    .meta-left{
+      display:flex;
+      align-items:center;
+      gap: 14px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .stamp{
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px dashed rgba(255,255,255,.18);
+      background: rgba(8,8,10,.52);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 18px 58px rgba(0,0,0,.42);
+      transform: rotate(-1.2deg);
+    }
+
+    .stamp__seal{
+      width: 34px; height: 34px;
+      border-radius: 12px;
+      background:
+        radial-gradient(16px 16px at 30% 30%, rgba(255,255,255,.22), transparent 60%),
+        linear-gradient(180deg, rgba(255,26,45,.95), rgba(180,10,25,.86));
+      box-shadow: 0 14px 40px rgba(0,0,0,.42), var(--glow);
+      display:grid;
+      place-items:center;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .stamp__seal::after{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(160px 60px at 20% 10%, rgba(255,255,255,.25), transparent 55%);
+      opacity:.85;
+      mix-blend-mode:soft-light;
+    }
+
+    .stamp__seal svg{
+      width: 18px; height: 18px;
+      color:#12060a;
+      position:relative;
+      z-index:1;
+    }
+
+    .stamp__text{
+      display:flex;
+      flex-direction:column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .stamp__top{
+      font-family: PF-Bartender, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-size: 12px;
+      color: rgba(255,255,255,.88);
+      white-space:nowrap;
+    }
+
+    .stamp__bottom{
+      font-size: 13px;
+      color: rgba(255,255,255,.68);
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow: ellipsis;
+      max-width: 44ch;
+    }
+
+    .meta-stats{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content:flex-end;
+    }
+
+    .stat{
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(10,10,14,.44);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 16px 46px rgba(0,0,0,.30);
+    }
+
+    .stat svg{
+      width: 18px; height: 18px;
+      color: rgba(255,255,255,.82);
+      filter: drop-shadow(0 0 10px rgba(255,26,45,.16));
+    }
+
+    .stat__text{
+      display:flex;
+      flex-direction:column;
+      gap: 2px;
+      translate: 0 .5px;
+    }
+
+    .stat__k{
+      font-family: PF-Ashwood-Condensed, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      letter-spacing: .10em;
+      text-transform: uppercase;
+      font-size: 12px;
+      color: rgba(255,255,255,.78);
+      line-height: 1;
+    }
+
+    .stat__v{
+      font-size: 13px;
+      color: rgba(255,255,255,.66);
+      line-height: 1.1;
+      white-space:nowrap;
+    }
+
+    /* Right: featured card stack (teaser of latest items) */
+    .side-stack{
+      display:flex;
+      flex-direction:column;
+      gap: var(--grid-gap);
+      min-height: 520px;
+    }
+
+    .stack-card{
+      position:relative;
+      flex: 1 1 auto;
+      border-radius: var(--radius-xl);
+      overflow:hidden;
+      border: 1px solid rgba(255,255,255,.10);
+      background:
+        radial-gradient(520px 240px at 20% 20%, rgba(255,26,45,.18), transparent 60%),
+        linear-gradient(180deg, rgba(12,12,16,.68), rgba(8,8,10,.82));
+      box-shadow: var(--shadow2);
+      min-height: 248px;
+    }
+
+    .stack-card__media{
+      position:absolute; inset:0;
+      z-index:0;
+    }
+
+    .stack-card__media img{
+      width:100%;
+      height:100%;
+      display:block;
+      object-fit: cover;
+      object-position: 55% 40%;
+      filter: saturate(1.0) contrast(1.07) brightness(.62);
+      transform: scale(1.03);
+      transition: transform 2.4s var(--ease2), filter 1.2s var(--ease);
+      will-change: transform;
+    }
+
+    .stack-card:hover .stack-card__media img{
+      transform: scale(1.07);
+      filter: saturate(1.06) contrast(1.10) brightness(.68);
+    }
+
+    .stack-card__media::after{
+      content:"";
+      position:absolute; inset:0;
+      background:
+        radial-gradient(520px 320px at 30% 20%, rgba(255,26,45,.32), transparent 62%),
+        linear-gradient(180deg, rgba(0,0,0,.46), rgba(0,0,0,.86));
+      opacity:.92;
+      pointer-events:none;
+    }
+
+    .stack-card__content{
+      position:relative;
+      z-index:1;
+      height:100%;
+      padding: 22px 22px 20px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      gap: 14px;
+    }
+
+    .stack-card__head{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap: 12px;
+    }
+
+    .stack-card__eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(10,10,14,.52);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 16px 44px rgba(0,0,0,.32);
+      max-width: 100%;
+    }
+
+    .stack-card__eyebrow .pill{
+      width: 8px; height: 8px;
+      border-radius: 99px;
+      background: var(--red);
+      box-shadow: 0 0 14px rgba(255,26,45,.38);
+      flex:0 0 auto;
+    }
+
+    .stack-card__eyebrow .txt{
+      font-family: PF-Adrenaline, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      font-size: 11px;
+      color: rgba(255,255,255,.84);
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stack-card__link{
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      color: rgba(255,255,255,.88);
+      text-decoration:none;
+      font-family: PF-Ashwood-Condensed, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-size: 13px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(12,12,16,.42);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: transform var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease), box-shadow var(--dur-1) var(--ease);
+      white-space: nowrap;
+    }
+
+    .stack-card__link svg{
+      width: 16px; height: 16px;
+      color: rgba(255,255,255,.80);
+      translate: 0 -0.5px;
+      transition: transform var(--dur-1) var(--ease);
+    }
+
+    .stack-card__link:hover{
+      transform: translateY(-2px);
+      border-color: rgba(255,26,45,.42);
+      box-shadow: var(--glow);
+    }
+    .stack-card__link:hover svg{ transform: translateX(2px); }
+    .stack-card__link:focus-visible{
+      outline:none;
+      box-shadow: 0 0 0 4px rgba(255,26,45,.22), 0 0 0 1px rgba(255,26,45,.35), var(--glow);
+      border-color: rgba(255,26,45,.55);
+    }
+
+    .stack-card__title{
+      margin: 0;
+      font-family: PF-Ashwood-ExtraBold, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      font-size: 26px;
+      line-height: .98;
+      text-shadow: 0 18px 64px rgba(0,0,0,.62), 0 0 18px rgba(255,26,45,.18);
+      max-width: 22ch;
+    }
+
+    .stack-card__desc{
+      margin: 8px 0 0;
+      font-size: 14.5px;
+      color: rgba(255,255,255,.72);
+      line-height: 1.5;
+      max-width: 42ch;
+    }
+
+    .stack-card__footer{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+      border-top: 1px solid rgba(255,255,255,.10);
+      padding-top: 12px;
+    }
+
+    .mini-meta{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .mini-meta__avatar{
+      width: 34px; height: 34px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.12);
+      background:
+        radial-gradient(14px 14px at 30% 30%, rgba(255,255,255,.18), transparent 60%),
+        linear-gradient(180deg, rgba(255,26,45,.22), rgba(10,10,14,.62));
+      box-shadow: 0 14px 44px rgba(0,0,0,.36), 0 0 0 1px rgba(255,26,45,.12);
+      display:grid;
+      place-items:center;
+      overflow:hidden;
+    }
+
+    .mini-meta__avatar svg{
+      width: 18px; height: 18px;
+      color: rgba(255,255,255,.86);
+      filter: drop-shadow(0 0 12px rgba(255,26,45,.16));
+    }
+
+    .mini-meta__text{
+      display:flex;
+      flex-direction:column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .mini-meta__k{
+      font-family: PF-Ashwood-Condensed, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      letter-spacing: .10em;
+      text-transform: uppercase;
+      font-size: 12px;
+      color: rgba(255,255,255,.74);
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .mini-meta__v{
+      font-size: 13px;
+      color: rgba(255,255,255,.62);
+      line-height: 1.1;
+      white-space: nowrap;
+      overflow:hidden;
+      text-overflow: ellipsis;
+      max-width: 24ch;
+    }
+
+    .badge-hot{
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,26,45,.42);
+      background: rgba(255,26,45,.16);
+      box-shadow: 0 16px 52px rgba(0,0,0,.42), 0 0 18px rgba(255,26,45,.20);
+      color: rgba(255,255,255,.90);
+      font-family: PF-Adrenaline, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .badge-hot svg{
+      width: 16px; height: 16px;
+      color: rgba(255,255,255,.88);
+      filter: drop-shadow(0 0 10px rgba(255,26,45,.26));
+    }
+
+    /* -------------------------
+       Motion: entry animations
+       ------------------------- */
+    .reveal{
+      opacity:0;
+      transform: translateY(10px);
+      animation: riseIn var(--dur-3) var(--ease2) forwards;
+    }
+
+    .reveal.d2{ animation-delay: 120ms; }
+    .reveal.d3{ animation-delay: 220ms; }
+    .reveal.d4{ animation-delay: 320ms; }
+    .reveal.d5{ animation-delay: 420ms; }
+    .reveal.d6{ animation-delay: 520ms; }
+
+    @keyframes riseIn{
+      from{ opacity:0; transform: translateY(14px); filter: blur(4px); }
+      to{ opacity:1; transform: translateY(0); filter: blur(0); }
+    }
+
+    @keyframes dotPulse{
+      0%,100%{ transform: scale(1); opacity:.9; }
+      50%{ transform: scale(1.35); opacity:1; }
+    }
+
+    /* Ambient neon sweep */
+    .neon-sweep{
+      position:absolute;
+      inset:-40% -40%;
+      background: radial-gradient(460px 220px at 30% 30%, rgba(255,26,45,.22), transparent 70%);
+      filter: blur(10px);
+      opacity:.55;
+      animation: sweep 7.5s var(--ease2) infinite;
+      pointer-events:none;
+      z-index:0;
+    }
+
+    @keyframes sweep{
+      0%{ transform: translate3d(-6%, -4%, 0) rotate(0deg); opacity:.45; }
+      50%{ transform: translate3d(6%, 5%, 0) rotate(8deg); opacity:.62; }
+      100%{ transform: translate3d(-6%, -4%, 0) rotate(0deg); opacity:.45; }
+    }
+
+    /* -------------------------
+       Accessibility helpers
+       ------------------------- */
+    .sr-only{
+      position:absolute;
+      width:1px;
+      height:1px;
+      padding:0;
+      margin:-1px;
+      overflow:hidden;
+      clip:rect(0,0,0,0);
+      white-space:nowrap;
+      border:0;
+    }
+
+    /* -------------------------
+       Responsive
+       ------------------------- */
+    @media (max-width: 1080px){
+      :root{ --grid-gap: 18px; }
+      .news-hero__grid{
+        grid-template-columns: 1fr;
+      }
+      .side-stack{ min-height: unset; }
+      .hero-panel{ min-height: 560px; }
+      .stack-card{ min-height: 260px; }
+      .news-hero__topline{
+        margin-bottom: 14px;
+      }
+    }
+
+    @media (max-width: 720px){
+      .news-hero{ padding: 22px 0 22px; }
+      .news-hero__topline,
+      .news-hero__grid{
+        width: min(720px, calc(100vw - 28px));
+      }
+      .hero-content{ padding: 24px 18px 18px; }
+      .hero-panel{ border-radius: 22px; }
+      .stack-card{ border-radius: 22px; }
+      .hero-title{ font-size: clamp(40px, 10vw, 56px); }
+      .hero-subtitle{ font-size: 15.5px; }
+      .stamp__bottom{ max-width: 34ch; }
+    }
+
+    @media (max-width: 420px){
+      .crumbs__path{ display:none; }
+      .qa-btn__text{ font-size: 13px; }
+      .btn{ width: 100%; justify-content:center; }
+      .hero-actions{ gap: 10px; }
+      .meta-stats{ width:100%; justify-content:flex-start; }
+      .stack-card__title{ font-size: 24px; }
+    }
+
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      .reveal{ animation: none; opacity:1; transform:none; filter:none; }
+      .neon-sweep{ animation: none; }
+      .crumbs__dot{ animation: none; }
+      .hero-media img,
+      .stack-card__media img{ transition: none; }
+      .qa-btn, .btn, .chip, .stack-card__link{ transition:none; }
+    }
+  </style>
+</head>
+
+<body>
+  <section class="pf-slide news-hero" aria-labelledby="newsHeroTitle">
+    <!-- Topline: breadcrumb + quick actions (slide-scoped) -->
+    <div class="news-hero__topline">
+      <div class="crumbs reveal d2" aria-label="Fil d’Ariane">
+        <div class="crumbs__badge">
+          <span class="crumbs__dot" aria-hidden="true"></span>
+          <span class="crumbs__label">Template #4</span>
+          <span class="crumbs__path">/events-deals <span aria-hidden="true">→</span> <b>/news</b></span>
+        </div>
+      </div>
+
+      <div class="quick-actions reveal d3" aria-label="Raccourcis">
+        <button class="qa-btn" type="button" aria-label="Voir tous les événements et deals">
+          <svg class="qa-btn__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M8 6h13" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+            <path d="M3 6h.01" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <path d="M8 12h13" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+            <path d="M3 12h.01" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <path d="M8 18h13" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+            <path d="M3 18h.01" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <span class="qa-btn__text">View All</span>
+        </button>
+
+        <button class="qa-btn" type="button" aria-label="Aller à la recherche de news">
+          <svg class="qa-btn__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="qa-btn__text">Search</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main grid -->
+    <div class="news-hero__grid">
+      <!-- LEFT: Hero banner -->
+      <article class="hero-panel reveal d4">
+        <div class="neon-sweep" aria-hidden="true"></div>
+
+        <div class="hero-media" aria-hidden="true">
+          <!-- Party vibe + neon. Unsplash primary with stable ID, Pexels fallback. -->
+          <picture>
+            <source
+              srcset="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1800&q=80"
+              media="(min-width: 720px)"
+            />
+            <source
+              srcset="https://images.pexels.com/photos/274192/pexels-photo-274192.jpeg?auto=compress&cs=tinysrgb&w=1600&h=1000&fit=crop"
+              media="(min-width: 720px)"
+            />
+            <img
+              src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1200&q=80"
+              alt=""
+              loading="eager"
+              decoding="async"
+            />
+          </picture>
+        </div>
+
+        <div class="hero-content">
+          <header class="hero-head">
+            <div class="kicker reveal d5" role="note" aria-label="Intro">
+              <span class="kicker__tag">Events • Deals • Press</span>
+              <span class="kicker__sep" aria-hidden="true"></span>
+              <span class="kicker__sub">Fresh drops, loud vibes.</span>
+            </div>
+
+            <h1 class="hero-title" id="newsHeroTitle">
+              <span class="neon">NEWS</span>
+            </h1>
+
+            <p class="hero-subtitle reveal d6">
+              Les dernières <b>promos</b>, <b>événements</b> et moments “zero chill”.
+              Reste au courant, chope une deal, et <b>don’t wait — celebrate</b>.
+            </p>
+
+            <div class="hero-actions reveal d6" aria-label="Actions principales">
+              <a class="btn btn--primary" href="#news-items" aria-label="Voir les news items">
+                <svg class="btn__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M7 7h10" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                  <path d="M7 12h10" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                  <path d="M7 17h7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                  <path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="btn__label">Explore News</span>
+              </a>
+
+              <a class="btn btn--ghost" href="#locations" aria-label="Trouver une location Party Fowl">
+                <svg class="btn__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 22s7-4.5 7-12a7 7 0 1 0-14 0c0 7.5 7 12 7 12Z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M12 10.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="btn__label">Find a Location</span>
+              </a>
+            </div>
+
+            <!-- Category chips teaser -->
+            <nav class="chips reveal d6" aria-label="Catégories">
+              <button class="chip" type="button" aria-current="true">
+                <span class="chip__pill" aria-hidden="true"></span>
+                <span class="chip__text">All</span>
+              </button>
+              <button class="chip" type="button">
+                <span class="chip__pill" aria-hidden="true"></span>
+                <span class="chip__text">Press</span>
+              </button>
+              <button class="chip" type="button">
+                <span class="chip__pill" aria-hidden="true"></span>
+                <span class="chip__text">Events</span>
+              </button>
+              <button class="chip" type="button">
+                <span class="chip__pill" aria-hidden="true"></span>
+                <span class="chip__text">Deals</span>
+              </button>
+            </nav>
+          </header>
+
+          <footer class="hero-meta">
+            <div class="meta-left">
+              <div class="stamp" aria-label="Stamp">
+                <div class="stamp__seal" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2l2.3 6.8H21l-5.5 4 2 6.8L12 15.7 6.5 19.6l2-6.8L3 8.8h6.7L12 2Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div class="stamp__text">
+                  <div class="stamp__top">Zero Chill Update</div>
+                  <div class="stamp__bottom">Nashville heat + party energy — on repeat.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="meta-stats" aria-label="Stats">
+              <div class="stat">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M8 7V3m8 4V3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                  <path d="M4 9h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                  <path d="M6 5h12a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+                </svg>
+                <div class="stat__text">
+                  <div class="stat__k">Updated</div>
+                  <div class="stat__v">Weekly drops</div>
+                </div>
+              </div>
+
+              <div class="stat">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 21s-7-4.35-7-11a7 7 0 0 1 14 0c0 6.65-7 11-7 11Z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M12 10.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div class="stat__text">
+                  <div class="stat__k">Local</div>
+                  <div class="stat__v">Location-specific deals</div>
+                </div>
+              </div>
+
+              <div class="stat">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M21 15a4 4 0 0 1-4 4H7l-4 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8Z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div class="stat__text">
+                  <div class="stat__k">Vibes</div>
+                  <div class="stat__v">Press • Events • Deals</div>
+                </div>
+              </div>
+            </div>
+          </footer>
+        </div>
+      </article>
+
+      <!-- RIGHT: Featured stack teasers -->
+      <aside class="side-stack reveal d5" aria-label="Aperçu des derniers items">
+        <article class="stack-card">
+          <div class="neon-sweep" aria-hidden="true"></div>
+          <div class="stack-card__media" aria-hidden="true">
+            <!-- Hot chicken / food hero -->
+            <picture>
+              <source
+                srcset="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1400&q=80"
+                media="(min-width: 720px)"
+              />
+              <source
+                srcset="https://images.pexels.com/photos/60616/pexels-photo-60616.jpeg?auto=compress&cs=tinysrgb&w=1400&h=900&fit=crop"
+                media="(min-width: 720px)"
+              />
+              <img
+                src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1000&q=80"
+                alt="Hot chicken et sides sur plateau"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </div>
+
+          <div class="stack-card__content">
+            <div>
+              <div class="stack-card__head">
+                <div class="stack-card__eyebrow" title="Deals">
+                  <span class="pill" aria-hidden="true"></span>
+                  <span class="txt">Deals</span>
+                </div>
+                <a class="stack-card__link" href="#deals" aria-label="Voir les deals">
+                  See deals
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M7 17L17 7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                    <path d="M9 7h8v8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+              </div>
+
+              <h2 class="stack-card__title">Limited-time heat</h2>
+              <p class="stack-card__desc">
+                Des offres qui claquent (et qui piquent). Active une location, et profite.
+              </p>
+            </div>
+
+            <div class="stack-card__footer">
+              <div class="mini-meta">
+                <div class="mini-meta__avatar" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2c3 3 6 4 6 9a6 6 0 0 1-12 0c0-5 3-6 6-9Z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M9.5 13.5c1.4 1.2 3.6 1.2 5 0" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="mini-meta__text">
+                  <div class="mini-meta__k">Now</div>
+                  <div class="mini-meta__v">Fresh promos • while it lasts</div>
+                </div>
+              </div>
+
+              <span class="badge-hot" aria-label="Hot badge">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 22c4 0 7-3 7-7 0-4-3-6-5-8 0 2-1 3-2 4-1-2-1-5 0-9-4 2-8 6-8 13 0 4 3 7 8 7Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                HOT
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="stack-card">
+          <div class="neon-sweep" aria-hidden="true"></div>
+          <div class="stack-card__media" aria-hidden="true">
+            <!-- Event / nightlife vibe -->
+            <picture>
+              <source
+                srcset="https://images.unsplash.com/photo-1520975958225-f33916c6b58d?auto=format&fit=crop&w=1400&q=80"
+                media="(min-width: 720px)"
+              />
+              <source
+                srcset="https://images.pexels.com/photos/696218/pexels-photo-696218.jpeg?auto=compress&cs=tinysrgb&w=1400&h=900&fit=crop"
+                media="(min-width: 720px)"
+              />
+              <img
+                src="https://images.unsplash.com/photo-1520975958225-f33916c6b58d?auto=format&fit=crop&w=1000&q=80"
+                alt="Ambiance de bar, lumière néon et foule"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </div>
+
+          <div class="stack-card__content">
+            <div>
+              <div class="stack-card__head">
+                <div class="stack-card__eyebrow" title="Events">
+                  <span class="pill" aria-hidden="true"></span>
+                  <span class="txt">Events</span>
+                </div>
+                <a class="stack-card__link" href="#events" aria-label="Voir les événements">
+                  See events
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M7 17L17 7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                    <path d="M9 7h8v8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+              </div>
+
+              <h2 class="stack-card__title">Party calendar</h2>
+              <p class="stack-card__desc">
+                DJ nights, collabs, pop-ups, watch parties. Même vibe, plus fort.
+              </p>
+            </div>
+
+            <div class="stack-card__footer">
+              <div class="mini-meta">
+                <div class="mini-meta__avatar" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2v4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                    <path d="M7 4h10" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                    <path d="M6 22h12" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                    <path d="M8 22V8a4 4 0 0 1 8 0v14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div class="mini-meta__text">
+                  <div class="mini-meta__k">Next up</div>
+                  <div class="mini-meta__v">New dates • new chaos</div>
+                </div>
+              </div>
+
+              <span class="badge-hot" aria-label="Celebrate badge">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M8 21h8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                  <path d="M12 17v4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                  <path d="M7 8a5 5 0 0 1 10 0c0 2-1 3-2 4H9c-1-1-2-2-2-4Z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M9 12v2a3 3 0 0 0 6 0v-2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                </svg>
+                CELEBRATE
+              </span>
+            </div>
+          </div>
+        </article>
+      </aside>
+    </div>
+
+    <!-- Anchors for next partials (no content here; just UX continuity) -->
+    <div class="sr-only" aria-hidden="true">
+      <a id="news-items">News Items</a>
+      <a id="press">Press</a>
+      <a id="events">Events</a>
+      <a id="deals">Deals</a>
+      <a id="locations">Locations</a>
+    </div>
+  </section>
+
+  <script>
+    /* Minimal JS (only if essential):
+       - Provide micro "active chip" UX in hero teaser
+       - No global state. Safe + accessible.
+    */
+    (() => {
+      const chips = document.querySelectorAll('.chip');
+      if (!chips.length) return;
+
+      chips.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          chips.forEach(b => b.setAttribute('aria-current', 'false'));
+          btn.setAttribute('aria-current', 'true');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

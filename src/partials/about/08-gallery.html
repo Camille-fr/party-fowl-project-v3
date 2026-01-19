@@ -1,0 +1,920 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About • Photo Gallery (Section)</title>
+
+  <style>
+    /* ==========================================================
+      Party Fowl — About / 08 Gallery (SECTION-ONLY, SAFE-SCOPED)
+      - Full-width carousel, big photos
+      - Title/subtitle above
+      - Alternating B/W + Red tint tiles
+      - Hover reveals true color
+      - Turquoise neon connector rail with drops
+      - Drag + wheel + buttons + snap
+      - Styles are strictly scoped to #pfGallery08
+      ========================================================== */
+
+    /* -----------------------------
+       Local Fonts (MANDATORY)
+       ----------------------------- */
+    @font-face{
+      font-family:"PF-AshwoodExtraBold";
+      src:url("../assets/fonts/Ashwood Extra Bold WF Regular.ttf") format("truetype");
+      font-weight:800;
+      font-style:normal;
+      font-display:swap;
+    }
+    @font-face{
+      font-family:"PF-AshwoodCondensed";
+      src:url("../assets/fonts/Ashwood Condensed WF Regular.ttf") format("truetype");
+      font-weight:400;
+      font-style:normal;
+      font-display:swap;
+    }
+    @font-face{
+      font-family:"PF-Newslab";
+      src:url("../assets/fonts/Latinotype - Newslab.otf") format("opentype");
+      font-weight:400;
+      font-style:normal;
+      font-display:swap;
+    }
+    @font-face{
+      font-family:"PF-Newslab";
+      src:url("../assets/fonts/Latinotype - Newslab.otf") format("opentype");
+      font-weight:700;
+      font-style:normal;
+      font-display:swap;
+    }
+    @font-face{
+      font-family:"PF-Adrenaline";
+      src:url("../assets/fonts/Adrenaline-Regular.otf") format("opentype");
+      font-weight:400;
+      font-style:normal;
+      font-display:swap;
+    }
+    @font-face{
+      font-family:"PF-Bartender";
+      src:url("../assets/fonts/Bartender-BoldSansLetterpress.ttf") format("truetype");
+      font-weight:700;
+      font-style:normal;
+      font-display:swap;
+    }
+    @font-face{
+      font-family:"PF-Buttergone";
+      src:url("../assets/fonts/Buttergone OTF.otf") format("opentype");
+      font-weight:400;
+      font-style:normal;
+      font-display:swap;
+    }
+    @font-face{
+      font-family:"PF-WoodblockSans";
+      src:url("../assets/fonts/Woodblock-Sans-.otf") format("opentype");
+      font-weight:400;
+      font-style:normal;
+      font-display:swap;
+    }
+
+    /* -----------------------------
+      Hard scope: ONLY inside #pfGallery08
+      - No body/html styling
+      - No global tags without prefix
+      ----------------------------- */
+    #pfGallery08{
+      /* tokens */
+      --pf-bg0:#050608;
+      --pf-bg1:#07090c;
+
+      --pf-ink:#e9edf2;
+      --pf-muted: rgba(233,237,242,.78);
+      --pf-dim: rgba(233,237,242,.58);
+
+      --pf-card:#e9fbf7;
+      --pf-cardInk:#0b1216;
+
+      --pf-red:#ff2b2b;
+      --pf-red2:#ff3b3b;
+
+      --pf-turq:#2ff7da;
+      --pf-turq2:#39ffe4;
+
+      --pf-shadow: 0 18px 55px rgba(0,0,0,.55);
+      --pf-shadow2: 0 14px 38px rgba(0,0,0,.45);
+      --pf-glow-red: 0 0 18px rgba(255,43,43,.38), 0 0 48px rgba(255,43,43,.18);
+      --pf-glow-turq: 0 0 16px rgba(47,247,218,.55), 0 0 50px rgba(47,247,218,.18);
+
+      --pf-radius-xl: 24px;
+      --pf-radius-lg: 18px;
+      --pf-radius-md: 14px;
+
+      --pf-max: 1220px;
+      --heading-gutter: clamp(22px, 6vw, 120px);
+      --heading-red: #d51f26;
+      --heading-red-glow: 0 0 18px rgba(213,31,38,.55);
+
+      position: relative;
+      isolation: isolate;
+      padding: clamp(52px, 6vw, 88px) 0 clamp(22px, 2.2vw, 36px);
+      color: var(--pf-ink);
+      background: transparent;
+      overflow: clip; /* safer than hidden in modern browsers */
+    }
+
+    /* Use a tight universal reset but scoped */
+    #pfGallery08 :where(*, *::before, *::after){
+      box-sizing: border-box;
+    }
+
+    #pfGallery08 .pf-shell{
+      max-width: var(--pf-max);
+      margin: 0;
+      margin-right: auto;
+      padding: 0 var(--heading-gutter);
+      position: relative;
+      z-index: 2;
+    }
+
+    /* -----------------------------
+      Header row (title, subtitle, controls)
+      ----------------------------- */
+    #pfGallery08 .pf-head{
+      display:flex;
+      flex-direction:column;
+      gap: clamp(6px, 1vw, 12px);
+      align-items:flex-start;
+      margin-bottom: clamp(10px, 1.2vw, 16px);
+      max-width: min(1040px, 100%);
+    }
+
+    #pfGallery08 .pf-kicker{
+      font-family: "PF-Adrenaline", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      font-size: clamp(14px, 1vw, 16px);
+      color: var(--heading-red);
+      display:inline-flex;
+      align-items:center;
+      gap: 12px;
+      line-height: 1;
+      margin: 0;
+      text-shadow: var(--heading-red-glow);
+    }
+    #pfGallery08 .pf-kicker::before{
+      content:"";
+      width: 34px;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(213,31,38,.95), rgba(213,31,38,.35));
+      box-shadow: var(--heading-red-glow);
+      display:block;
+    }
+
+    #pfGallery08 .pf-title{
+      margin: 0;
+      color: #fff;
+      font-family: "PF-AshwoodExtraBold", ui-serif, Georgia, "Times New Roman";
+      font-weight: 800;
+      font-size: clamp(42px, 4vw, 68px);
+      line-height: 1;
+      letter-spacing: .01em;
+      text-shadow: 0 1px 0 rgba(0,0,0,.45);
+    }
+
+    #pfGallery08 .pf-sub{
+      margin: 0;
+      font-family: "PF-Newslab", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      font-size: clamp(16px, 1.25vw, 20px);
+      line-height: 1.7;
+      color: var(--pf-muted);
+      max-width: 68ch;
+    }
+
+    #pfGallery08 .pf-controls{
+      display:flex;
+      gap: 10px;
+      align-items:center;
+      justify-content:center;
+      width:100%;
+      max-width: var(--pf-max);
+      margin: clamp(8px, 1.3vw, 18px) auto 0;
+      padding: clamp(4px, 0.8vw, 10px) clamp(14px, 3vw, 36px);
+    }
+
+    #pfGallery08 .pf-btn{
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      display: inline-grid;
+      place-items: center;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(47,247,218,.30);
+      cursor: pointer;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease, opacity .18s ease;
+      color: var(--pf-turq2);
+      box-shadow: 0 0 0 rgba(47,247,218,0);
+    }
+    #pfGallery08 .pf-btn:hover{
+      transform: translateY(-1px);
+      background: rgba(47,247,218,.10);
+      border-color: rgba(47,247,218,.62);
+      box-shadow: var(--pf-glow-turq);
+    }
+    #pfGallery08 .pf-btn:active{ transform: translateY(0) scale(.98); }
+    #pfGallery08 .pf-btn[disabled]{ opacity: .35; cursor: not-allowed; box-shadow:none; }
+
+    #pfGallery08 .pf-btn svg{
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* -----------------------------
+      Full-bleed stage: photos take more space
+      - Uses viewport width but keeps inner “safe” max content
+      - Prevents affecting surrounding layout
+      ----------------------------- */
+    #pfGallery08 .pf-stage{
+      position: relative;
+      z-index: 2;
+      margin-top: clamp(12px, 1.7vw, 24px);
+    }
+
+    /* Full-bleed wrapper: 100vw centered */
+    #pfGallery08 .pf-bleed{
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      padding: 0;
+    }
+
+    /* -----------------------------
+      Track (carousel)
+      ----------------------------- */
+    #pfGallery08 .pf-trackWrap{
+      position: relative;
+      z-index: 2;
+      padding: clamp(8px, 1vw, 14px) 0 clamp(14px, 2vw, 24px);
+      margin-top: 0;
+    }
+
+    #pfGallery08 .pf-track{
+      display:flex;
+      gap: clamp(14px, 1.6vw, 18px);
+      overflow-x:auto;
+      overflow-y:visible;
+      padding: clamp(6px, 0.9vw, 12px) clamp(18px, 3vw, 44px) clamp(12px, 1.4vw, 20px); /* full-bleed lateral padding */
+      scroll-snap-type: x mandatory;
+      scroll-snap-stop: normal;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      scroll-behavior: smooth;
+      position:relative;
+      will-change: scroll-position;
+    }
+    #pfGallery08 .pf-track::-webkit-scrollbar{ display:none; }
+
+    #pfGallery08 .pf-track.is-draggable{ cursor: grab; }
+    #pfGallery08 .pf-track.is-dragging{ cursor: grabbing; }
+
+    /* Wheel hint: allow horizontal wheel on desktop (JS) */
+
+    /* -----------------------------
+      Cards: bigger, premium
+      ----------------------------- */
+    #pfGallery08 .pf-card{
+      flex: 0 0 auto;
+      width: clamp(260px, 28vw, 420px); /* bigger tiles */
+      aspect-ratio: 1 / 1;
+      border-radius: inherit;
+      overflow: hidden;
+      scroll-snap-align: start;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      transform: translateZ(0);
+      transition:
+        transform .32s cubic-bezier(.22,.61,.36,1),
+        box-shadow .32s ease,
+        border-color .32s ease;
+      position: relative;
+      outline: 0 solid transparent;
+      will-change: transform, box-shadow;
+    }
+
+    #pfGallery08 .pf-card::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      border-radius: inherit;
+      background: radial-gradient(160px 160px at 18% 14%, rgba(255,255,255,.11), transparent 62%);
+      opacity:.62;
+      pointer-events:none;
+      z-index:2;
+    }
+    #pfGallery08 .pf-card::after{
+      content:"";
+      position:absolute;
+      inset:-1px;
+      border-radius: 20px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.12), transparent 36%),
+        radial-gradient(220px 140px at 70% 0%, rgba(47,247,218,.14), transparent 72%),
+        linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.55) 70%, rgba(0,0,0,.85));
+      opacity:.9;
+      mix-blend-mode: overlay;
+      pointer-events:none;
+      z-index:3;
+    }
+
+    #pfGallery08 .pf-card img{
+      width:100%;
+      height:100%;
+      object-fit: cover;
+      display:block;
+      border-radius: inherit;
+      background: #000;
+      transform: scale(1.03);
+      transition: filter .35s ease, transform .55s ease;
+      will-change: filter, transform;
+    }
+
+    /* Filters */
+    #pfGallery08 .pf-card[data-filter="bw"] img{
+      filter: grayscale(1) contrast(1.06) brightness(.90);
+    }
+    #pfGallery08 .pf-card[data-filter="red"] img{
+      filter:
+        grayscale(.22)
+        sepia(.30)
+        saturate(2.6)
+        hue-rotate(-16deg)
+        contrast(1.14)
+        brightness(.90);
+    }
+
+    #pfGallery08 .pf-veil{
+      position:absolute;
+      inset:0;
+      border-radius: inherit;
+      background:
+        linear-gradient(180deg, rgba(255,43,43,.32), rgba(255,43,43,.08)),
+        radial-gradient(320px 220px at 28% 18%, rgba(255,43,43,.22), transparent 62%),
+        linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.55) 88%);
+      mix-blend-mode: multiply;
+      opacity: 0;
+      pointer-events:none;
+      z-index:1;
+      transition: opacity .35s ease;
+    }
+    #pfGallery08 .pf-card[data-filter="red"] .pf-veil{ opacity: .95; }
+    /* Meta overlay */
+    #pfGallery08 .pf-meta{
+      position:absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 18px;
+      z-index:5;
+      display:flex;
+      justify-content:center;
+      pointer-events:none;
+    }
+    #pfGallery08 .pf-caption{
+      font-family:"PF-Buttergone", "PF-Bartender", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      text-align:center;
+      letter-spacing:.09em;
+      line-height:1.1;
+      font-size: clamp(26px, 3vw, 32px);
+      color: rgba(255,235,236,.96);
+      text-shadow:
+        0 0 3px rgba(255,64,64,0.75),
+        0 0 8px rgba(255,64,64,0.65),
+        0 0 18px rgba(244, 0, 18, 0.65);
+      padding: 0 clamp(6px, 1vw, 10px);
+      margin: 0;
+      max-width: min(92%, 460px);
+      transition: color .24s ease, text-shadow .24s ease;
+    }
+    #pfGallery08 .pf-card:hover .pf-caption,
+    #pfGallery08 .pf-card:focus-within .pf-caption{
+      color: #fff;
+      text-shadow:
+        0 0 4px rgba(255,255,255,0.9),
+        0 0 10px rgba(255,255,255,0.8),
+        0 0 18px rgba(255,255,255,0.6);
+    }
+
+    /* Hover: reveal, lift, glow */
+    #pfGallery08 .pf-card:hover{
+      transform: translateY(-5px);
+      border-color: rgba(255,43,43,.85);
+      box-shadow:
+        0 0 30px rgba(255,43,43,.55),
+        0 0 12px rgba(255,43,43,.4);
+      outline: 2px solid rgba(255,43,43,.65);
+      outline-offset: 6px;
+    }
+    #pfGallery08 .pf-card:hover img{
+      filter: none !important;
+      transform: scale(1.08);
+    }
+    #pfGallery08 .pf-card:hover .pf-veil{ opacity: 0; }
+
+    /* Focus */
+    #pfGallery08 .pf-card:focus-within{
+      outline: 2px solid rgba(255,43,43,.72);
+      outline-offset: 6px;
+      box-shadow:
+        0 0 28px rgba(255,43,43,.45),
+        0 0 14px rgba(255,43,43,.25);
+    }
+
+    #pfGallery08 .pf-card a{
+      position:absolute;
+      inset:0;
+      z-index:10;
+      color: inherit;
+      text-decoration:none;
+      outline:none;
+    }
+
+    /* -----------------------------
+      A11y helpers (scoped)
+      ----------------------------- */
+    #pfGallery08 .sr-only{
+      position:absolute !important;
+      width:1px !important;
+      height:1px !important;
+      padding:0 !important;
+      margin:-1px !important;
+      overflow:hidden !important;
+      clip:rect(0,0,0,0) !important;
+      white-space:nowrap !important;
+      border:0 !important;
+    }
+
+    /* -----------------------------
+      Responsive
+      ----------------------------- */
+    @media (max-width: 980px){
+      #pfGallery08 {
+        padding-bottom: clamp(22px, 3vw, 32px);
+      }
+      #pfGallery08 .pf-head{
+        align-items: center;
+        text-align: center;
+        width: 100%;
+      }
+      #pfGallery08 .pf-kicker{
+        justify-content: center;
+      }
+      #pfGallery08 .pf-trackWrap{
+        margin-bottom: clamp(10px, 1.8vw, 16px);
+      }
+      #pfGallery08 .pf-controls{
+        justify-content: flex-start;
+        width: 100%;
+        gap: clamp(10px, 2vw, 16px);
+      }
+      #pfGallery08 .pf-title{
+        font-size: clamp(38px, 6vw, 54px);
+      }
+    }
+    @media (max-width: 560px){
+      #pfGallery08 .pf-card{ width: 78vw; }
+      #pfGallery08 .pf-track{ padding-left: 16px; padding-right: 16px; }
+      #pfGallery08 .pf-controls{
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 460px) {
+      #pfGallery08 .pf-head{
+        align-items: center;
+      }
+      #pfGallery08 .pf-card{ width: 90vw; }
+      #pfGallery08 .pf-track{
+        gap: 10px;
+        padding-left: 8px;
+        padding-right: 8px;
+      }
+      #pfGallery08 .pf-controls{
+        flex-direction: column;
+        gap: 8px;
+      }
+      #pfGallery08 .pf-btn{
+        width: 100%;
+        justify-content: center;
+        min-height: 38px;
+        font-size: 0.65rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      #pfGallery08 .pf-head{
+        align-items: center;
+        text-align: center;
+      }
+      #pfGallery08 .pf-kicker,
+      #pfGallery08 .pf-title,
+      #pfGallery08 .pf-sub{
+        width: 100%;
+      }
+      #pfGallery08 .pf-sub{
+        margin-left: auto;
+        margin-right: auto;
+        max-width: min(62ch, 100%);
+      }
+      #pfGallery08 .pf-controls{
+        display: none;
+      }
+    }
+
+    /* -----------------------------
+      Reduced motion
+      ----------------------------- */
+    @media (prefers-reduced-motion: reduce){
+      #pfGallery08 .pf-btn,
+      #pfGallery08 .pf-card,
+      #pfGallery08 .pf-card img,
+      #pfGallery08 .pf-veil,
+      #pfGallery08 .pf-caption{
+        transition: none !important;
+      }
+      #pfGallery08 .pf-track{
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!--
+    Section-only implementation:
+    - Everything is wrapped in #pfGallery08 (CSS + JS scoped).
+    - Full-width carousel uses a 100vw bleed wrapper but does not modify body/html.
+    - Images are Party Fowl marketing assets (Squarespace CDN).
+    - Alternating filters (bw/red). Hover reveals true color.
+  -->
+
+  <section id="pfGallery08" aria-label="Photo Gallery">
+    <div class="pf-shell">
+      <header class="pf-head">
+        <p class="pf-kicker">gallery</p>
+        <h2 class="pf-title" data-title-split>Photo Gallery</h2>
+        <p class="pf-sub">Showing foods and vibes at the restaurant.</p>
+
+      </header>
+    </div>
+
+    <!-- Full-bleed carousel stage -->
+    <div class="pf-stage">
+      <div class="pf-bleed">
+        <div class="pf-trackWrap">
+          <div class="pf-track is-draggable" id="pfGallery08Track" aria-label="Photo track" tabindex="0">
+            <!-- NOTE: Alternating bw/red to match mockup rhythm -->
+
+            <!-- 01 (bw) -->
+            <figure class="pf-card" data-filter="bw" data-label="Wings & ranch" data-index="1">
+              <img
+                src="https://images.squarespace-cdn.com/content/v1/5e41c508b420c0202166e401/1581704540174-W01OA6LTP1V6KJ6LWF99/2019-08-19%2BParty%2BFowl%2B-%2Bmenu-9182.jpg?format=1600w"
+                alt="Basket of hot wings with ranch, celery, and carrots on Party Fowl paper."
+                loading="lazy" decoding="async" />
+              <span class="pf-veil" aria-hidden="true"></span>
+              <figcaption class="pf-meta">
+                <span class="pf-caption">Wings & ranch</span>
+              </figcaption>
+              <a href="#" aria-label="View Wings & ranch photo"></a>
+            </figure>
+
+            <!-- 02 (red) -->
+            <figure class="pf-card" data-filter="red" data-label="Hot chicken poutine" data-index="2">
+              <img
+                src="https://images.squarespace-cdn.com/content/v1/5e41c508b420c0202166e401/1665693881074-7861EVYJZFISE39ZFQOJ/2019-07-18%2BParty%2BFowl%2B-%2Bmenu-1168.jpg?format=1600w"
+                alt="Fork lifting cheesy hot chicken fries with green onion."
+                loading="lazy" decoding="async" />
+              <span class="pf-veil" aria-hidden="true"></span>
+              <figcaption class="pf-meta">
+                <span class="pf-caption">Hot chicken poutine</span>
+              </figcaption>
+              <a href="#" aria-label="View Hot chicken poutine photo"></a>
+            </figure>
+
+            <!-- 03 (bw) -->
+            <figure class="pf-card" data-filter="bw" data-label="Nashville hot sandwich" data-index="3">
+              <img
+                src="https://images.squarespace-cdn.com/content/v1/5e41c508b420c0202166e401/1581697483716-MWRAJJ3PIVSU4XFUM5SW/2019-08-19%2BParty%2BFowl%2B-%2Bmenu-6737%2Bcopy.jpg?format=1600w"
+                alt="Crispy Nashville hot chicken sandwich with pickles and slaw."
+                loading="lazy" decoding="async" />
+              <span class="pf-veil" aria-hidden="true"></span>
+              <figcaption class="pf-meta">
+                <span class="pf-caption">Nashville hot sandwich</span>
+              </figcaption>
+              <a href="#" aria-label="View Nashville hot sandwich photo"></a>
+            </figure>
+
+            <!-- 04 (red) -->
+            <figure class="pf-card" data-filter="red" data-label="Nashville hot cobb" data-index="4">
+              <img
+                src="https://images.squarespace-cdn.com/content/v1/5e41c508b420c0202166e401/1648222719900-XF2F1IC61WJJARXPGZUX/Cobb.jpg?format=1600w"
+                alt="Nashville hot cobb salad on a wooden table with dressing."
+                loading="lazy" decoding="async" />
+              <span class="pf-veil" aria-hidden="true"></span>
+              <figcaption class="pf-meta">
+                <span class="pf-caption">Nashville hot cobb</span>
+              </figcaption>
+              <a href="#" aria-label="View Nashville hot cobb photo"></a>
+            </figure>
+
+            <!-- 05 (bw) -->
+            <figure class="pf-card" data-filter="bw" data-label="Slider trio" data-index="5">
+              <img
+                src="https://images.squarespace-cdn.com/content/v1/5e41c508b420c0202166e401/5094deaa-d907-4bca-b5c7-99aa376f9c3d/2018-09-05%2BParty%2BFowl%2B-%2BPrivate%2BDining-2091%2B%281%29.jpg?format=1600w"
+                alt="Three hot chicken sliders on Party Fowl paper with pickle chips."
+                loading="lazy" decoding="async" />
+              <span class="pf-veil" aria-hidden="true"></span>
+              <figcaption class="pf-meta">
+                <span class="pf-caption">Slider trio</span>
+              </figcaption>
+              <a href="#" aria-label="View Slider trio photo"></a>
+            </figure>
+
+            <!-- 06 (red) -->
+            <figure class="pf-card" data-filter="red" data-label="The Coop bar" data-index="6">
+              <img
+                src="https://images.squarespace-cdn.com/content/v1/5e41c508b420c0202166e401/303c374c-2651-47f3-b96c-d4a4a7f10abf/Coop-4.jpg?format=1600w"
+                alt="Party Fowl bar with stools, taps, and warm neon lighting."
+                loading="lazy" decoding="async" />
+              <span class="pf-veil" aria-hidden="true"></span>
+              <figcaption class="pf-meta">
+                <span class="pf-caption">The Coop bar</span>
+              </figcaption>
+              <a href="#" aria-label="View The Coop bar photo"></a>
+            </figure>
+
+            <!-- 07 (bw) -->
+            <figure class="pf-card" data-filter="bw" data-label="Private dining" data-index="7">
+              <img
+                src="https://images.squarespace-cdn.com/content/v1/5e41c508b420c0202166e401/2b1883c1-230f-47e5-906c-3969f6ce4066/2018-07-31%2BParty%2BFowl%2B-%2BDonelson-0788.jpg?format=1600w"
+                alt="Long private dining table with chairs and warm pendant lights."
+                loading="lazy" decoding="async" />
+              <span class="pf-veil" aria-hidden="true"></span>
+              <figcaption class="pf-meta">
+                <span class="pf-caption">Private dining</span>
+              </figcaption>
+              <a href="#" aria-label="View Private dining photo"></a>
+            </figure>
+
+            <!-- 08 (red) -->
+            <figure class="pf-card" data-filter="red" data-label="The Andalusian" data-index="8">
+              <img
+                src="https://images.squarespace-cdn.com/content/v1/5e41c508b420c0202166e401/853d9a0f-ad62-4794-af53-9d416e3a2208/2018-07-31%2BParty%2BFowl%2B-%2BDonelson-0524.jpg?format=1600w"
+                alt="Bright private room with long tables and rustic wood wall."
+                loading="lazy" decoding="async" />
+              <span class="pf-veil" aria-hidden="true"></span>
+              <figcaption class="pf-meta">
+                <span class="pf-caption">The Andalusian</span>
+              </figcaption>
+              <a href="#" aria-label="View The Andalusian photo"></a>
+            </figure>
+
+            <!-- 09 (bw) -->
+            <figure class="pf-card" data-filter="bw" data-label="Vanderbilt entrance" data-index="9">
+              <img
+                src="https://images.squarespace-cdn.com/content/v1/5e41c508b420c0202166e401/6b061583-5161-4f17-9ebc-487c16837d35/20OCT25_NACC_PartyFowl_Ribbon_1012.jpg?format=1600w"
+                alt="Party Fowl storefront entrance with bold red sign."
+                loading="lazy" decoding="async" />
+              <span class="pf-veil" aria-hidden="true"></span>
+              <figcaption class="pf-meta">
+                <span class="pf-caption">Vanderbilt entrance</span>
+              </figcaption>
+              <a href="#" aria-label="View Vanderbilt entrance photo"></a>
+            </figure>
+
+            <!-- 10 (red) -->
+            <figure class="pf-card" data-filter="red" data-label="Half bird, full heat" data-index="10">
+              <img
+                src="https://images.squarespace-cdn.com/content/v1/5e41c508b420c0202166e401/1581704450169-IKZN8A6NBK2PT7GJFR7J/2019-01-02%2BParty%2BFowl%2B-%2Bnew%2Bmenu-1032.jpg?format=1600w"
+                alt="Crispy Nashville hot half chicken on toast with pickles."
+                loading="lazy" decoding="async" />
+              <span class="pf-veil" aria-hidden="true"></span>
+              <figcaption class="pf-meta">
+                <span class="pf-caption">Half bird, full heat</span>
+              </figcaption>
+              <a href="#" aria-label="View Half bird, full heat photo"></a>
+            </figure>
+          </div>
+
+          <p class="sr-only" id="pfGallery08A11yHint">
+            Utilisez les boutons précédent et suivant pour naviguer, ou faites défiler horizontalement la galerie.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pf-controls" role="group" aria-label="Carousel controls">
+      <button class="pf-btn" id="pfGallery08Prev" type="button" aria-label="Previous photos">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6"></path>
+        </svg>
+      </button>
+      <button class="pf-btn" id="pfGallery08Next" type="button" aria-label="Next photos">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 18l6-6-6-6"></path>
+        </svg>
+      </button>
+    </div>
+
+    <script>
+      /* ==========================================================
+        Scoped carousel JS for #pfGallery08
+        - Buttons: scroll one card
+        - Drag: mouse/touch with smoother animation
+        - Wheel: vertical wheel maps to horizontal scroll (desktop)
+        - Minimalized helpers so the slice stays lean
+        - Fully isolated to avoid page conflicts
+        ========================================================== */
+      (function(){
+        const root = document.getElementById('pfGallery08');
+        if(!root) return;
+
+        const track = root.querySelector('#pfGallery08Track');
+        const btnPrev = root.querySelector('#pfGallery08Prev');
+        const btnNext = root.querySelector('#pfGallery08Next');
+
+        if(!track || !btnPrev || !btnNext) return;
+
+        const cards = Array.from(track.querySelectorAll('.pf-card'));
+        const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let autoPlayHandle = null;
+        let resumeTimer = null;
+
+        function getGap(){
+          const g = getComputedStyle(track).gap;
+          const n = parseFloat(g || "18");
+          return Number.isFinite(n) ? n : 18;
+        }
+
+        function getStep(){
+          const first = cards[0];
+          if(!first) return 360;
+          const rect = first.getBoundingClientRect();
+          return rect.width + getGap();
+        }
+
+        function updateButtons(){
+          const max = track.scrollWidth - track.clientWidth - 1;
+          const x = track.scrollLeft;
+          btnPrev.disabled = x <= 2;
+          btnNext.disabled = x >= max;
+        }
+
+        btnPrev.addEventListener('click', ()=>{
+          stopAutoPlay();
+          track.scrollBy({ left: -getStep(), behavior: "smooth" });
+          scheduleAutoPlay(2200);
+        });
+        btnNext.addEventListener('click', ()=>{
+          stopAutoPlay();
+          track.scrollBy({ left: getStep(), behavior: "smooth" });
+          scheduleAutoPlay(2200);
+        });
+
+        let isDown = false;
+        let startX = 0;
+        let scrollStart = 0;
+        let targetScroll = 0;
+        let isTicking = false;
+
+        function pointerDown(e){
+          e.preventDefault();
+          stopAutoPlay();
+          isDown = true;
+          track.classList.add('is-dragging');
+          startX = (e.touches ? e.touches[0].pageX : e.pageX);
+          scrollStart = track.scrollLeft;
+          targetScroll = scrollStart;
+        }
+        function pointerMove(e){
+          if(!isDown) return;
+          const x = (e.touches ? e.touches[0].pageX : e.pageX);
+          const dx = x - startX;
+          targetScroll = scrollStart - dx;
+          if(isTicking) return;
+          isTicking = true;
+          requestAnimationFrame(()=>{
+            track.scrollLeft = targetScroll;
+            isTicking = false;
+          });
+        }
+        function pointerUp(){
+          if(!isDown) return;
+          isDown = false;
+          track.classList.remove('is-dragging');
+          scheduleAutoPlay(1200);
+        }
+
+        track.addEventListener('mousedown', pointerDown);
+        track.addEventListener('mousemove', pointerMove);
+        track.addEventListener('mouseleave', pointerUp);
+        window.addEventListener('mouseup', pointerUp);
+
+        track.addEventListener('touchstart', pointerDown, { passive:true });
+        track.addEventListener('touchmove', pointerMove, { passive:true });
+        track.addEventListener('touchend', pointerUp);
+        track.addEventListener('touchcancel', pointerUp);
+        track.addEventListener('pointerenter', stopAutoPlay);
+        track.addEventListener('pointerleave', () => scheduleAutoPlay(900));
+
+        track.addEventListener('wheel', (e)=>{
+          const absX = Math.abs(e.deltaX);
+          const absY = Math.abs(e.deltaY);
+
+          if(absY > absX && !e.shiftKey){
+            e.preventDefault();
+            track.scrollBy({ left: e.deltaY, behavior: "smooth" });
+          }
+        }, { passive:false });
+
+        track.addEventListener('keydown', (e)=>{
+          if(e.key === "ArrowLeft"){
+            e.preventDefault();
+            track.scrollBy({ left: -getStep(), behavior:"smooth" });
+          }
+          if(e.key === "ArrowRight"){
+            e.preventDefault();
+            track.scrollBy({ left: getStep(), behavior:"smooth" });
+          }
+        });
+
+        let raf = null;
+        function onScroll(){
+          if(raf) return;
+          raf = requestAnimationFrame(()=>{
+            raf = null;
+            updateButtons();
+          });
+        }
+        track.addEventListener('scroll', onScroll, { passive:true });
+
+        let resizeTimer = null;
+        function onResize(){
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(()=>{
+            updateButtons();
+          }, 90);
+        }
+        window.addEventListener('resize', onResize);
+
+        cards.forEach((card)=>{
+          const img = card.querySelector('img');
+          if(!img) return;
+          img.addEventListener('load', ()=>{
+            updateButtons();
+          }, { once:true });
+        });
+
+        function stopAutoPlay(){
+          if(autoPlayHandle){
+            clearInterval(autoPlayHandle);
+            autoPlayHandle = null;
+          }
+        }
+
+        function startAutoPlay(){
+          if(prefersReducedMotion || isDown || autoPlayHandle) return;
+          autoPlayHandle = window.setInterval(()=>{
+            const max = track.scrollWidth - track.clientWidth - 1;
+            if(track.scrollLeft >= max){
+              track.scrollTo({ left: 0, behavior: "smooth" });
+            } else {
+              track.scrollBy({ left: getStep(), behavior: "smooth" });
+            }
+          }, 3600);
+        }
+
+        function scheduleAutoPlay(delay = 1500){
+          if(prefersReducedMotion) return;
+          stopAutoPlay();
+          clearTimeout(resumeTimer);
+          resumeTimer = window.setTimeout(()=>{
+            if(!isDown && !track.matches(":hover")){
+              startAutoPlay();
+            }
+          }, delay);
+        }
+
+        setTimeout(()=>{
+          updateButtons();
+        }, 50);
+
+        scheduleAutoPlay(2000);
+      })();
+    </script>
+  </section>
+</body>
+</html>

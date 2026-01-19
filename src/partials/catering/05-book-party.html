@@ -1,0 +1,1259 @@
+<!doctype html>
+<html lang="en">
+    <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Party Fowl — Catering • Book a Party</title>
+    <link rel="stylesheet" href="../../assets/css/shared/buttons.css" />
+    <link rel="stylesheet" href="../../assets/css/shared/catering-slide-background.css" />
+    <link rel="stylesheet" href="../../assets/css/shared/neon-title-wave.css" />
+    <style>
+      /* ============================================================
+         Party Fowl — Slide: Catering / Book a Party (last before footer)
+         Assumptions (no design.md available in tool results):
+         - Brand base is charcoal/ink with neon-red glow + grit texture.
+         - Typography map (per instructions):
+           Headings → Ashwood Extra Bold
+           Subheads → Ashwood Condensed
+           Body → Newslab
+           Accents/labels → Adrenaline
+           Decorative → Bartender/Woodblock (used sparingly)
+         ============================================================ */
+
+      /* ---------- Local Fonts (MANDATORY) ---------- */
+      @font-face {
+        font-family: "PF Ashwood Extra";
+        src: url("../../assets/fonts/Ashwood Extra Bold WF Regular.ttf")
+          format("truetype");
+        font-weight: 800;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "PF Ashwood Condensed";
+        src: url("../../assets/fonts/Ashwood Condensed WF Regular.ttf")
+          format("truetype");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "PF Adrenaline";
+        src: url("../../assets/fonts/Adrenaline-Regular.otf")
+          format("opentype");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "PF Newslab";
+        src: url("../../assets/fonts/Latinotype - Newslab.otf")
+          format("opentype");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Buttergone";
+        src: url("../../assets/fonts/Buttergone OTF.otf") format("opentype");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "AshwoodCondensed";
+        src: url("../../assets/fonts/Ashwood Condensed WF Regular.ttf")
+          format("truetype");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "AshwoodExtraBold";
+        src: url("../../assets/fonts/Ashwood Extra Bold WF Regular.ttf")
+          format("truetype");
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Adrenaline";
+        src: url("../../assets/fonts/Adrenaline-Regular.otf")
+          format("opentype");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Newslab";
+        src: url("../../assets/fonts/Latinotype - Newslab.otf")
+          format("opentype");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      /* ---------- Tokens ---------- */
+      :root {
+        --bg0: #03070f;
+        --bg1: #050d18;
+        --panel: rgba(9, 13, 20, 0.85);
+        --panel2: rgba(11, 15, 21, 0.72);
+        --ink: #fbfafa;
+        --pf-text: #fbfafa;
+        --pf-accent: #f22c35;
+        --pf-accent2: #44c9d5;
+        --muted: rgba(255, 255, 255, 0.72);
+        --muted2: rgba(255, 255, 255, 0.5);
+        --muted-strong: rgba(255, 255, 255, 0.92);
+        --line: rgba(255, 255, 255, 0.12);
+
+        /* Party Fowl neon red */
+        --red: #ff1f2b;
+        --red2: #ff2b45;
+        --red3: #b3081f;
+
+        --gold: #f2b100;
+        --ok: #2fe09a;
+        --warn: #ffcd4a;
+
+        --shadow: 0 30px 90px rgba(0, 0, 0, 0.65);
+        --shadow2: 0 16px 60px rgba(0, 0, 0, 0.45);
+
+        --glow: 0 0 0.8rem rgba(255, 31, 43, 0.35), 0 0 2.2rem rgba(255, 31, 43, 0.22);
+        --glowStrong: 0 0 0.9rem rgba(255, 43, 69, 0.48), 0 0 3rem rgba(230, 11, 43, 0.28);
+        --glowEdge: 0 0 0 1px rgba(255, 31, 43, 0.28), 0 0 22px rgba(255, 31, 43, 0.2);
+        --focus-ring: 0 0 0 3px rgba(255, 31, 43, 0.45);
+        --focus-ring-soft: 0 0 0 4px rgba(125, 195, 184, 0.38);
+
+        --r12: 12px;
+        --r16: 16px;
+        --r20: 20px;
+        --r24: 24px;
+
+        --ease: cubic-bezier(0.25, 0.8, 0.3, 1);
+        --ease2: cubic-bezier(0.22, 1, 0.36, 1);
+
+        --maxw: 1500px;
+      }
+
+      /* ---------- Page Reset ---------- */
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--ink);
+        overflow-x: hidden;
+        font-family:
+          "PF Newslab",
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Arial,
+          sans-serif;
+        /* fallback comment: system-ui used only if local fonts fail to load */
+        position: relative;
+        isolation: isolate;
+        background: var(--bg0);
+        background-image:
+          radial-gradient(circle at 20% -10%, rgba(255, 31, 43, 0.16), transparent 42%),
+          radial-gradient(circle at 80% 10%, rgba(255, 255, 255, 0.08), transparent 42%),
+          linear-gradient(180deg, #03070f 0%, #050b13 60%, #03060f 100%);
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+
+      /* ---------- Slide Wrapper ---------- */
+      .pf-slide {
+        position: relative;
+        padding: clamp(32px, 6vw, 74px) clamp(16px, 4vw, 60px) clamp(48px, 7vw, 90px);
+        isolation: isolate;
+      }
+
+
+      .pf-container {
+        max-width: var(--maxw);
+        width: 100%;
+        margin: 0 auto;
+        padding: 0 clamp(16px, 4vw, 56px);
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: stretch;
+      }
+
+      .form-shell {
+        width: min(1180px, 100%);
+        margin: 0 auto;
+        padding: 0 clamp(12px, 3vw, 32px);
+      }
+
+      .form-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: clamp(16px, 2vw, 28px);
+        margin-bottom: 26px;
+      }
+
+      .form-head .meta {
+        flex: 1 1 0;
+        min-width: 0;
+        max-width: 100%;
+      }
+
+      .form-head .meta .eyebrow {
+        margin: 0;
+        font-family: "PF Adrenaline", system-ui, sans-serif;
+        letter-spacing: 0.32em;
+        text-transform: none;
+        font-size: 0.55rem;
+        color: var(--muted);
+      }
+
+      .form-head .meta .form-head-heading {
+        margin: 12px 0 18px;
+        font-family:
+          "AshwoodExtraBold",
+          "AshwoodCondensed",
+          "Adrenaline",
+          system-ui,
+          sans-serif;
+        letter-spacing: clamp(0.04em, 0.12vw, 0.14em);
+        text-transform: none;
+        font-size: clamp(42px, 5vw, 88px);
+        line-height: 1;
+        font-weight: 700;
+        color: #fff;
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: clamp(6px, 0.9vw, 16px);
+        width: 100%;
+        max-width: 100%;
+        position: relative;
+        z-index: 1;
+        text-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+      }
+
+      .form-head-heading__line {
+        display: inline-block;
+        white-space: normal;
+        overflow-wrap: break-word;
+        text-transform: none;
+      }
+      .form-head-heading__line--tagline {
+        font-family: "Buttergone", "AshwoodCondensed", "AshwoodExtraBold", "Adrenaline", system-ui, sans-serif;
+        font-size: clamp(32px, 3.9vw, 68px);
+        letter-spacing: clamp(0.05em, 0.14vw, 0.14em);
+        line-height: 1;
+        text-transform: none;
+        color: #ff1f2b;
+        text-shadow:
+          0 6px 16px rgba(0, 0, 0, 0.72),
+          0 0 18px rgba(255, 31, 43, 0.32);
+        filter:
+          drop-shadow(0 0 12px rgba(255, 31, 43, 0.35))
+          drop-shadow(0 0 6px rgba(255, 31, 43, 0.2));
+        animation: none;
+        transition: color 0.32s ease, text-shadow 0.32s ease;
+        transform: translateY(-0.26em);
+        overflow: visible;
+      }
+
+      .form-head .meta .lede {
+        margin: 12px 0 0;
+        color: var(--muted-strong);
+        font-size: 1.05rem;
+        line-height: 1.6;
+      }
+
+      .pf-slide-lede {
+        margin: 0;
+        font-size: clamp(0.95rem, 1.1vw, 1.15rem);
+        line-height: 1.6;
+        letter-spacing: 0.04em;
+        color: var(--muted-strong);
+      }
+
+      .trust {
+        position: relative;
+        overflow: hidden;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 18px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        background: linear-gradient(160deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.04));
+        box-shadow:
+          0 0 28px rgba(255, 31, 43, 0.35),
+          inset 0 0 12px rgba(255, 255, 255, 0.08);
+        color: var(--muted-strong);
+        font-size: 0.85rem;
+        white-space: nowrap;
+        text-transform: none;
+        margin-top: clamp(6px, 1vw, 18px);
+      }
+      .trust::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.35), transparent 55%);
+        opacity: 0.4;
+        pointer-events: none;
+        mix-blend-mode: screen;
+      }
+      .trust strong {
+        color: #fff;
+      }
+      .trust svg {
+        width: 18px;
+        height: 18px;
+        stroke-width: 2;
+        stroke: #fff;
+      }
+
+      .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+
+      .info-card {
+        padding: 14px 18px;
+        border-radius: 22px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(255, 255, 255, 0.04);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+      }
+
+      .info-label {
+        font-family: "PF Newslab", "PF Adrenaline", system-ui, sans-serif;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        font-size: 0.65rem;
+        color: var(--muted-strong);
+        margin-bottom: 6px;
+      }
+
+      .info-text {
+        margin: 0;
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 13.5px;
+        line-height: 1.6;
+      }
+
+      .contact-strip {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-top: 16px;
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+      .contact-strip span {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .contact-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--red2);
+      }
+
+      /* ---------- Form Card ---------- */
+      .card {
+        position: relative;
+        width: 100%;
+        padding: clamp(28px, 3vw, 44px);
+        border-radius: 32px;
+        background: linear-gradient(180deg, rgba(6, 10, 18, 0.95), rgba(3, 5, 11, 0.95));
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow:
+          0 28px 60px rgba(0, 0, 0, 0.65),
+          0 0 36px rgba(255, 31, 43, 0.2);
+        backdrop-filter: blur(18px);
+        overflow: hidden;
+      }
+
+      .card::after {
+        content: "";
+        position: absolute;
+        left: clamp(18px, 3vw, 36px);
+        right: clamp(18px, 3vw, 36px);
+        bottom: clamp(16px, 2vw, 26px);
+        height: 1.5px;
+        border-radius: 999px;
+        background: linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0) 0%,
+          rgba(255, 255, 255, 0.45) 50%,
+          rgba(255, 255, 255, 0) 100%
+        );
+        opacity: 0.6;
+        pointer-events: none;
+      }
+
+      /* Form layout */
+      form {
+        display: grid;
+        gap: clamp(24px, 3vw, 34px);
+      }
+
+      .form-section {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .row2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(16px, 2vw, 26px);
+      }
+      .row3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(16px, 2vw, 26px);
+      }
+
+      .field {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .input {
+        width: 100%;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--ink);
+        font-size: 0.95rem;
+        font-family: inherit;
+        padding: 14px 16px;
+        outline: none;
+        letter-spacing: 0.05em;
+        min-height: 52px;
+        box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.38);
+        transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s var(--ease);
+      }
+      .input::placeholder {
+        color: rgba(255, 255, 255, 0.4);
+      }
+      .input:focus,
+      .input:focus-visible {
+        border-color: var(--red2);
+        box-shadow: 0 0 0 3px rgba(255, 31, 43, 0.25);
+        background: rgba(255, 255, 255, 0.12);
+      }
+
+      select.input {
+        appearance: none;
+        padding-right: 52px;
+        cursor: pointer;
+        background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent);
+      }
+
+      .select-shell {
+        position: relative;
+      }
+
+      textarea.input {
+        min-height: 140px;
+        resize: vertical;
+        line-height: 1.6;
+        padding: 16px;
+      }
+
+      .field label {
+        font-family: "PF Newslab", system-ui, sans-serif;
+        letter-spacing: 0.08em;
+        text-transform: none;
+        font-size: 0.85rem;
+        color: var(--muted-strong);
+        margin: 0;
+      }
+
+      .hintline {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 8px;
+      }
+      .micro {
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.4;
+      }
+      .count {
+        font-family: "PF Adrenaline", system-ui, sans-serif;
+        font-size: 11px;
+        letter-spacing: 0.15em;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+
+      /* Select chevron */
+      .chev {
+        position: absolute;
+        right: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 18px;
+        height: 18px;
+        pointer-events: none;
+        opacity: 0.9;
+      }
+      .chev svg {
+        width: 18px;
+        height: 18px;
+        stroke-width: 2;
+        stroke: rgba(255, 255, 255, 0.85);
+      }
+
+      /* ---------- Buttons ---------- */
+      .cta-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px;
+        margin-top: 12px;
+      }
+
+      .cta-row .btn-pill {
+        font-size: 0.82rem;
+        letter-spacing: 0.12em;
+        min-height: 54px;
+        padding-inline: 26px;
+      }
+
+      .cta-row .btn-pill svg {
+        width: 18px;
+        height: 18px;
+        stroke-width: 2;
+      }
+
+      .fineprint {
+        margin-top: 10px;
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+      .fineprint a {
+        color: rgba(255, 255, 255, 0.8);
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+      }
+      .fineprint a:hover {
+        color: #fff;
+      }
+
+      /* ---------- Toast ---------- */
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 20px;
+        transform: translateX(-50%) translateY(16px);
+        opacity: 0;
+        pointer-events: none;
+        z-index: 50;
+        padding: 12px 14px;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(10, 12, 15, 0.82);
+        backdrop-filter: blur(14px);
+        box-shadow: 0 26px 80px rgba(0, 0, 0, 0.6), var(--glow);
+        color: rgba(255, 255, 255, 0.92);
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        min-width: min(560px, calc(100vw - 28px));
+        justify-content: space-between;
+        transition: opacity 260ms var(--ease), transform 260ms var(--ease);
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+      .toast .msg {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .toast .msg svg {
+        width: 18px;
+        height: 18px;
+        stroke-width: 2;
+        stroke: rgba(255, 255, 255, 0.95);
+      }
+      .toast .msg b {
+        font-family:
+          "PF Ashwood Condensed",
+          system-ui,
+          sans-serif;
+        letter-spacing: 0.03em;
+      }
+      .toast .x {
+        border: 0;
+        background: transparent;
+        color: rgba(255, 255, 255, 0.85);
+        cursor: pointer;
+        padding: 6px 8px;
+        border-radius: 10px;
+        transition: background 180ms var(--ease);
+      }
+      .toast .x:hover {
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      /* ---------- Reveal on scroll ---------- */
+      .reveal {
+        opacity: 0;
+        transform: translateY(12px);
+        transition: opacity 520ms var(--ease2), transform 520ms var(--ease2);
+      }
+      .reveal.in {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ---------- Motion respect ---------- */
+      @media (prefers-reduced-motion: reduce) {
+        .btn-pill,
+        .input,
+        .reveal,
+        .toast {
+          transition: none !important;
+        }
+      }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 980px) {
+        .form-head {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .trust {
+          width: 100%;
+          justify-content: flex-start;
+          margin-top: 18px;
+        }
+        .contact-strip {
+          flex-direction: column;
+        }
+      }
+
+      @media (max-width: 900px) {
+        form {
+          grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+          gap: clamp(20px, 3vw, 32px);
+        }
+        .form-section {
+          grid-column: span 1;
+        }
+        .form-section--wide,
+        .cta-row,
+        .fineprint,
+        .sr-only {
+          grid-column: 1 / -1;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .row2 {
+          grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        }
+        .row3 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .cta-row {
+          grid-template-columns: 1fr;
+        }
+        .form-head .meta .lede {
+          font-size: 15px;
+        }
+        .row3 .field--type {
+          grid-column: 1;
+          grid-row: 1;
+        }
+        .row3 .field--service {
+          grid-column: 1;
+          grid-row: 2;
+        }
+        .row3 .field--heat {
+          grid-column: 2;
+          grid-row: 1 / span 2;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .pf-container {
+          padding-inline: 12px;
+        }
+        .form-shell {
+          padding-inline: 12px;
+        }
+        .card {
+          padding: clamp(20px, 4vw, 32px);
+        }
+        .form-head {
+          gap: 12px;
+        }
+        .form-head .meta .lede {
+          font-size: 0.95rem;
+        }
+        .info-grid {
+          gap: 8px;
+        }
+        .contact-strip {
+          flex-direction: column;
+          gap: 6px;
+        }
+        .row2 {
+          grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        }
+        .field {
+          gap: 4px;
+        }
+        .cta-row {
+          grid-template-columns: 1fr;
+        }
+        .toast {
+          min-width: calc(100vw - 24px);
+        }
+      }
+
+      @media (min-width: 1300px) {
+        .pf-container {
+          padding: 0 clamp(24px, 4vw, 88px);
+        }
+        .form-shell {
+          width: min(1480px, 100%);
+        }
+        .card {
+          padding: clamp(36px, 2vw, 52px);
+        }
+      }
+
+      /* ---------- Accessibility helpers ---------- */
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+    </style>
+  </head>
+
+  <body>
+    <section class="pf-slide" id="book" aria-label="Form - Book a Party">
+
+      <div class="pf-container">
+        <div class="form-shell">
+          <div class="card reveal" aria-label="Book a Party form">
+            <div class="form-head">
+              <div class="meta">
+                <h2 class="form-head-heading" aria-label="Book a party">
+                  <span class="form-head-heading__line form-head-heading__line--tagline">Let’s plan your next party</span>
+                  <span class="form-head-heading__line form-head-heading__line--tagline">full takeover.</span>
+                </h2>
+                <p class="lede pf-slide-lede">
+                  Tell us the vibe, the crowd, and when you want to show up — we’ll match the catering to the slot.
+                  If it’s inside 72 hours, let us know or call so we can hustle.
+                </p>
+              </div>
+
+              <div class="trust" aria-label="Response time">
+                <!-- Lucide: clock -->
+                <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22a10 10 0 1 0-10-10 10 10 0 0 0 10 10Z" />
+                  <path d="M12 6v6l4 2" />
+                </svg>
+                Typical reply: <strong>same day</strong>
+              </div>
+            </div>
+
+            <div class="info-grid" role="list" aria-label="Helpful notes for booking">
+              <div class="info-card" role="listitem">
+                <p class="info-label">Date + time window</p>
+                <p class="info-text">
+                  Lunch rush? Late-night takeover? Drop the window and we’ll lock the right crew to serve it.
+                </p>
+              </div>
+              <div class="info-card" role="listitem">
+                <p class="info-label">Guest count</p>
+                <p class="info-text">
+                  Office lunch, backyard bash, rehearsal dinner — how many mouths are we feeding?
+                </p>
+              </div>
+              <div class="info-card" role="listitem">
+                <p class="info-label">Heat mix</p>
+                <p class="info-text">
+                  Mostly mild, balanced, or bring the heat — we’ll dial the spice on the tray.
+                </p>
+              </div>
+            </div>
+
+            <form id="bookPartyForm" novalidate>
+              <div class="form-section" aria-label="Contact information">
+                <div class="row2">
+                  <div class="field">
+                    <label for="fullName">Full name</label>
+                    <input
+                      class="input"
+                      id="fullName"
+                      name="fullName"
+                      type="text"
+                      autocomplete="name"
+                      placeholder="Full name"
+                      required
+                    />
+                  </div>
+
+                  <div class="field">
+                    <label for="email">Email</label>
+                    <input
+                      class="input"
+                      id="email"
+                      name="email"
+                      type="email"
+                      autocomplete="email"
+                      inputmode="email"
+                      placeholder="Email address"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="row2">
+                  <div class="field">
+                    <label for="phone">Phone</label>
+                    <input
+                      class="input"
+                      id="phone"
+                      name="phone"
+                      type="tel"
+                      autocomplete="tel"
+                      inputmode="tel"
+                      placeholder="Phone number"
+                      required
+                    />
+                  </div>
+
+                  <div class="field">
+                    <label for="location">Preferred location</label>
+                    <div class="select-shell">
+                      <select class="input" id="location" name="location" required>
+                        <option value="" selected disabled>Choose a location</option>
+                        <option>Nashville — Downtown</option>
+                        <option>Nashville — Donelson</option>
+                        <option>Franklin</option>
+                        <option>Knoxville</option>
+                        <option>Not sure yet</option>
+                      </select>
+                      <span class="chev" aria-hidden="true">
+                        <!-- Lucide: chevron-down -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="m6 9 6 6 6-6" />
+                        </svg>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-section" aria-label="Event details">
+                <div class="row3">
+                  <div class="field">
+                    <label for="date">Event date</label>
+                    <input class="input" id="date" name="date" type="date" placeholder="Event date" required />
+                  </div>
+
+                  <div class="field">
+                    <label for="time">Start time</label>
+                    <input class="input" id="time" name="time" type="time" placeholder="Start time" required />
+                  </div>
+
+                  <div class="field">
+                    <label for="guests">Estimated guests</label>
+                    <input
+                      class="input"
+                      id="guests"
+                      name="guests"
+                      type="number"
+                      min="4"
+                      max="500"
+                      step="1"
+                      inputmode="numeric"
+                      placeholder="Guests"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="row3">
+                  <div class="field field--type">
+                    <label for="type">Party type</label>
+                    <div class="select-shell">
+                      <select class="input" id="type" name="type" required>
+                        <option value="" selected disabled>Choose a party type</option>
+                        <option>Birthday</option>
+                        <option>Office / Team lunch</option>
+                        <option>Sports watch party</option>
+                        <option>Wedding event</option>
+                        <option>Just because</option>
+                      </select>
+                      <span class="chev" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="m6 9 6 6 6-6" />
+                        </svg>
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="field field--service">
+                    <label for="service">Service</label>
+                    <div class="select-shell">
+                      <select class="input" id="service" name="service" required>
+                        <option value="" selected disabled>Select a service</option>
+                        <option>Pickup catering</option>
+                        <option>Private event (in-store)</option>
+                        <option>Not sure yet</option>
+                      </select>
+                      <span class="chev" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="m6 9 6 6 6-6" />
+                        </svg>
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="field field--heat">
+                    <label for="heat">Heat mix</label>
+                    <div class="select-shell">
+                      <select class="input" id="heat" name="heat" required>
+                        <option value="" selected disabled>Pick a heat mix</option>
+                        <option>Mostly Mild</option>
+                        <option>Balanced (Mild + Medium)</option>
+                        <option>Bring the Heat (Medium + Hot)</option>
+                        <option>Zero Chill (Hot + Extra Hot)</option>
+                      </select>
+                      <span class="chev" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="m6 9 6 6 6-6" />
+                        </svg>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-section form-section--wide" aria-label="Event notes">
+                <div class="field">
+                  <label for="message">Details / requests</label>
+                  <textarea
+                    class="input"
+                    id="message"
+                    name="message"
+                    placeholder="Share delivery needs, dietary notes, trays vs plated..."
+                    maxlength="800"
+                    aria-describedby="msgHelp"
+                  ></textarea>
+                  <div class="hintline">
+                    <div class="micro" id="msgHelp">
+                      Include delivery needs, dietary notes, tray vs. plated, and anything that screams “don’t wait —
+                      celebrate.”
+                    </div>
+                    <div class="count" aria-live="polite"><span id="countNow">0</span>/800</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CTAs (matches mockup vibe: two red-ish buttons) -->
+              <div class="cta-row">
+                <button class="btn-pill btn-order" type="submit" id="submitBtn" aria-label="Send booking request">
+                  <!-- Lucide: send -->
+                  <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m22 2-7 20-4-9-9-4Z" />
+                    <path d="M22 2 11 13" />
+                  </svg>
+                  Request booking
+                </button>
+
+                <button class="btn-pill btn-tertiary" type="button" id="callBtn" aria-label="Call catering">
+                  <!-- Lucide: phone -->
+                  <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path
+                      d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.5-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.8 2.1Z"
+                    />
+                  </svg>
+                  Call instead
+                </button>
+              </div>
+
+              <div class="fineprint">
+                Submitting this form doesn’t guarantee availability. We’ll confirm details by email or phone. For last-minute
+                requests, call us. By continuing, you agree to our
+                <a href="#privacy" aria-label="Privacy policy (anchor placeholder)">privacy policy</a>.
+              </div>
+
+              <!-- Hidden honeypot (basic spam guard) -->
+              <div class="sr-only" aria-hidden="true">
+                <label for="company">Company</label>
+                <input id="company" name="company" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+            </form>
+
+            <div class="contact-strip" aria-label="Contact">
+              <span>
+                <span class="contact-dot" aria-hidden="true"></span>
+                Prefer to talk? Call (615) 000-0000
+              </span>
+              <span>
+                <span class="contact-dot" aria-hidden="true"></span>
+                Email catering@partyfowl.com
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toast -->
+      <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="msg">
+          <!-- Lucide: check-circle -->
+          <svg
+            id="toastIcon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M22 12a10 10 0 1 1-10-10 10 10 0 0 1 10 10Z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+          <div>
+            <b id="toastTitle">Request sent</b>
+            <div style="font-size: 12.5px; color: rgba(255,255,255,0.74)" id="toastBody">
+              We’ll hit you back ASAP.
+            </div>
+          </div>
+        </div>
+        <button class="x" type="button" aria-label="Dismiss notification" id="toastDismiss">✕</button>
+      </div>
+    </section>
+
+    <script src="../../scripts/neon-title-wave.js" defer></script>
+
+    <script>
+      (function () {
+        const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        // Reveal on scroll
+        const reveals = Array.from(document.querySelectorAll(".reveal"));
+        if ("IntersectionObserver" in window && !prefersReduced) {
+          const io = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((e) => {
+                if (e.isIntersecting) {
+                  e.target.classList.add("in");
+                  io.unobserve(e.target);
+                }
+              });
+            },
+            { threshold: 0.12 }
+          );
+          reveals.forEach((el) => io.observe(el));
+        } else {
+          reveals.forEach((el) => el.classList.add("in"));
+        }
+
+        // Message counter
+        const msg = document.getElementById("message");
+        const countNow = document.getElementById("countNow");
+        if (msg && countNow) {
+          const sync = () => (countNow.textContent = String((msg.value || "").length));
+          msg.addEventListener("input", sync);
+          sync();
+        }
+
+        // Toast helpers
+        const toast = document.getElementById("toast");
+        const toastTitle = document.getElementById("toastTitle");
+        const toastBody = document.getElementById("toastBody");
+        const toastIcon = document.getElementById("toastIcon");
+        const toastDismiss = document.getElementById("toastDismiss");
+
+        let toastTimer = null;
+        let submitTimer = null;
+        function showToast(kind, title, body) {
+          if (!toast) return;
+          toastTitle.textContent = title;
+          toastBody.textContent = body;
+
+          // Icon swap + subtle color by kind
+          if (toastIcon) {
+            if (kind === "error") {
+              toastIcon.innerHTML = `
+                <path d="M12 22a10 10 0 1 1 10-10 10 10 0 0 1-10 10Z"></path>
+                <path d="M12 8v5"></path>
+                <path d="M12 16h.01"></path>
+              `;
+              toast.style.boxShadow =
+                "0 26px 80px rgba(0,0,0,0.6), 0 0 0.8rem rgba(255,205,74,0.28), 0 0 2.2rem rgba(255,205,74,0.16)";
+            } else {
+              toastIcon.innerHTML = `
+                <path d="M22 12a10 10 0 1 1-10-10 10 10 0 0 1 10 10Z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              `;
+              toast.style.boxShadow =
+                "0 26px 80px rgba(0,0,0,0.6), 0 0 0.8rem rgba(230,11,43,0.28), 0 0 2.2rem rgba(230,11,43,0.16)";
+            }
+          }
+
+          toast.classList.add("show");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => toast.classList.remove("show"), 4200);
+        }
+
+        if (toastDismiss) {
+          toastDismiss.addEventListener("click", () => {
+            toast.classList.remove("show");
+            clearTimeout(toastTimer);
+          });
+        }
+
+        // Call button
+        const callBtn = document.getElementById("callBtn");
+        if (callBtn) {
+          callBtn.addEventListener("click", () => {
+            // Keep placeholder phone coherent with on-page value (update later with real number)
+            window.location.href = "tel:+16150000000";
+          });
+        }
+
+        // Form validation + simulated submit
+        const form = document.getElementById("bookPartyForm");
+        const submitBtn = document.getElementById("submitBtn");
+        const honeypot = document.getElementById("company");
+
+        function markInvalid(el) {
+          el.style.borderColor = "rgba(255,205,74,0.55)";
+          el.style.boxShadow =
+            "0 22px 60px rgba(0,0,0,0.38), 0 0 0.8rem rgba(255,205,74,0.22), 0 0 2.2rem rgba(255,205,74,0.12)";
+        }
+        function clearInvalid(el) {
+          el.style.borderColor = "";
+          el.style.boxShadow = "";
+        }
+
+        if (form) {
+          form.addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            // Simple spam guard
+            if (honeypot && honeypot.value && honeypot.value.trim().length) {
+              showToast("error", "Nope.", "Something went weird. Try again.");
+              return;
+            }
+
+            const required = Array.from(form.querySelectorAll("[required]"));
+            let firstBad = null;
+
+            required.forEach((el) => {
+              clearInvalid(el);
+
+              const v = (el.value || "").toString().trim();
+              let ok = v.length > 0;
+
+              if (ok && el.type === "email") ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+              if (ok && el.id === "guests") ok = Number(v) >= 4 && Number(v) <= 500;
+
+              if (!ok) {
+                markInvalid(el);
+                if (!firstBad) firstBad = el;
+              }
+            });
+
+            if (firstBad) {
+              firstBad.focus({ preventScroll: true });
+              showToast("error", "Hold up.", "Please finish the highlighted fields before sending.");
+              return;
+            }
+
+            if (submitBtn) {
+              submitBtn.disabled = true;
+              submitBtn.setAttribute("aria-busy", "true");
+            }
+
+            clearTimeout(submitTimer);
+            submitTimer = setTimeout(() => {
+              if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.removeAttribute("aria-busy");
+              }
+              form.reset();
+              if (countNow) countNow.textContent = "0";
+              showToast("success", "Request sent", "We’ll hit you back ASAP.");
+            }, 1200);
+          });
+        }
+    })();
+  </script>
+  <script>
+    (function () {
+      if (!window.parent || window.parent === window) return;
+      const slideId = 'book-party';
+      const targetOrigin =
+        window.location.origin || `${window.location.protocol}//${window.location.host}`;
+      const dispatchMessage = () => {
+        try {
+          window.parent.postMessage({ type: 'pfCateringFontReady', slideId }, targetOrigin);
+        } catch (_) {
+          window.parent.postMessage({ type: 'pfCateringFontReady', slideId }, '*');
+        }
+      };
+      const fire = () => {
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(dispatchMessage).catch(dispatchMessage);
+        } else {
+          window.setTimeout(dispatchMessage, 0);
+        }
+      };
+      fire();
+    })();
+  </script>
+</body>
+</html>

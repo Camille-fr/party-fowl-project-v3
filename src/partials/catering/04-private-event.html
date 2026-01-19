@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Private Event • Party Fowl Catering</title>
+    <style>
+      @font-face {
+        font-family: "PF-AshwoodExtraBold";
+        src: url("../../assets/fonts/Ashwood Extra Bold WF Regular.ttf") format("truetype");
+        font-weight: 800;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "PF-AshwoodCondensed";
+        src: url("../../assets/fonts/Ashwood Condensed WF Regular.ttf") format("truetype");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "PF-Newslab";
+        src: url("../../assets/fonts/Latinotype - Newslab.otf") format("opentype");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "PF-Newslab";
+        src: url("../../assets/fonts/Latinotype - Newslab.otf") format("opentype");
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "PF-Adrenaline";
+        src: url("../../assets/fonts/Adrenaline-Regular.otf") format("opentype");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "PF-Buttergone";
+        src: url("../../assets/fonts/Buttergone OTF.otf") format("opentype");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      :root {
+        --pf-bg0: #030409;
+        --pf-bg1: #07080f;
+        --pf-ink: #f5fafc;
+        --pf-muted: rgba(245, 250, 252, 0.78);
+        --pf-dim: rgba(245, 250, 252, 0.55);
+        --pf-turq: #2ff7da;
+        --pf-red: #ff2b2b;
+        --pf-radius-xl: clamp(20px, 2vw, 32px);
+        --pf-shadow-soft: 0 30px 90px rgba(0, 0, 0, 0.75);
+        --pf-shadow-sharp: 0 22px 60px rgba(0, 0, 0, 0.45);
+        --pf-max: 1340px;
+        --pf-book-party-cta-indent: clamp(32px, 3vw, 40px);
+        --pf-book-party-cta-horz: clamp(22px, 3vw, 32px);
+        --pf-private-event-height: clamp(760px, 92svh, 960px);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: #000;
+        color: #ffffff;
+        font-family: "PF-Newslab", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        letter-spacing: 0.02em;
+        overflow-x: hidden;
+      }
+
+      section.slide {
+        width: 100%;
+        min-height: var(--pf-private-event-height);
+        height: var(--pf-private-event-height);
+        background: transparent;
+        display: flex;
+        align-items: stretch;
+      }
+
+      #pfPrivateEvent {
+        position: relative;
+        isolation: isolate;
+        width: 100vw;
+        margin-left: calc(50% - 50vw);
+        margin-right: calc(50% - 50vw);
+        min-height: var(--pf-private-event-height);
+        height: var(--pf-private-event-height);
+        background: transparent;
+        overflow: hidden;
+      }
+
+      .pf-private-event__carousel {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+
+      .pf-private-event__carousel::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.95) 0%,
+            rgba(0, 0, 0, 0.72) 30%,
+            rgba(0, 0, 0, 0.4) 58%,
+            rgba(0, 0, 0, 0) 100%
+          ),
+          radial-gradient(900px 600px at 20% 50%, rgba(0, 0, 0, 0.55), transparent 70%);
+        pointer-events: none;
+        z-index: 2;
+      }
+
+      .pf-trackWrap {
+        position: relative;
+        width: 100%;
+        height: var(--pf-private-event-height);
+        min-height: var(--pf-private-event-height);
+        padding-block: 0;
+        display: flex;
+        align-items: stretch;
+        overflow: hidden;
+        border-radius: 0;
+        border: 0;
+        box-shadow: none;
+        background: transparent;
+      }
+
+      .pf-track {
+        width: 100%;
+        height: 100%;
+        min-height: var(--pf-private-event-height);
+        display: flex;
+        flex-direction: row;
+        align-items: stretch;
+        gap: 0;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        padding-inline: 0;
+        margin: 0;
+        cursor: grab;
+        scrollbar-width: none;
+      }
+
+      .pf-track::-webkit-scrollbar {
+        display: none;
+      }
+
+      .pf-track.is-dragging {
+        cursor: grabbing;
+      }
+
+      .pf-card {
+        flex: 0 0 auto;
+        width: clamp(240px, 28vw, 360px);
+        max-width: min(360px, calc(var(--pf-private-event-height) * 0.5));
+        height: var(--pf-private-event-height);
+        max-height: var(--pf-private-event-height);
+        position: relative;
+        scroll-snap-align: start;
+        overflow: hidden;
+        border: 0;
+        border-radius: 0;
+        margin: 0;
+        align-self: stretch;
+        min-height: 0;
+      }
+
+      .pf-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 18%;
+        display: block;
+        filter: grayscale(100%) contrast(110%);
+        transform: none;
+        transition: none;
+        background: transparent;
+      }
+
+      .pf-copy-overlay {
+        position: absolute;
+        top: clamp(28px, 5vw, 54px);
+        left: clamp(24px, 4vw, 56px);
+        max-width: clamp(360px, 56vw, 540px);
+        padding: clamp(16px, 3vw, 30px);
+        border-radius: clamp(24px, 3vw, 32px);
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        pointer-events: none;
+        z-index: 3;
+      }
+
+      .pf-copy-overlay .pf-book-party-cta {
+        pointer-events: auto;
+      }
+
+      .pf-private-event__kicker {
+        margin: 0;
+        font-family: "Buttergone", "AshwoodCondensed", "PF-AshwoodExtraBold", system-ui, sans-serif;
+        letter-spacing: clamp(0.16em, 0.3vw, 0.26em);
+        text-transform: none;
+        font-size: clamp(20px, 2.8vw, 32px);
+        line-height: 1.05;
+        color: var(--pf-turq);
+      }
+
+      .pf-private-event__title {
+        margin: 0;
+        font-family: "PF-AshwoodExtraBold", "Times New Roman", serif;
+        font-size: clamp(38px, 5vw, 70px);
+        letter-spacing: 0.04em;
+        line-height: 1.1;
+        text-transform: uppercase;
+        color: #ffffff;
+      }
+
+      .pf-private-event__lede {
+        margin: 0;
+        font-size: clamp(14px, 1.3vw, 18px);
+        line-height: 1.6;
+        color: var(--pf-muted);
+      }
+
+      .pf-highlight-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        font-size: clamp(14px, 1.2vw, 16px);
+        color: var(--pf-dim);
+        max-width: clamp(320px, 46vw, 520px);
+        padding-inline-start: var(--pf-book-party-cta-indent);
+      }
+
+      .pf-highlight-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: clamp(10px, 1vw, 16px);
+        margin: 0;
+        line-height: 1.4;
+      }
+
+      .pf-highlight-list li::before {
+        content: "";
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: var(--pf-turq);
+        box-shadow: 0 0 10px rgba(47, 247, 218, 0.6);
+        margin-top: 6px;
+        flex: 0 0 auto;
+      }
+
+      .pf-cta-row {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .pf-book-party-cta {
+        --pf-book-party-glow: rgba(47, 247, 218, 0.42);
+        --pf-book-party-border: rgba(47, 247, 218, 0.8);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: clamp(12px, 1.9vw, 16px) var(--pf-book-party-cta-horz);
+        padding-left: var(--pf-book-party-cta-indent);
+        min-height: 52px;
+        border-radius: 999px;
+        border: 1px solid var(--pf-book-party-border);
+        background: rgba(3, 11, 22, 0.32);
+        color: #eafffb;
+        font-family: "Newslab", "Nunito Sans", system-ui, sans-serif;
+        font-weight: 800;
+        font-size: 0.78rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        text-decoration: none;
+        box-shadow:
+          0 10px 18px rgba(0, 0, 0, 0.45),
+          0 0 22px rgba(47, 247, 218, 0.38),
+          inset 0 0 14px rgba(47, 247, 218, 0.2);
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+        transition:
+          transform 0.18s ease,
+          box-shadow 0.18s ease,
+          letter-spacing 0.2s ease,
+          border-color 0.2s ease;
+      }
+
+      .pf-book-party-cta::before {
+        content: "";
+        position: absolute;
+        inset: 2px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        opacity: 0.9;
+        pointer-events: none;
+      }
+
+      .pf-book-party-cta::after {
+        content: "";
+        position: absolute;
+        inset: -30%;
+        border-radius: 999px;
+        background: radial-gradient(circle at center, var(--pf-book-party-glow), transparent 70%);
+        opacity: 0;
+        filter: blur(16px);
+        transition: opacity 0.2s ease, filter 0.2s ease;
+        pointer-events: none;
+        z-index: -1;
+      }
+
+      .pf-book-party-cta:hover {
+        transform: translateY(-1px);
+        letter-spacing: 0.16em;
+        border-color: rgba(47, 247, 218, 0.95);
+        box-shadow:
+          0 12px 26px rgba(0, 0, 0, 0.55),
+          0 0 38px rgba(47, 247, 218, 0.5),
+          inset 0 0 18px rgba(47, 247, 218, 0.3);
+      }
+
+      .pf-book-party-cta:hover::after {
+        opacity: 0.85;
+        filter: blur(20px);
+      }
+
+      .pf-book-party-cta:active {
+        transform: translateY(1px) scale(0.98);
+        box-shadow:
+          0 8px 18px rgba(0, 0, 0, 0.55),
+          0 0 18px rgba(47, 247, 218, 0.32);
+      }
+
+      .pf-book-party-cta:focus-visible {
+        outline: none;
+        box-shadow:
+          0 0 0 2px rgba(3, 11, 22, 1),
+          0 0 0 4px rgba(233, 255, 251, 0.86),
+          0 14px 30px rgba(0, 0, 0, 0.55);
+      }
+
+      .pf-book-party-cta-arrow {
+        display: inline-block;
+        transition: transform 0.16s ease;
+      }
+
+      .pf-book-party-cta:hover .pf-book-party-cta-arrow {
+        transform: translateX(2px);
+      }
+
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        border: 0;
+        white-space: nowrap;
+      }
+
+      @media (max-width: 900px) {
+        #pfPrivateEvent {
+          padding: clamp(20px, 5vw, 40px) clamp(12px, 4vw, 24px);
+        }
+
+        .pf-trackWrap {
+          min-height: clamp(680px, 84vh, 940px);
+          padding-block: 0;
+        }
+
+        .pf-track {
+          padding-inline: 0;
+        }
+
+        .pf-copy-overlay {
+          top: clamp(24px, 6vw, 44px);
+          left: clamp(18px, 4vw, 32px);
+          max-width: 90%;
+          padding: clamp(14px, 2vw, 26px);
+        }
+      }
+
+      @media (max-width: 780px) {
+        :root {
+          --pf-private-event-height: clamp(520px, 72vh, 620px);
+        }
+
+        #pfPrivateEvent,
+        .pf-trackWrap,
+        .pf-track,
+        .pf-card {
+          min-height: var(--pf-private-event-height);
+          height: var(--pf-private-event-height);
+          max-height: var(--pf-private-event-height);
+        }
+
+        #pfPrivateEvent {
+          padding-bottom: clamp(14px, 4vw, 28px);
+        }
+
+        .pf-copy-overlay {
+          top: auto;
+          bottom: clamp(16px, 4vw, 32px);
+          left: 50%;
+          transform: translateX(-50%);
+          width: min(92vw, 460px);
+          max-width: 92vw;
+          padding: clamp(14px, 3vw, 26px);
+        }
+      }
+
+      @media (max-width: 640px) {
+        .pf-copy-overlay {
+          border-radius: 20px;
+          padding: 16px;
+        }
+
+        .pf-cta-row {
+          flex-direction: column;
+          gap: 8px;
+        }
+      }
+
+      @media (max-width: 520px) {
+        #pfPrivateEvent {
+          min-height: auto;
+          height: auto;
+          padding: 0;
+        }
+
+        .pf-trackWrap,
+        .pf-track {
+          min-height: auto;
+        }
+
+        .pf-copy-overlay {
+          position: static;
+          margin: clamp(12px, 4vw, 26px);
+          max-width: 100%;
+          border-radius: 20px;
+          background: rgba(3, 3, 3, 0.82);
+        }
+
+        .pf-highlight-list {
+          padding-inline-start: clamp(12px, 3vw, 18px);
+        }
+
+        .pf-cta-row {
+          width: 100%;
+        }
+
+        .pf-book-party-cta {
+          width: 100%;
+          justify-content: center;
+          text-align: center;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .pf-card,
+        .pf-card img,
+        .pf-book-party-cta,
+        .pf-track {
+          transition: none !important;
+        }
+
+        .pf-track {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="slide" aria-label="Private Events">
+      <article id="pfPrivateEvent">
+        <div class="pf-private-event__carousel">
+          <div class="pf-trackWrap">
+            <div
+              class="pf-track is-draggable"
+              id="pfPrivateEventTrack"
+              aria-label="Private event inspiration photos"
+              tabindex="0"
+            >
+              <figure class="pf-card" data-index="1">
+                <img
+                  src="https://images.squarespace-cdn.com/content/v1/5e41c508b420c0202166e401/1581704540174-W01OA6LTP1V6KJ6LWF99/2019-08-19%2BParty%2BFowl%2B-%2Bmenu-9182.jpg?format=1600w"
+                  alt="Basket of hot wings with ranch, celery, and carrots on Party Fowl paper."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <figure class="pf-card" data-index="2">
+                <img
+                  src="https://images.squarespace-cdn.com/content/v1/5e41c508b420c0202166e401/1665693881074-7861EVYJZFISE39ZFQOJ/2019-07-18%2BParty%2BFowl%2B-%2Bmenu-1168.jpg?format=1600w"
+                  alt="Fork lifting cheesy hot chicken fries with green onion."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <figure class="pf-card" data-index="3">
+                <img
+                  src="https://images.squarespace-cdn.com/content/v1/5e41c508b420c0202166e401/303c374c-2651-47f3-b96c-d4a4a7f10abf/Coop-4.jpg?format=1600w"
+                  alt="Party Fowl bar with stools, taps, and warm neon lighting."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <figure class="pf-card" data-index="4">
+                <img
+                  src="https://images.squarespace-cdn.com/content/v1/5e41c508b420c0202166e401/1581704450169-IKZN8A6NBK2PT7GJFR7J/2019-01-02%2BParty%2BFowl%2B-%2Bnew%2Bmenu-1032.jpg?format=1600w"
+                  alt="Crispy Nashville hot half chicken on toast with pickles."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <figure class="pf-card" data-index="5">
+                <img
+                  src="https://images.squarespace-cdn.com/content/v1/5e41c508b420c0202166e401/6b061583-5161-4f17-9ebc-487c16837d35/20OCT25_NACC_PartyFowl_Ribbon_1012.jpg?format=1600w"
+                  alt="Party Fowl storefront entrance with bold red signage and neon glow."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <figure class="pf-card" data-index="6">
+                <img
+                  src="https://partyfowl.com/wp-content/uploads/2023/08/donelson-location.jpg"
+                  alt="Party Fowl Donelson neon exterior poised for a private takeover."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <figure class="pf-card" data-index="7">
+                <img
+                  src="https://partyfowl.com/wp-content/uploads/2023/08/donelson-bar.jpg"
+                  alt="Private-event ready bar at Party Fowl Donelson with slushies and neon glow."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <figure class="pf-card" data-index="8">
+                <img
+                  src="https://partyfowl.com/wp-content/uploads/2023/05/east-nashville-bar.jpg"
+                  alt="East Nashville bar and booth seating staged for a private party."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <figure class="pf-card" data-index="9">
+                <img
+                  src="https://partyfowl.com/wp-content/uploads/2023/04/westend-bar.jpg"
+                  alt="West End bar poured for craft cocktails during private events."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <figure class="pf-card" data-index="10">
+                <img
+                  src="https://partyfowl.com/wp-content/uploads/2023/04/westend-lounge.jpg"
+                  alt="West End lounge primed for private celebrations with neon booths."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <figure class="pf-card" data-index="11">
+                <img
+                  src="https://partyfowl.com/wp-content/uploads/2023/05/franklin-hero.jpg"
+                  alt="Franklin dining room glowing for intimate private event bookings."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <figure class="pf-card" data-index="12">
+                <img
+                  src="https://partyfowl.com/wp-content/uploads/2023/05/franklin-bar.jpg"
+                  alt="Franklin bar ready with craft pours for a private takeover."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <figure class="pf-card" data-index="13">
+                <img
+                  src="https://partyfowl.com/wp-content/uploads/2023/05/franklin-lounge.jpg"
+                  alt="Private lounges at Franklin set with neon lighting and long tables."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+            </div>
+          </div>
+          <div class="pf-copy-overlay">
+            <h2 class="pf-private-event__title">Private Event Takeovers</h2>
+            <p class="pf-private-event__lede">
+              From office takeovers to milestone celebrations, Party Fowl layers bold spices, slushies, and the sound you expect right over the photos that inspired it.
+            </p>
+            <ul class="pf-highlight-list">
+              <li>Custom bookings for 20–150 guests with signature spices and slushie-ready beats.</li>
+              <li>Host-managed pickup, delivery, or in-store takeovers with zero cleanup drama.</li>
+            </ul>
+            <div class="pf-cta-row">
+              <a
+                class="pf-book-party-cta"
+                href="#book-party"
+                data-catering-cta
+                data-target="book-party"
+                aria-label="Book a private event"
+              >
+                <span>Book party</span>
+                <span class="pf-book-party-cta-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+          <p class="sr-only" id="pfPrivateEventHint">
+            Scroll or swipe horizontally to explore the inspiration photos.
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <script>
+      (function () {
+        const root = document.getElementById("pfPrivateEvent");
+        if (!root) return;
+        const track = root.querySelector("#pfPrivateEventTrack");
+        if (!track) return;
+
+        const cards = Array.from(track.querySelectorAll(".pf-card"));
+        const prefersReducedMotion =
+          window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let autoPlayHandle = null;
+        let resumeTimer = null;
+        let isDown = false;
+        let startX = 0;
+        let scrollStart = 0;
+        let targetScroll = 0;
+        let isTicking = false;
+
+        const getGap = () => {
+          const gap = getComputedStyle(track).gap;
+          const parsed = parseFloat(gap || "24");
+          return Number.isFinite(parsed) ? parsed : 24;
+        };
+
+        const getStep = () => {
+          const first = cards[0];
+          if (!first) return track.clientWidth || 360;
+          const rect = first.getBoundingClientRect();
+          return rect.width + getGap();
+        };
+
+        const pointerDown = (event) => {
+          event.preventDefault();
+          stopAutoPlay();
+          isDown = true;
+          track.classList.add("is-dragging");
+          const pageX = event.touches ? event.touches[0].pageX : event.pageX;
+          startX = pageX;
+          scrollStart = track.scrollLeft;
+          targetScroll = scrollStart;
+        };
+
+        const pointerMove = (event) => {
+          if (!isDown) return;
+          const pageX = event.touches ? event.touches[0].pageX : event.pageX;
+          const delta = pageX - startX;
+          targetScroll = scrollStart - delta;
+          if (isTicking) return;
+          isTicking = true;
+          requestAnimationFrame(() => {
+            track.scrollLeft = targetScroll;
+            isTicking = false;
+          });
+        };
+
+        const pointerUp = () => {
+          if (!isDown) return;
+          isDown = false;
+          track.classList.remove("is-dragging");
+          scheduleAutoPlay(1200);
+        };
+
+        track.addEventListener("mousedown", pointerDown);
+        track.addEventListener("mousemove", pointerMove);
+        track.addEventListener("mouseleave", pointerUp);
+        window.addEventListener("mouseup", pointerUp);
+        track.addEventListener("touchstart", pointerDown, { passive: true });
+        track.addEventListener("touchmove", pointerMove, { passive: true });
+        track.addEventListener("touchend", pointerUp);
+        track.addEventListener("touchcancel", pointerUp);
+
+        track.addEventListener("pointerenter", stopAutoPlay);
+        track.addEventListener("pointerleave", () => scheduleAutoPlay(900));
+
+        track.addEventListener(
+          "wheel",
+          (event) => {
+            const absX = Math.abs(event.deltaX);
+            const absY = Math.abs(event.deltaY);
+            if (absY > absX && !event.shiftKey) {
+              event.preventDefault();
+              track.scrollBy({ left: event.deltaY, behavior: "smooth" });
+            }
+          },
+          { passive: false }
+        );
+
+        track.addEventListener("keydown", (event) => {
+          if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            track.scrollBy({ left: -getStep(), behavior: "smooth" });
+          }
+          if (event.key === "ArrowRight") {
+            event.preventDefault();
+            track.scrollBy({ left: getStep(), behavior: "smooth" });
+          }
+        });
+
+        const stopAutoPlay = () => {
+          if (autoPlayHandle) {
+            window.clearInterval(autoPlayHandle);
+            autoPlayHandle = null;
+          }
+        };
+
+        const startAutoPlay = () => {
+          if (prefersReducedMotion || isDown || autoPlayHandle) return;
+          autoPlayHandle = window.setInterval(() => {
+            const max = track.scrollWidth - track.clientWidth - 1;
+            if (track.scrollLeft >= max) {
+              track.scrollTo({ left: 0, behavior: "smooth" });
+            } else {
+              track.scrollBy({ left: getStep(), behavior: "smooth" });
+            }
+          }, 3600);
+        };
+
+        const scheduleAutoPlay = (delay = 1500) => {
+          if (prefersReducedMotion) return;
+          stopAutoPlay();
+          window.clearTimeout(resumeTimer);
+          resumeTimer = window.setTimeout(() => {
+            if (!isDown && !track.matches(":hover")) {
+              startAutoPlay();
+            }
+          }, delay);
+        };
+
+        window.setTimeout(() => scheduleAutoPlay(2000));
+      })();
+    </script>
+    <script>
+      (function () {
+        if (!window.parent || window.parent === window) return;
+        const button = document.querySelector("[data-catering-cta]");
+        if (!button) return;
+        const targetOrigin = window.location.origin || `${window.location.protocol}//${window.location.host}`;
+        const targetSlide = button.dataset.target || "book-party";
+        const sendNavigation = () => {
+          const payload = { type: "pfCateringNavigate", slideId: targetSlide };
+          try {
+            window.parent.postMessage(payload, targetOrigin);
+          } catch (_) {
+            window.parent.postMessage(payload, "*");
+          }
+        };
+        button.addEventListener("click", (event) => {
+          event.preventDefault();
+          sendNavigation();
+        });
+      })();
+    </script>
+    <script>
+      (function () {
+        if (!window.parent || window.parent === window) return;
+        const slideId = "private-event";
+        const targetOrigin = window.location.origin || `${window.location.protocol}//${window.location.host}`;
+        const dispatchMessage = () => {
+          try {
+            window.parent.postMessage({ type: "pfCateringFontReady", slideId }, targetOrigin);
+          } catch (_) {
+            window.parent.postMessage({ type: "pfCateringFontReady", slideId }, "*");
+          }
+        };
+        const fire = () => {
+          if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(dispatchMessage).catch(dispatchMessage);
+          } else {
+            window.setTimeout(dispatchMessage, 0);
+          }
+        };
+        fire();
+      })();
+    </script>
+  </body>
+</html>

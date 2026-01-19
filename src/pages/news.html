@@ -1,0 +1,1621 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>News | Party Fowl</title>
+  <meta name="description" content="The freshest news, deals, and press stories from Party Fowl, styled in a neon version of The Latest." />
+  <meta name="robots" content="index, follow" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="../styles/nonhome-global.css" />
+  <link rel="stylesheet" href="../assets/css/shared/buttons.css" />
+  <link rel="stylesheet" href="../assets/css/slide-06-dont-wait-celebrate.css" />
+  <link rel="stylesheet" href="../styles/non-home-pages.css" />
+  <link rel="stylesheet" href="../assets/css/shared/titles.css" />
+  <style>
+    @font-face{
+      font-family:"AshwoodExtraBold";
+      src:url("../assets/fonts/Ashwood Extra Bold WF Regular.ttf") format("truetype");
+      font-weight:800;
+      font-style:normal;
+      font-display:swap;
+    }
+    @font-face{
+      font-family:"AshwoodCondensed";
+      src:url("../assets/fonts/Ashwood Condensed WF Regular.ttf") format("truetype");
+      font-weight:400;
+      font-style:normal;
+      font-display:swap;
+    }
+    @font-face{
+      font-family:"Adrenaline";
+      src:url("../assets/fonts/Adrenaline-Regular.otf") format("opentype");
+      font-weight:400;
+      font-style:normal;
+      font-display:swap;
+    }
+    @font-face{
+      font-family:"Newslab";
+      src:url("../assets/fonts/Latinotype - Newslab.otf") format("opentype");
+      font-weight:400;
+      font-style:normal;
+      font-display:swap;
+    }
+    @font-face{
+      font-family:"BartenderBold";
+      src:url("../assets/fonts/Bartender-BoldSansLetterpress.ttf") format("truetype");
+      font-weight:700;
+      font-style:normal;
+      font-display:swap;
+    }
+    @font-face{
+      font-family:"Buttergone";
+      src:url("../assets/fonts/Buttergone OTF.otf") format("opentype");
+      font-weight:400;
+      font-style:normal;
+      font-display:swap;
+    }
+
+    :root{
+      color-scheme: dark;
+      --bg0:#020307;
+      --bg1:#050a14;
+      --panel:#0b1324;
+      --panel-soft:#0d172f;
+      --ink:#f6f6f6;
+      --muted:#c4c7cf;
+      --muted-strong:#fdfdfd;
+      --accent-red:#f40012;
+      --accent-teal:#7dc3b8;
+      --accent-gold:#ffb347;
+      --line:rgba(255,255,255,.12);
+      --glow-red:0 0 26px rgba(244,0,18,.38);
+      --glow-teal:0 0 30px rgba(125,195,184,.35);
+      --content-max: min(1400px, 100%);
+      --pf-body-size: clamp(15px, 1.15vw, 18px);
+      --pf-body-family: "Newslab", "Adrenaline", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --pf-heading-family: "AshwoodCondensed", "AshwoodExtraBold", "Adrenaline", system-ui, sans-serif;
+      --scroll-ambient-strength:0.28;
+      --pf-bg:#00040a;
+      --pf-text:#fdfdfd;
+      --pf-muted:rgba(255,255,255,0.72);
+      --pf-accent:#f40012;
+      --pf-accent2:#7dc3b8;
+      --pf-noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cfilter id='pf-noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' seed='11'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23pf-noise)' opacity='0.18'/%3E%3C/svg%3E");
+      --pf-texture-a:url("../assets/img/home/background.png");
+      --pf-texture-b:url("../assets/img/home/backgg.png");
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family:var(--pf-body-family, Newslab, "Nunito Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif);
+      font-size:var(--pf-body-size, 16px);
+      color:var(--pf-text, var(--ink, #fefefe));
+      background:var(--pf-bg, #00040a);
+      position:relative;
+      overflow-x:hidden;
+      isolation:isolate;
+      -webkit-font-smoothing:antialiased;
+      text-rendering:optimizeLegibility;
+    }
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:-2;
+      background:
+        radial-gradient(140% 140% at 18% 18%, rgba(125,195,184,0.12), transparent 58%),
+        radial-gradient(140% 140% at 58% 24%, rgba(41,148,255,0.1), transparent 62%),
+        radial-gradient(140% 160% at 32% 48%, rgba(6,28,60,0.28), transparent 64%),
+        radial-gradient(140% 120% at 78% 12%, rgba(244,0,18,0.08), transparent 58%),
+        linear-gradient(180deg, rgba(1,12,32,0.96), rgba(1,4,14,0.98) 42%, rgba(0,0,6,1)),
+        var(--pf-texture-a);
+      background-size:140% 140%, 140% 140%, 150% 150%, 140% 140%, 100% 100%, cover;
+      background-position:center;
+      background-repeat:no-repeat;
+      filter:saturate(0.78) brightness(0.78);
+      transform:translateZ(0);
+    }
+    body::after{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:-1;
+      opacity:.48;
+      background:
+        linear-gradient(160deg, rgba(4,18,38,0.95), rgba(2,8,18,0.98)),
+        radial-gradient(210% 180% at 20% -8%, rgba(255,43,91, calc(var(--scroll-ambient-strength, 0.28) * 0.24)), transparent 62%),
+        radial-gradient(190% 150% at 78% -12%, rgba(53,240,255, calc(var(--scroll-ambient-strength, 0.28) * 0.26)), transparent 64%),
+        radial-gradient(180% 160% at 60% 45%, rgba(25,118,210,0.22), transparent 58%),
+        var(--pf-texture-b);
+      background-repeat:no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+      background-size:cover, 150% 150%, 150% 150%, 180% 180%, 380px 380px;
+      background-position:center;
+      background-blend-mode:normal, screen, screen, screen, soft-light;
+      filter:saturate(0.72) brightness(0.82);
+    }
+
+    a{color:inherit;text-decoration:none}
+    ul{list-style:none}
+    button{font:inherit;border:none;background:none;cursor:pointer}
+    .sr-only{
+      position:absolute;
+      width:1px;
+      height:1px;
+      margin:-1px;
+      padding:0;
+      overflow:hidden;
+      clip:rect(0,0,0,0);
+      border:0;
+    }
+
+    .page-shell{position:relative;z-index:1}
+
+    /* ---------- MAIN SURFACE ---------- */
+    .news-shell{
+      width:100%;
+      margin:0;
+      padding:0;
+      display:flex;
+      flex-direction:column;
+      gap:0;
+      position:relative;
+      z-index:1;
+      isolation:isolate;
+    }
+    .news-shell::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:0;
+      background-image:var(--pf-texture-b);
+      background-size:380px 380px;
+      background-repeat:repeat;
+      background-position:center;
+      mix-blend-mode:soft-light;
+      opacity:.25;
+    }
+    .latest-section{
+      position:relative;
+      padding:0;
+      margin:0;
+      background:transparent;
+      overflow:visible;
+    }
+    .latest-bottom-fade{
+      position:absolute;
+      inset:auto 0 0 0;
+      height:clamp(56px, 5vw, 92px);
+      background:linear-gradient(180deg, rgba(3,11,22,0) 0%, rgba(3,11,22,0.68) 100%);
+      pointer-events:none;
+      z-index:0;
+    }
+    .latest-surface{
+      position:relative;
+      z-index:1;
+      width:100%;
+      margin:0;
+      padding:clamp(32px, 6vw, 72px) clamp(16px, 3vw, 52px) clamp(36px, 6vw, 64px) clamp(34px, 5vw, 72px);
+      background:transparent;
+      border:none;
+      box-shadow:none;
+      border-radius:0;
+      backdrop-filter:none;
+      overflow:visible;
+      isolation:isolate;
+    }
+    .latest-surface::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      border-radius:inherit;
+      background-image:var(--pf-noise);
+      opacity:.28;
+      mix-blend-mode:screen;
+    }
+    .latest-surface__glow{
+      position:absolute;
+      inset:-20% -10% auto -10%;
+      height:240px;
+      background:
+        radial-gradient(120% 120% at 15% 30%, rgba(125,195,184,.55), transparent 58%),
+        radial-gradient(140% 140% at 85% 5%, rgba(244,0,18,.4), transparent 50%);
+      filter:blur(40px) saturate(1.2);
+      opacity:.7;
+      pointer-events:none;
+      z-index:0;
+      animation:latestGlow 12s ease-in-out infinite;
+    }
+    .latest-header{
+      position:relative;
+      z-index:2;
+      display:flex;
+      flex-direction:column;
+      gap:clamp(10px, 1.5vw, 18px);
+      text-transform:none;
+      align-items:flex-start;
+      width:100%;
+      max-width:min(1400px, 100%);
+      margin-inline:auto;
+      padding-top:clamp(48px, 6vw, 96px);
+      padding-inline:clamp(8px, 2vw, 32px);
+    }
+    .latest-header__content{
+      display:flex;
+      flex-direction:column;
+      gap:clamp(14px, 1.4vw, 22px);
+      margin-inline-start:0;
+      max-width:min(720px, 100%);
+      padding-inline-end:clamp(8px, 2vw, 32px);
+      padding-top:clamp(20px, 2.5vw, 32px);
+    }
+    .latest-header__headline{
+      display:flex;
+      flex-direction:column;
+      gap:clamp(4px, 0.8vw, 10px);
+    }
+    .latest-header__media{
+      width:100%;
+      align-self:flex-start;
+      display:flex;
+      justify-content:flex-end;
+      padding-inline:0;
+    }
+    .latest-media-circle{
+      --latest-media-size: clamp(300px, 32vw, 360px);
+      width: var(--latest-media-size);
+      aspect-ratio:1 / 1;
+      border-radius:50%;
+      overflow:hidden;
+      position:relative;
+      padding:clamp(0.28rem, 0.9vw, 0.4rem);
+      margin-top:clamp(18px, 2vw, 32px);
+      transform:translate(-13%, 10%);
+      background:
+        radial-gradient(circle at 30% 28%, rgba(125,195,184,0.45), rgba(1,5,12,0.98) 70%),
+        radial-gradient(circle at 60% 32%, rgba(255,255,255,0.12), transparent 55%);
+      box-shadow:0 0 18px rgba(125,195,184,0.38), 0 16px 26px rgba(0,0,0,0.55);
+    }
+    .latest-media-circle::after{
+      content:"";
+      position:absolute;
+      inset:3px;
+      border-radius:50%;
+      border:1px solid rgba(125,195,184,.9);
+      box-shadow:0 0 12px rgba(125,195,184,.4);
+      pointer-events:none;
+      z-index:2;
+    }
+    .latest-media-circle video{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      border-radius:50%;
+      display:block;
+      position:relative;
+      z-index:1;
+    }
+    .latest-kicker{
+      margin:0;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      font-family:Adrenaline,Impact,sans-serif;
+      font-size:clamp(20px, 1.45vw, 28px);
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      color:var(--pf-accent2, #7dc3b8);
+      opacity:.95;
+      text-shadow:0 6px 14px rgba(0,0,0,.7),0 0 20px rgba(125,195,184,.55);
+      font-weight:400;
+      margin-bottom:0;
+    }
+    .latest-kicker::before{
+      content:"";
+      width:34px;
+      height:1px;
+      background:linear-gradient(90deg, rgba(125,195,184,.95), rgba(125,195,184,.35));
+      box-shadow:0 0 18px rgba(125,195,184,.35);
+    }
+    .latest-title{
+      margin:0;
+      color:#fff;
+      text-transform:none;
+      font-family:"AshwoodExtraBold", Impact, sans-serif;
+      font-size:clamp(56px, 4.2vw, 108px);
+      letter-spacing:clamp(0.06em, 0.25vw, 0.11em);
+      line-height:1.02;
+      text-shadow:none;
+      word-break:keep-all;
+      display:flex;
+      flex-direction:column;
+      gap:clamp(4px, 0.7vw, 10px);
+      align-items:flex-start;
+      max-width:min(760px, 100%);
+    }
+    .latest-title-line{
+      display:block;
+      white-space:nowrap;
+      overflow:visible;
+      text-shadow:none;
+      line-height:1.05;
+      padding:0 0.08em;
+    }
+    body.page-news .latest-title-line .pf-title__letter::before{
+      background:none;
+      filter:none;
+      opacity:0;
+    }
+    .latest-title-line--accent{
+      letter-spacing:0.08em;
+      color:var(--pf-accent2, #7dc3b8);
+    }
+    .lt-letter{
+      display:inline-block;
+      position:relative;
+      padding:0 0.02em;
+      transform:translateZ(0) scale(var(--scale, 1)) translateY(var(--dy, 0px)) rotate(var(--rot, 0deg));
+      transform-origin:50% 82%;
+      transition:transform 0s, filter 0.15s ease;
+      will-change:transform, filter;
+      z-index:var(--z, 0);
+      text-shadow:none;
+    }
+    .lt-letter::before{
+      content:"";
+      position:absolute;
+      left:50%;
+      top:52%;
+      transform:translate(-50%, -50%) scale(calc(1 + (var(--scale, 1) - 1) * 1.4));
+      width:1.22em;
+      height:1.08em;
+      pointer-events:none;
+      border-radius:50%;
+      background:transparent;
+      filter:none;
+      opacity:0;
+      mix-blend-mode:normal;
+      z-index:-1;
+      transition:opacity .18s ease-out, filter .20s ease-out, transform .20s ease-out;
+    }
+    .latest-title-line:hover .lt-letter{
+      filter:saturate(1.05);
+    }
+    @media (prefers-reduced-motion: reduce){
+      .lt-letter{
+        transition:none;
+      }
+    }
+    @media (min-width: 1024px){
+      .latest-title{
+        white-space:nowrap;
+      }
+    }
+    .latest-copy{
+      margin:0;
+      max-width:68ch;
+      color:rgba(255,255,255,.78);
+      font-size:clamp(15px, 1.2vw, 18px);
+      line-height:1.7;
+    }
+    .latest-header__controls{
+      display:flex;
+      flex-wrap:wrap;
+      gap:clamp(16px, 2.5vw, 28px);
+      align-items:center;
+      justify-content:space-between;
+      width:100%;
+      max-width:var(--content-max, min(1400px, 100%));
+      margin-inline:auto;
+      padding-inline:clamp(6px, 2vw, 32px);
+      z-index:2;
+    }
+    @media (min-width: 960px){
+      .latest-header{
+        display:grid;
+        grid-template-columns:minmax(0, 1fr) minmax(240px, 420px);
+        gap:clamp(28px, 3vw, 46px);
+        align-items:flex-start;
+      }
+      .latest-header__content{
+        grid-column:1 / 2;
+        padding-right:clamp(12px, 2vw, 40px);
+        margin-top:clamp(16px, 2vw, 36px);
+      }
+      .latest-header__media{
+        grid-column:2 / 3;
+        grid-row:1 / 3;
+        justify-self:end;
+        align-self:flex-start;
+      }
+      .latest-header__controls{
+        grid-column:1 / -1;
+        margin-top:clamp(20px, 2.5vw, 36px);
+      }
+    }
+    .latest-filters{
+      display:flex;
+      flex-wrap:wrap;
+      gap:clamp(12px, 2.4vw, 20px);
+      margin-top:0;
+      justify-content:flex-start;
+      position:relative;
+      z-index:2;
+      flex:1;
+      min-width:0;
+    }
+    .latest-filter-btn{
+      font-size:11px;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      padding:.45rem 1.8rem;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.35);
+      background:rgba(255,255,255,.08);
+      color:rgba(255,255,255,.92);
+      cursor:pointer;
+      transition:transform .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,background .18s ease;
+      font-weight:700;
+      font-family:Newslab, system-ui, sans-serif;
+    }
+    .latest-filter-btn[aria-selected="true"]{
+      transform:translateY(-1px);
+    }
+    .latest-filter-btn[aria-selected="true"][data-filter="all"]{
+      border-color:rgba(255,255,255,.85);
+      background:#fff;
+      color:#03060b;
+      box-shadow:0 10px 24px rgba(0,0,0,.25),0 0 20px rgba(255,255,255,.25);
+    }
+    .latest-filter-btn[aria-selected="true"][data-filter="events"]{
+      border-color:rgba(255,31,43,.9);
+      background:var(--accent-red);
+      color:#130a0f;
+      box-shadow:0 14px 32px rgba(255,31,43,.35),0 0 18px rgba(255,31,43,.25);
+    }
+    .latest-filter-btn[aria-selected="true"][data-filter="give-use"]{
+      border-color:rgba(125,195,184,.95);
+      background:#7dc3b8;
+      color:#0f1a16;
+      box-shadow:0 14px 32px rgba(125,195,184,.35),0 0 18px rgba(125,195,184,.25);
+    }
+    .latest-filter-btn[aria-selected="true"][data-filter="press"]{
+      border-color:rgba(255,179,71,.9);
+      background:#ffb347;
+      color:#2c1801;
+      box-shadow:0 14px 32px rgba(255,179,71,.35),0 0 18px rgba(255,179,71,.25);
+    }
+    .latest-filter-btn[aria-selected="true"][data-filter="new"]{
+      border-color:rgba(240,208,122,.9);
+      background:#f0d07a;
+      color:#2c1c05;
+      box-shadow:0 14px 32px rgba(240,208,122,.35),0 0 18px rgba(240,208,122,.25);
+    }
+    .latest-filter-btn:not([aria-selected="true"]):hover{
+      border-color:rgba(255,255,255,.65);
+      background:rgba(255,255,255,.07);
+    }
+    .latest-filter-btn:focus-visible{
+      outline:none;
+      box-shadow:0 0 0 3px rgba(3,11,22,1),0 0 18px rgba(125,195,184,.65);
+    }
+
+    .latest-search{
+      display:inline-flex;
+      align-items:center;
+      gap:.75rem;
+      padding:.45rem 1.2rem;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.3);
+      background:rgba(255,255,255,.06);
+      color:#fff;
+      min-width:240px;
+      transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+      cursor:text;
+      margin-left:auto;
+      flex-shrink:0;
+      width:auto;
+    }
+
+    .latest-search:focus-within{
+      transform:translateY(-1px);
+      border-color:rgba(125,195,184,.9);
+      box-shadow:0 0 0 3px rgba(125,195,184,.2);
+    }
+
+    .latest-search__icon{
+      width:22px;
+      height:22px;
+      flex-shrink:0;
+      stroke:currentColor;
+      stroke-width:1.6;
+    }
+
+    .latest-search__field{
+      flex:1;
+      border:none;
+      background:none;
+      color:#fff;
+      font-size:.92rem;
+      letter-spacing:.04em;
+      font-family:Newslab, system-ui, sans-serif;
+      min-width:0;
+    }
+
+    .latest-search__field::placeholder{
+      color:rgba(255,255,255,.55);
+    }
+
+    .latest-search__field:focus{
+      outline:none;
+    }
+
+    @media (max-width: 640px){
+      .latest-header__controls{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+      .latest-search{
+        width:100%;
+        min-width:auto;
+        margin-left:0;
+      }
+      .latest-search__field{
+        width:100%;
+      }
+    }
+
+    .latest-carousel{
+      position:relative;
+      margin:clamp(16px, 2vw, 32px) auto 0;
+      width:100%;
+      max-width:var(--content-max, min(1400px, 100%));
+      display:grid;
+      grid-template-columns:auto minmax(0, 1fr) auto;
+      align-items:center;
+      gap:clamp(16px, 2.5vw, 30px);
+      padding:0;
+      box-sizing:border-box;
+      z-index:2;
+      justify-items:stretch;
+      border-radius:0;
+      border:0;
+      background:transparent;
+      box-shadow:none;
+      backdrop-filter:none;
+    }
+    .latest-carousel__nav{
+      width:clamp(46px, 4vw, 56px);
+      height:clamp(46px, 4vw, 56px);
+      aspect-ratio:1/1;
+      border-radius:50%;
+      border:1px solid rgba(125,195,184,.65);
+      background:rgba(3,11,22,.35);
+      color:#eef2f5;
+      font-size:clamp(24px, 2.8vw, 32px);
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      box-shadow:0 0 12px rgba(125,195,184,.25);
+      transition:transform .18s ease,border-color .2s ease,box-shadow .2s ease,background .2s ease;
+      backdrop-filter:blur(10px);
+    }
+    .latest-carousel__nav:disabled{
+      opacity:.35;
+      cursor:default;
+      border-color:rgba(255,255,255,.2);
+      background:rgba(3,11,22,.2);
+      box-shadow:none;
+    }
+    .latest-carousel__nav:not(:disabled):hover{
+      transform:translateY(-1px);
+      border-color:rgba(255,255,255,.85);
+      box-shadow:0 0 12px rgba(0,0,0,.4),0 0 32px rgba(125,195,184,.5);
+    }
+    .latest-carousel__nav:focus-visible{
+      outline:none;
+      box-shadow:0 0 0 3px rgba(3,11,22,.9),0 0 16px rgba(125,195,184,.55);
+    }
+    .latest-carousel__viewport{
+      position:relative;
+      width:100%;
+      min-width:0;
+      overflow:visible;
+      border-radius:0;
+      border:none;
+      background:transparent;
+      box-shadow:none;
+      box-sizing:border-box;
+    }
+    .latest-carousel__track{
+      position:relative;
+      display:flex;
+      gap:clamp(18px, 2.4vw, 30px);
+      align-items:stretch;
+      padding:clamp(6px, 1.6vw, 12px) clamp(14px, 2.8vw, 40px);
+      overflow-x:auto;
+      scroll-snap-type:x mandatory;
+      scroll-behavior:smooth;
+      -webkit-overflow-scrolling:touch;
+      flex-wrap:nowrap;
+      scrollbar-width:thin;
+      scrollbar-color:rgba(255,255,255,.35) transparent;
+    }
+    .latest-carousel__track::-webkit-scrollbar{height:4px;}
+    .latest-carousel__track::-webkit-scrollbar-track{background:rgba(255,255,255,.05);}
+    .latest-carousel__track::-webkit-scrollbar-thumb{
+      background:rgba(255,255,255,.35);
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.1);
+      background-clip:padding-box;
+    }
+    .latest-carousel__track::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.55);}
+
+    .latest-card{
+      flex:0 0 clamp(320px, 29vw, 420px);
+      background:rgba(0,0,0,0.45);
+      border-radius:20px;
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow:0 14px 32px rgba(0,0,0,.55);
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      padding:16px;
+      position:relative;
+      min-height:clamp(340px, 34vw, 460px);
+      scroll-snap-align:start;
+      isolation:isolate;
+      overflow:visible;
+    }
+    .latest-card::before,
+    .latest-card::after{content:none;}
+    .latest-card__media{
+      border-radius:16px;
+      overflow:hidden;
+      aspect-ratio:16/10;
+      border:1px solid rgba(125,195,184,.7);
+      box-shadow:0 0 18px rgba(125,195,184,.28),0 12px 28px rgba(0,0,0,.45);
+      background:rgba(3,11,22,.22);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:0;
+    }
+    .latest-card__media img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+    .latest-card__body{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      flex:1;
+    }
+    .latest-card__tags{
+      display:flex;
+      flex-wrap:wrap;
+      gap:6px;
+      margin-bottom:12px;
+    }
+    .latest-card__tag{
+      font-size:10px;
+      letter-spacing:.28em;
+      text-transform:uppercase;
+      padding:4px 12px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.15);
+      color:rgba(255,255,255,.95);
+      transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease,color .2s ease,background .2s ease;
+    }
+    .latest-card__tag[data-tag-category]{
+      cursor:pointer;
+    }
+    .latest-card__tag--active{
+      color:#fff;
+      border-color:currentColor;
+      box-shadow:0 2px 16px rgba(255,255,255,.18),0 0 14px currentColor;
+      background:linear-gradient(160deg, rgba(255,255,255,.12), rgba(255,255,255,.02));
+      transform:translateY(-2px);
+    }
+    .latest-card__tag--event{border-color:rgba(255,31,43,.9);color:var(--accent-red);}
+    .latest-card__tag--deal{border-color:rgba(125,195,184,.9);color:var(--accent-teal);}
+    .latest-card__tag--new{border-color:rgba(255,223,124,.9);color:#f0d07a;}
+    .latest-card__tag--give{border-color:rgba(255,223,124,.9);color:#f0d07a;}
+    .latest-card__tag--press{border-color:rgba(255,179,71,.6);}
+    .latest-card__tag--secondary{border-color:rgba(255,255,255,.22);color:rgba(255,255,255,.78);}
+    .latest-card__title{
+      margin:0;
+      font-size:clamp(18px, 2vw, 24px);
+      letter-spacing:.02em;
+      color:#fefefe;
+      line-height:1.4;
+    }
+    .latest-card__copy{
+      margin:0;
+      color:rgba(255,255,255,.75);
+      font-size:14px;
+      line-height:1.5;
+      flex:1;
+      white-space:normal;
+    }
+    .latest-card__meta{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      font-size:11px;
+      letter-spacing:.3em;
+      text-transform:uppercase;
+      color:rgba(255,255,255,.6);
+    }
+    .latest-card__rule{
+      flex:1;
+      height:1px;
+      background:linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
+    }
+    .latest-card__micro{color:rgba(255,255,255,.7);}
+
+    @media (max-width: 1024px){
+      .latest-section{
+        padding-inline:clamp(14px, 6vw, 32px);
+      }
+      .latest-carousel__nav{
+        width:44px;
+        height:44px;
+        font-size:24px;
+      }
+    }
+
+    @media (max-width: 900px){
+      .latest-carousel__nav{
+        display:none;
+      }
+      .latest-filters{
+        gap:8px;
+        flex-wrap:nowrap;
+        overflow-x:auto;
+        padding-bottom:6px;
+        scrollbar-width:none;
+        -webkit-overflow-scrolling:touch;
+      }
+      .latest-filters::-webkit-scrollbar{
+        height:4px;
+      }
+      .latest-filters::-webkit-scrollbar-track{
+        background:transparent;
+      }
+      .latest-filters::-webkit-scrollbar-thumb{
+        background:rgba(255,255,255,.35);
+        border-radius:999px;
+        border:1px solid rgba(255,255,255,.1);
+      }
+      .latest-filter-btn{
+        font-size:10px;
+        padding:.35rem 1.2rem;
+        flex:0 0 auto;
+        white-space:nowrap;
+      }
+    }
+
+    @media (max-width: 768px){
+      .latest-section{
+        padding-top:0;
+      }
+      .latest-header{
+        padding-top:clamp(62px, 11vw, 120px);
+        gap:clamp(14px, 2vw, 24px);
+      }
+      .latest-surface{
+        border-radius:18px;
+        padding:clamp(18px, 5vw, 28px);
+      }
+      .latest-carousel__track{
+        gap:clamp(18px, 5vw, 28px);
+        padding:0 clamp(20px, 5vw, 32px);
+      }
+      .latest-card{
+        min-height:clamp(360px, 70vw, 480px);
+        flex:0 0 min(92vw, 380px);
+        padding:18px;
+        scroll-snap-align:center;
+      }
+      .latest-filters{
+        gap:8px;
+        flex-wrap:nowrap;
+        overflow-x:auto;
+        padding-bottom:6px;
+      }
+      .latest-header__media{
+        justify-content:center;
+        padding-inline:0;
+      }
+      .latest-media-circle{
+        width:min(300px, 72vw);
+        padding:clamp(0.38rem, 1vw, 0.5rem);
+        margin-top:clamp(28px, 4vw, 40px);
+        transform:none;
+      }
+    }
+
+    /* mobile-first tweaks to keep the carousel edge-to-edge and the title readable */
+    @media (max-width: 600px){
+      .latest-surface{
+        padding:clamp(18px, 5vw, 30px) clamp(12px, 4vw, 18px) clamp(20px, 8vw, 32px);
+      }
+      .latest-section{
+        padding-inline:0;
+      }
+      .latest-header{
+        padding-top:clamp(72px, 14vw, 132px);
+        gap:clamp(18px, 4vw, 26px);
+      }
+      .latest-header__content{
+        max-width:100%;
+        padding:0;
+      }
+      .latest-title{
+        font-size:clamp(36px, 10vw, 48px);
+        letter-spacing:0.03em;
+        max-width:100%;
+      }
+      .latest-title-line{
+        white-space:normal;
+      }
+      .latest-header__media{
+        padding:0;
+        width:100%;
+        justify-content:center;
+      }
+      .latest-media-circle{
+        width:min(320px, 75vw);
+        padding:clamp(0.5rem, 1.2vw, 0.65rem);
+        margin:clamp(24px, 5vw, 48px) auto 0;
+        transform:none;
+      }
+      .latest-header__controls{
+        padding:0;
+        flex-direction:column;
+        align-items:flex-start;
+      }
+      .latest-filters{
+        width:100%;
+        gap:8px;
+        flex-wrap:nowrap;
+        overflow-x:auto;
+        padding-bottom:6px;
+      }
+      .latest-search{
+        width:100%;
+        min-width:0;
+        margin-left:0;
+      }
+      .latest-carousel{
+        margin:clamp(8px, 3vw, 16px) auto 0;
+        gap:14px;
+      }
+      .latest-carousel__track{
+        gap:clamp(16px, 5vw, 24px);
+        padding:0 clamp(20px, 5vw, 32px);
+      }
+      .latest-card{
+        flex:0 0 min(92vw, 380px);
+        min-height:clamp(360px, 74vw, 520px);
+        padding:18px;
+        border-radius:18px;
+        scroll-snap-align:center;
+      }
+      .latest-card__media{
+        border-radius:14px;
+      }
+      .latest-card__copy{
+        font-size:13px;
+      }
+      .latest-card__meta{
+        font-size:10px;
+      }
+      .latest-carousel__nav{
+        display:none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      .marquee-track{animation:none;}
+      .latest-carousel__track{scroll-behavior:auto;}
+      .latest-surface__glow{animation:none;}
+    }
+
+    @keyframes latestGlow{
+      0%,100%{transform:translateY(0);opacity:.6;}
+      50%{transform:translateY(6px);opacity:.85;}
+    }
+
+    .news-feed__surface{
+      background:transparent;
+      border:none;
+      box-shadow:none;
+      padding:clamp(24px, 4vw, 60px) clamp(16px, 3vw, 36px) clamp(28px, 4vw, 48px);
+    }
+    .news-toolbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      gap:clamp(14px, 2.4vw, 32px);
+      margin-bottom:clamp(12px, 2vw, 24px);
+    }
+    .news-filters{
+      display:flex;
+      flex-wrap:wrap;
+      gap:clamp(0.75rem, 1.1vw, 1.5rem);
+    }
+    .news-toolbar__meta{
+      display:flex;
+      align-items:center;
+      gap:clamp(12px, 2vw, 24px);
+      margin-left:auto;
+      flex-shrink:0;
+      flex-wrap:nowrap;
+    }
+    .news-search{
+      display:flex;
+      align-items:center;
+      gap:.65rem;
+      padding:.45rem 1rem;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.2);
+      background:rgba(255,255,255,.05);
+      min-width:220px;
+    }
+    .news-search input{
+      border:none;
+      background:transparent;
+      color:#fff;
+      font-size:.95rem;
+      width:180px;
+      min-width:0;
+    }
+    .news-search input::placeholder{
+      color:rgba(255,255,255,.55);
+    }
+    .news-toolbar__meta p{
+      margin:0;
+    }
+    @media (max-width: 900px){
+      .news-toolbar{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+      .latest-surface{
+        padding:clamp(20px, 5vw, 38px) clamp(14px, 4vw, 28px) clamp(28px, 6vw, 48px) clamp(18px, 5vw, 32px);
+      }
+      .latest-header{
+        padding-top:clamp(18px, 4vw, 32px);
+      }
+      .latest-header__content{
+        padding-top:clamp(10px, 2vw, 16px);
+      }
+      .news-toolbar__meta{
+        margin-left:0;
+        width:100%;
+        justify-content:flex-start;
+      }
+      .news-search{
+        width:100%;
+        min-width:0;
+      }
+      .news-search input{
+        width:100%;
+      }
+    }
+
+    body.page-news main{
+      padding-top:var(--pf-header-height, 92px);
+      padding-bottom:clamp(80px, 10vw, 170px);
+    }
+    body.page-news .page-shell,
+    body.page-news main.news-shell{
+      overflow-x:hidden;
+    }
+    body.page-news main.news-shell{
+      width:100%;
+    }
+  </style>
+</head>
+
+<body data-page="news" class="non-home page-news">
+  <div data-role="site-header"></div>
+  <div class="page-shell">
+<main class="news-shell" aria-label="Latest Party Fowl news">
+      <section class="latest-section" role="main" aria-labelledby="the-latest-title">
+        <div class="latest-bottom-fade" aria-hidden="true"></div>
+        <div class="latest-surface">
+          <div class="latest-surface__glow" aria-hidden="true"></div>
+          <header class="latest-header">
+            <div class="latest-header__content">
+              <div class="latest-header__headline">
+                <p class="latest-kicker">The Latest</p>
+                <h1 class="latest-title" id="the-latest-title">
+                  <span class="latest-title-line" data-title-split>What’s Hot</span>
+                  <span class="latest-title-line latest-title-line--accent" data-title-split>Right Now.</span>
+                </h1>
+              </div>
+              <p class="latest-copy pf-slide-lede">
+                The news, events, and moments you don’t want to miss. Scroll through the freshest updates in neon detail.
+              </p>
+            </div>
+            <div class="latest-header__media" aria-label="Highlight reel">
+              <div class="latest-media-circle" role="presentation">
+                <video autoplay muted loop playsinline>
+                  <source src="../assets/img/news/coop/coopreading.mp4" type="video/mp4" />
+                </video>
+              </div>
+            </div>
+            <div class="latest-header__controls">
+              <div class="latest-filters" role="tablist" aria-label="Filter what’s hot">
+                <button type="button" class="latest-filter-btn" role="tab" data-filter="all" aria-selected="true">All</button>
+                <button type="button" class="latest-filter-btn" role="tab" data-filter="events" aria-selected="false">Events</button>
+                <button type="button" class="latest-filter-btn" role="tab" data-filter="give-use" aria-selected="false">Give &amp; Use</button>
+                <button type="button" class="latest-filter-btn" role="tab" data-filter="press" aria-selected="false">Press</button>
+                <button type="button" class="latest-filter-btn" role="tab" data-filter="new" aria-selected="false">New</button>
+              </div>
+              <label class="latest-search" for="latest-search-input">
+                <span class="sr-only">Rechercher un événement</span>
+                <svg class="latest-search__icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"></circle>
+                  <line x1="16.4" y1="16.4" x2="21" y2="21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></line>
+                </svg>
+                <input id="latest-search-input" class="latest-search__field" type="search" name="latest-search" placeholder="Rechercher un événement" autocomplete="off" data-latest-search />
+              </label>
+            </div>
+          </header>
+
+          <div class="latest-carousel" aria-label="Latest drop carousel">
+            <button class="latest-carousel__nav" type="button" data-carousel-nav="prev" aria-label="Scroll backwards">‹</button>
+            <div class="latest-carousel__viewport">
+              <div class="latest-carousel__track" data-carousel-track>
+                <article class="latest-card" role="group" aria-label="Zero Chill Tuesdays" data-category="give-use" data-type="deal">
+                  <div class="latest-card__media">
+                    <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=1200&q=75" width="1200" height="800" alt="Appetizer spread" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="latest-card__body">
+                    <div class="latest-card__tags">
+                      <span class="latest-card__tag latest-card__tag--deal" data-tag-category="give-use">Deal</span>
+                      <span class="latest-card__tag latest-card__tag--secondary">Weekly</span>
+                    </div>
+                    <h3 class="latest-card__title">Zero Chill Tuesdays — 1/2 off apps</h3>
+                    <p class="latest-card__copy">Half-priced apps, neon energy, and the only rule is to show up early and stay late.</p>
+                    <div class="latest-card__meta">
+                      <span class="latest-card__rule" aria-hidden="true"></span>
+                      <span class="latest-card__micro">Tuesdays</span>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="latest-card" role="group" aria-label="Sunday Boozy Brunch" data-category="give-use" data-type="deal">
+                  <div class="latest-card__media">
+                    <img src="https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=1200&q=75" width="1200" height="800" alt="Neon cocktails on a bar" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="latest-card__body">
+                    <div class="latest-card__tags">
+                      <span class="latest-card__tag latest-card__tag--deal" data-tag-category="give-use">Deal</span>
+                      <span class="latest-card__tag latest-card__tag--secondary">Brunch</span>
+                    </div>
+                    <h3 class="latest-card__title">Sunday Boozy Brunch — $3 Mimosas</h3>
+                    <p class="latest-card__copy">$3 mimosas, frosty cocktails, and brunch vibes all Sunday for zero chill energy.</p>
+                    <div class="latest-card__meta">
+                      <span class="latest-card__rule" aria-hidden="true"></span>
+                      <span class="latest-card__micro">Sundays</span>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="latest-card" role="group" aria-label="Pre-Party Dine-In" data-category="events new" data-type="event">
+                  <div class="latest-card__media">
+                    <img src="https://images.pexels.com/photos/592840/pexels-photo-592840.jpeg?auto=format&fit=crop&w=1200&q=75" width="1200" height="800" alt="Guests enjoying a preview dinner" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="latest-card__body">
+                    <div class="latest-card__tags">
+                      <span class="latest-card__tag latest-card__tag--event" data-tag-category="events">Event</span>
+                      <span class="latest-card__tag latest-card__tag--new" data-tag-category="new">New</span>
+                    </div>
+                    <h3 class="latest-card__title">Pre-Party Dine-In – Vanderbilt @ Aertson</h3>
+                    <p class="latest-card__copy">Party Fowl invites guests to preview the new Vanderbilt location with a free dine-in meal and a sneak-peek at the bar. Boozy slushies and Nashville hot chicken vibes (drinks available for purchase).</p>
+                    <div class="latest-card__meta">
+                      <span class="latest-card__rule" aria-hidden="true"></span>
+                      <span class="latest-card__micro">Limited Preview</span>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="latest-card" role="group" aria-label="Pre-Party To-Go" data-category="events new" data-type="event">
+                  <div class="latest-card__media">
+                    <img src="https://images.pexels.com/photos/461198/pexels-photo-461198.jpeg?auto=format&fit=crop&w=1200&q=75" width="1200" height="800" alt="Takeout Nashville hot chicken" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="latest-card__body">
+                    <div class="latest-card__tags">
+                      <span class="latest-card__tag latest-card__tag--event" data-tag-category="events">Event</span>
+                      <span class="latest-card__tag latest-card__tag--new" data-tag-category="new">New</span>
+                    </div>
+                    <h3 class="latest-card__title">Pre-Party To-Go – Vanderbilt @ Aertson</h3>
+                    <p class="latest-card__copy">Complimentary Nashville Hot Chicken meals packed to go. Reserve your pickup by calling (615) 610-0750.</p>
+                    <div class="latest-card__meta">
+                      <span class="latest-card__rule" aria-hidden="true"></span>
+                      <span class="latest-card__micro">Pickup only</span>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="latest-card" role="group" aria-label="Happy Hour – All Day" data-category="give-use" data-type="deal">
+                  <div class="latest-card__media">
+                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=75" width="1200" height="800" alt="Colorful cocktails" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="latest-card__body">
+                    <div class="latest-card__tags">
+                      <span class="latest-card__tag latest-card__tag--deal" data-tag-category="give-use">Deal</span>
+                    </div>
+                    <h3 class="latest-card__title">Happy Hour – All Day, All Night</h3>
+                    <p class="latest-card__copy">Running now through the end of the year: $2 drafts, $3 wells, $4 wines and $5 margaritas. All day, every day.</p>
+                    <div class="latest-card__meta">
+                      <span class="latest-card__rule" aria-hidden="true"></span>
+                      <span class="latest-card__micro">Happening Now</span>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="latest-card" role="group" aria-label="Cheap Chick Monday" data-category="give-use" data-type="deal">
+                  <div class="latest-card__media">
+                    <img src="https://images.unsplash.com/photo-1432139509613-5c4255815697?auto=format&fit=crop&w=1200&q=75" width="1200" height="800" alt="Family enjoying meal" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="latest-card__body">
+                    <div class="latest-card__tags">
+                      <span class="latest-card__tag latest-card__tag--deal" data-tag-category="give-use">Deal</span>
+                    </div>
+                    <h3 class="latest-card__title">Cheap Chick Monday &amp; Kids Eat Free</h3>
+                    <p class="latest-card__copy">Mondays (5 pm – close): $2 drafts and an $8 two-tender basket. Kids eat free with the purchase of an adult entree.</p>
+                    <div class="latest-card__meta">
+                      <span class="latest-card__rule" aria-hidden="true"></span>
+                      <span class="latest-card__micro">Mondays</span>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="latest-card" role="group" aria-label="Local Love / College Night" data-category="events give-use" data-type="event">
+                  <div class="latest-card__media">
+                    <img src="https://images.squarespace-cdn.com/content/v1/5e41c508b420c0202166e401/f853b35b-377a-4a67-bf50-74ee6a302cc8/shots.jpg" width="1200" height="1200" alt="Boozy slushies ready for Local Love" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="latest-card__body">
+                    <div class="latest-card__tags">
+                      <span class="latest-card__tag latest-card__tag--event" data-tag-category="events">Event</span>
+                      <span class="latest-card__tag latest-card__tag--deal" data-tag-category="give-use">Deal</span>
+                    </div>
+                    <h3 class="latest-card__title">Local Love / College Night – Wednesdays</h3>
+                    <p class="latest-card__copy">Wednesdays (5 pm – close): $4 shotskis, $5 burgers and $6 boozy slushies. Rep your school colors and bring zero chill energy.</p>
+                    <div class="latest-card__meta">
+                      <span class="latest-card__rule" aria-hidden="true"></span>
+                      <span class="latest-card__micro">Wednesdays</span>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="latest-card" role="group" aria-label="Give Back Nights" data-category="events give-use new" data-type="event">
+                  <div class="latest-card__media">
+                    <img src="../assets/img/news/pf-wings-tray.jpg" width="1200" height="800" alt="Volunteers loading hot chicken trays" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="latest-card__body">
+                    <div class="latest-card__tags">
+                      <span class="latest-card__tag latest-card__tag--give" data-tag-category="give-use">Give</span>
+                      <span class="latest-card__tag latest-card__tag--new" data-tag-category="new">New</span>
+                    </div>
+                    <h3 class="latest-card__title">Give Back Nights – Community Feed</h3>
+                    <p class="latest-card__copy">Join our kitchen crew every Thursday as we cook community meals, donate proceeds, and rally local artists for late-night generosity.</p>
+                    <div class="latest-card__meta">
+                      <span class="latest-card__rule" aria-hidden="true"></span>
+                      <span class="latest-card__micro">Thursdays</span>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="latest-card" role="group" aria-label="Cherry Bounce acquisition" data-category="press" data-type="press">
+                  <div class="latest-card__media">
+                    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=75" width="1200" height="800" alt="Chef plating food" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="latest-card__body">
+                    <div class="latest-card__tags">
+                      <span class="latest-card__tag latest-card__tag--press" data-tag-category="press">Press</span>
+                    </div>
+                    <h3 class="latest-card__title">Cherry Bounce finalizes acquisition of Party Fowl</h3>
+                    <p class="latest-card__copy">Cherry Bounce finalizes the acquisition of Party Fowl—operations, slushies and expansion plans are already in motion.</p>
+                    <div class="latest-card__meta">
+                      <span class="latest-card__rule" aria-hidden="true"></span>
+                      <span class="latest-card__micro">Fast Casual</span>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="latest-card" role="group" aria-label="Post-bankruptcy bounceback" data-category="press" data-type="press">
+                  <div class="latest-card__media">
+                    <img src="https://images.unsplash.com/photo-1525268323446-0505b6fe7778?auto=format&fit=crop&w=1200&q=75" width="1200" height="800" alt="Restaurant bar scene" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="latest-card__body">
+                    <div class="latest-card__tags">
+                      <span class="latest-card__tag latest-card__tag--press" data-tag-category="press">Press</span>
+                      <span class="latest-card__tag latest-card__tag--secondary">Feature</span>
+                    </div>
+                    <h3 class="latest-card__title">Inside Party Fowl's Post-Bankruptcy Bounceback</h3>
+                    <p class="latest-card__copy">Inside the comeback: resilience, community and strategy that keeps the party louder than ever.</p>
+                    <div class="latest-card__meta">
+                      <span class="latest-card__rule" aria-hidden="true"></span>
+                      <span class="latest-card__micro">FSR Magazine</span>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="latest-card" role="group" aria-label="Nashville opening" data-category="press" data-type="press">
+                  <div class="latest-card__media">
+                    <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1200&q=75" width="1200" height="800" alt="Neon bar exterior" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="latest-card__body">
+                    <div class="latest-card__tags">
+                      <span class="latest-card__tag latest-card__tag--press" data-tag-category="press">Press</span>
+                      <span class="latest-card__tag latest-card__tag--secondary">Openings</span>
+                    </div>
+                    <h3 class="latest-card__title">Party Fowl to Open in Nashville this October</h3>
+                    <p class="latest-card__copy">October opening in Nashville brings more late-night energy, game-day feedings, and the same zero chill attitude.</p>
+                    <div class="latest-card__meta">
+                      <span class="latest-card__rule" aria-hidden="true"></span>
+                      <span class="latest-card__micro">QSR Magazine</span>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="latest-card" role="group" aria-label="Press highlights" data-category="press" data-type="press">
+                  <div class="latest-card__media">
+                    <img src="https://images.unsplash.com/photo-1498654896293-37aacf113fd9?auto=format&fit=crop&w=1200&q=75" width="1200" height="800" alt="Cocktails in a neon bar" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="latest-card__body">
+                    <div class="latest-card__tags">
+                      <span class="latest-card__tag latest-card__tag--press" data-tag-category="press">Press</span>
+                      <span class="latest-card__tag latest-card__tag--secondary">Highlights</span>
+                    </div>
+                    <h3 class="latest-card__title">Press Highlights — News category</h3>
+                    <p class="latest-card__copy">Nationwide shoutouts, featured brunch pairs and everything that keeps Party Fowl on the radar.</p>
+                    <div class="latest-card__meta">
+                      <span class="latest-card__rule" aria-hidden="true"></span>
+                      <span class="latest-card__micro">PartyFowl.com</span>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="latest-card" role="group" aria-label="Titans promo" data-category="events" data-type="event">
+                  <div class="latest-card__media">
+                    <img src="https://images.squarespace-cdn.com/content/v1/5e41c508b420c0202166e401/581b8e06-ba27-4386-bc25-1cd9477f1202/41.png" width="1227" height="981" alt="Party Fowl fans cheering with raised drinks" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="latest-card__body">
+                    <div class="latest-card__tags">
+                      <span class="latest-card__tag latest-card__tag--event" data-tag-category="events">Event</span>
+                      <span class="latest-card__tag latest-card__tag--secondary">Sports</span>
+                    </div>
+                    <h3 class="latest-card__title">We Win You Win — Titans promo</h3>
+                    <p class="latest-card__copy">After a Titans win, grab your Nashville Hot Chicken basket and bring the celebration back to the table.</p>
+                    <div class="latest-card__meta">
+                      <span class="latest-card__rule" aria-hidden="true"></span>
+                      <span class="latest-card__micro">Titans</span>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="latest-card" role="group" aria-label="Events gallery" data-category="events" data-type="event">
+                  <div class="latest-card__media">
+                    <img src="https://images.unsplash.com/photo-1525268771113-32d9e9021a97?auto=format&fit=crop&w=1200&q=75" width="1200" height="800" alt="Group at celebration" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="latest-card__body">
+                    <div class="latest-card__tags">
+                      <span class="latest-card__tag latest-card__tag--event" data-tag-category="events">Event</span>
+                      <span class="latest-card__tag latest-card__tag--secondary">Gallery</span>
+                    </div>
+                    <h3 class="latest-card__title">Events Gallery — Private Dining &amp; Parties</h3>
+                    <p class="latest-card__copy">Private dining, after-hours takeovers and crews that never quit: let this gallery inspire your next move.</p>
+                    <div class="latest-card__meta">
+                      <span class="latest-card__rule" aria-hidden="true"></span>
+                      <span class="latest-card__micro">PartyFowl.com</span>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+            <button class="latest-carousel__nav" type="button" data-carousel-nav="next" aria-label="Scroll forwards">›</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+  <div data-role="cta-dont-wait"></div>
+  <div data-role="site-footer"></div>
+
+  <script>
+    (function(){
+      const track = document.querySelector('[data-carousel-track]');
+      const filters = Array.from(document.querySelectorAll('.latest-filter-btn'));
+      const latestCards = track ? Array.from(track.querySelectorAll('.latest-card')) : [];
+      const prevBtn = document.querySelector('[data-carousel-nav="prev"]');
+      const nextBtn = document.querySelector('[data-carousel-nav="next"]');
+      const searchInput = document.querySelector('[data-latest-search]');
+      const prefersReduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if(!track || !latestCards.length || !filters.length) return;
+      const categoryTags = [];
+      latestCards.forEach(card => {
+        categoryTags.push(...Array.from(card.querySelectorAll('[data-tag-category]')));
+      });
+
+      const normalize = (value) => (value||'').toString().toLowerCase().replace(/[^a-z0-9]/g,'').trim();
+      const getFilterKey = (value) => value === 'all' ? 'all' : normalize(value);
+      const getFilterButtonByKey = (key) => filters.find(btn => getFilterKey(btn.dataset.filter || 'all') === key);
+
+      const ensureSearchPayload = (card) => {
+        if(card.dataset.searchTerm) return card.dataset.searchTerm;
+        const title = card.querySelector('.latest-card__title')?.textContent ?? '';
+        const copy = card.querySelector('.latest-card__copy')?.textContent ?? '';
+        const label = card.getAttribute('aria-label') ?? '';
+        const tags = Array.from(card.querySelectorAll('.latest-card__tag')).map(tag => tag.textContent ?? '').join(' ');
+        const payload = `${title} ${copy} ${label} ${tags}`.toLowerCase();
+        card.dataset.searchTerm = payload;
+        return payload;
+      };
+
+      const state = { filter: 'all', search: '' };
+
+      const updateTagHighlights = (filterKey) => {
+        const key = filterKey === 'all' ? null : filterKey;
+        latestCards.forEach(card => {
+          card.querySelectorAll('[data-tag-category]').forEach(tag => {
+            const tagKey = normalize(tag.dataset.tagCategory || '');
+            const shouldHighlight = key !== null && tagKey === key;
+            tag.classList.toggle('latest-card__tag--active', shouldHighlight);
+          });
+        });
+      };
+
+      const updateNavState = () => {
+        const maxScroll = Math.max(track.scrollWidth - track.clientWidth, 0);
+        const atStart = track.scrollLeft <= 12;
+        const atEnd = track.scrollLeft >= maxScroll - 12;
+        if(prevBtn){
+          prevBtn.disabled = atStart;
+          prevBtn.setAttribute('aria-disabled', atStart ? 'true' : 'false');
+        }
+        if(nextBtn){
+          nextBtn.disabled = atEnd;
+          nextBtn.setAttribute('aria-disabled', atEnd ? 'true' : 'false');
+        }
+      };
+
+      const refreshCards = () => {
+        const visibleCards = [];
+        latestCards.forEach(card => {
+          const categories = (card.dataset.category||'').split(/\s+/).map(normalize).filter(Boolean);
+          const matchesFilter = state.filter === 'all' || categories.includes(state.filter);
+          const matchesSearch = !state.search || ensureSearchPayload(card).includes(state.search);
+          const visible = matchesFilter && matchesSearch;
+          card.hidden = !visible;
+          card.setAttribute('aria-hidden', visible ? 'false' : 'true');
+          if(visible){
+            visibleCards.push(card);
+          }
+        });
+        if(typeof track.replaceChildren === 'function'){
+          track.replaceChildren(...visibleCards);
+        } else {
+          track.textContent = '';
+          visibleCards.forEach(card => track.appendChild(card));
+        }
+        track.scrollTo({ left: 0, behavior: prefersReduce ? 'auto' : 'smooth' });
+        updateNavState();
+        updateTagHighlights(state.filter);
+      };
+
+      const setActiveFilter = (button) => {
+        if(!button) return;
+        filters.forEach(btn => btn.setAttribute('aria-selected','false'));
+        button.setAttribute('aria-selected','true');
+        state.filter = getFilterKey(button.dataset.filter || 'all');
+        refreshCards();
+      };
+
+      const bindTagFilters = () => {
+        if(!categoryTags.length) return;
+        categoryTags.forEach(tag => {
+          const tagKey = normalize(tag.dataset.tagCategory || '');
+          if(!tagKey) return;
+          const filterButton = getFilterButtonByKey(tagKey);
+          if(!filterButton) return;
+          const applyTagFilter = (event) => {
+            if(event){
+              event.preventDefault();
+              event.stopPropagation();
+            }
+            setActiveFilter(filterButton);
+          };
+          tag.setAttribute('role','button');
+          tag.setAttribute('tabindex','0');
+          tag.addEventListener('click', applyTagFilter);
+          tag.addEventListener('keydown', (event) => {
+            if(event.key === 'Enter' || event.key === ' ' || event.key === 'Spacebar'){
+              applyTagFilter(event);
+            }
+          });
+        });
+      };
+
+      const handleSearchInput = (event) => {
+        const target = event?.target || searchInput;
+        state.search = (target.value || '').toLowerCase().trim();
+        refreshCards();
+      };
+
+      filters.forEach(button => button.addEventListener('click', () => setActiveFilter(button)));
+      bindTagFilters();
+      const defaultFilter = filters.find(btn => btn.getAttribute('aria-selected') === 'true') || filters[0];
+      setActiveFilter(defaultFilter);
+
+      if(searchInput){
+        searchInput.addEventListener('input', handleSearchInput);
+        searchInput.addEventListener('keydown', (event) => {
+          if(event.key === 'Escape'){
+            searchInput.value = '';
+            handleSearchInput({ target: searchInput });
+          }
+        });
+      }
+
+      const scrollAmount = () => Math.max(track.clientWidth * 0.65, 320);
+      const scrollTrack = (dir) => {
+        track.scrollBy({ left: scrollAmount() * dir, behavior: prefersReduce ? 'auto' : 'smooth' });
+      };
+      prevBtn?.addEventListener('click', () => scrollTrack(-1));
+      nextBtn?.addEventListener('click', () => scrollTrack(1));
+      track.addEventListener('scroll', () => updateNavState(), { passive: true });
+      updateNavState();
+    })();
+  </script>
+
+  <script>
+    (function(){
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const pointerFine = window.matchMedia('(pointer: fine)').matches;
+      if(prefersReduced || !pointerFine) return;
+
+      const lines = Array.from(document.querySelectorAll('.latest-title-line'));
+      if(!lines.length) return;
+
+      function attachWave(titleEl){
+        if(!titleEl || titleEl.dataset.splitLetters === '1') return;
+        titleEl.dataset.splitLetters = '1';
+        const raw = titleEl.textContent || '';
+        if(!raw.length) return;
+        titleEl.textContent = '';
+        const frag = document.createDocumentFragment();
+        const letters = [];
+        for(const ch of raw){
+          const span = document.createElement('span');
+          span.className = 'lt-letter';
+          span.textContent = ch === ' ' ? '\u00A0' : ch;
+          frag.appendChild(span);
+          letters.push(span);
+        }
+        titleEl.appendChild(frag);
+
+        const N = letters.length;
+        const state = new Array(N).fill(0).map(() => ({ s:1, dy:0, rot:0, z:0, g:0 }));
+        const target = new Array(N).fill(0).map(() => ({ s:1, dy:0, rot:0, z:0, g:0 }));
+        let rafId = 0;
+        let inside = false;
+
+        function computeTargets(idx){
+          const baseMaxBoost = 0.35;
+          const falloff = 0.92;
+          const maxTilt = 2.0;
+          const rect = titleEl.getBoundingClientRect();
+          const headroom = Math.max(0, rect.top);
+          const safety = Math.max(0.86, Math.min(1, headroom / 90));
+          const maxBoost = baseMaxBoost * safety;
+          for(let j=0;j<N;j++){
+            const d = idx < 0 ? Infinity : Math.abs(j-idx);
+            const boost = idx < 0 ? 0 : maxBoost * Math.exp(-d * falloff);
+            const s = 1 + boost;
+            const dy = idx < 0 ? 0 : 1.5 * Math.exp(-d * 1.08) * (boost / Math.max(0.0001, maxBoost));
+            const rot = idx < 0 ? 0 : (j < idx ? -1 : 1) * maxTilt * Math.exp(-d * 0.85) * (j === idx ? 0 : 1);
+            const z = 50 - (idx < 0 ? 0 : d);
+            const g = idx < 0 ? 0 : Math.max(0, Math.min(1, (boost / Math.max(0.0001, maxBoost)) * 1.0));
+            target[j].s = s;
+            target[j].dy = dy;
+            target[j].rot = rot;
+            target[j].z = z;
+            target[j].g = g;
+          }
+        }
+
+        function animate(){
+          let moving = false;
+          const k = 0.22;
+          for(let j=0;j<N;j++){
+            const st = state[j];
+            const tg = target[j];
+            st.s += (tg.s - st.s) * k;
+            st.dy += (tg.dy - st.dy) * k;
+            st.rot += (tg.rot - st.rot) * k;
+            st.z += (tg.z - st.z) * k;
+            st.g += (tg.g - st.g) * 0.28;
+
+            const el = letters[j];
+            el.style.setProperty('--scale', st.s.toFixed(3));
+            el.style.setProperty('--dy', st.dy.toFixed(2) + 'px');
+            el.style.setProperty('--rot', st.rot.toFixed(2) + 'deg');
+            el.style.setProperty('--z', String(st.z.toFixed(0)));
+            el.style.setProperty('--glow', st.g.toFixed(3));
+
+            if(
+              Math.abs(tg.s - st.s) > 0.002 ||
+              Math.abs(tg.dy - st.dy) > 0.02 ||
+              Math.abs(tg.rot - st.rot) > 0.02
+            ){
+              moving = true;
+            }
+          }
+          if(moving || inside){
+            rafId = requestAnimationFrame(animate);
+          } else {
+            rafId = 0;
+          }
+        }
+
+        function ensure(){ if(!rafId) rafId = requestAnimationFrame(animate); }
+
+        function nearestIndexFromClientX(x){
+          let best = -1;
+          let bestDist = Infinity;
+          for(let j=0;j<N;j++){
+            const rect = letters[j].getBoundingClientRect();
+            const center = rect.left + rect.width / 2;
+            const distance = Math.abs(x - center);
+            if(distance < bestDist){
+              bestDist = distance;
+              best = j;
+            }
+          }
+          return best;
+        }
+
+        titleEl.addEventListener('pointerenter', () => { inside = true; });
+        titleEl.addEventListener('pointermove', (event) => {
+          inside = true;
+          computeTargets(nearestIndexFromClientX(event.clientX));
+          ensure();
+        });
+        titleEl.addEventListener('pointerleave', () => {
+          inside = false;
+          computeTargets(-1);
+          ensure();
+        });
+
+        computeTargets(-1);
+      }
+
+      lines.forEach(attachWave);
+    })();
+  </script>
+
+  <script defer src="../scripts/title-system.js"></script>
+  <script defer src="../scripts/scroll-animations.js"></script>
+  <script defer src="../scripts/layout.js"></script>
+  <script defer src="../assets/js/slide-06-dont-wait-celebrate.js"></script>
+</body>
+</html>

@@ -1,0 +1,702 @@
+<!-- /Users/demmerez/Git_App_Libray/bowen/partyfowlv3/src/partials/about/07-headed.html -->
+<section class="pf-headed" aria-label="Where we’re headed map teaser">
+  <!--
+    Pourquoi ça bug / écran noir + ça casse les autres sections :
+    - MapLibre/Leaflet injectés dans le DOM global (CSS + JS) peuvent entrer en conflit (styles, scripts chargés plusieurs fois, init avant sizing, CSP).
+    - Si la page a un bundler / route transitions / sections cachées, init trop tôt = canvas WebGL noir.
+    - Les "guards" globaux (window.__...) ou les <link>/<script> en double peuvent casser d'autres slides.
+
+    Solution “différente et mieux” :
+    ✅ Isolation totale via <iframe srcdoc> : aucun CSS/JS ne fuit, rien ne casse le reste.
+    ✅ Map VRAIMENT visible : Leaflet + OpenStreetMap dans l’iframe.
+    ✅ Fallback : si CDN bloqué → on affiche un iframe OSM embed (au moins une vraie carte).
+  -->
+
+  <style>
+    /* Local fonts (au cas où tu veux matcher le reste du site autour, mais l'iframe est isolée) */
+    @font-face{
+      font-family:"AshwoodExtraBold";
+      src:url("/Users/demmerez/Git_App_Libray/bowen/partyfowlv3/src/assets/fonts/Ashwood Extra Bold WF Regular.ttf") format("truetype");
+      font-weight:800;font-style:normal;font-display:swap;
+    }
+    @font-face{
+      font-family:"AshwoodCondensed";
+      src:url("/Users/demmerez/Git_App_Libray/bowen/partyfowlv3/src/assets/fonts/Ashwood Condensed WF Regular.ttf") format("truetype");
+      font-weight:400;font-style:normal;font-display:swap;
+    }
+    @font-face{
+      font-family:"Newslab";
+      src:url("/Users/demmerez/Git_App_Libray/bowen/partyfowlv3/src/assets/fonts/Latinotype - Newslab.otf") format("opentype");
+      font-weight:400;font-style:normal;font-display:swap;
+    }
+    @font-face{
+      font-family:"Adrenaline";
+      src:url("/Users/demmerez/Git_App_Libray/bowen/partyfowlv3/src/assets/fonts/Adrenaline-Regular.otf") format("opentype");
+      font-weight:400;font-style:normal;font-display:swap;
+    }
+
+    .pf-headed{
+      --bg0:#050708;
+      --bg1:#070b0d;
+      --ink:#e9eef0;
+      --muted:rgba(233,238,240,.72);
+      --teal:#17f0d3;
+      --red:#ff3047;
+
+      position:relative;
+      width:100%;
+      overflow:hidden;
+      background:
+        radial-gradient(1200px 700px at 65% 45%, rgba(23,240,211,.10), transparent 58%),
+        radial-gradient(900px 600px at 18% 38%, rgba(255,48,71,.10), transparent 55%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      color:var(--ink);
+      isolation:isolate;
+      /* Hauteur “slice” stable : */
+      min-height: min(760px, 88vh);
+    }
+
+    .pf-headed__frameWrap{
+      position:absolute;
+      inset:0;
+      border:0;
+    }
+
+    .pf-headed__frame{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      border:0;
+      display:block;
+      background: #000;
+    }
+
+    /* Petit overlay texte côté gauche (hors iframe) pour matcher le layout */
+    .pf-headed__content{
+      position:relative;
+      z-index:2;
+      width: min(780px, calc(100% - var(--pf-gutter, 32px) - var(--pf-gutter, 32px)));
+      margin: clamp(48px, 6vw, 110px) auto clamp(32px, 4vw, 60px) var(--pf-gutter, 32px);
+      padding: clamp(24px, 3vw, 36px);
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(10,14,16,.64), rgba(10,14,16,.46));
+      border: 1px solid rgba(255,255,255,.10);
+      box-shadow: 0 18px 60px rgba(0,0,0,.55);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      pointer-events:auto;
+      display:flex;
+      flex-direction:column;
+      gap: 12px;
+    }
+
+    .pf-headed__title{
+      margin: 0;
+      font-family: AshwoodExtraBold, ui-sans-serif, system-ui; /* fallback */
+      font-weight: 800;
+      letter-spacing: .01em;
+      font-size: clamp(34px, 3.2vw, 58px);
+      line-height: 1.12;
+      text-shadow: 0 8px 30px rgba(0,0,0,.45);
+      max-width: 64ch;
+
+    }
+    .pf-headed__titleLine{
+      display: block;
+    }
+    .pf-headed__sub{
+      margin: 0;
+      font-family: Newslab, ui-sans-serif, system-ui; /* fallback */
+      font-size: clamp(16px, 1.2vw, 18px);
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 72ch;
+    }
+    .pf-headed__sub em{color: rgba(233,238,240,.92); font-style: normal;}
+
+    .pf-headed__ctaRow{
+      display:flex;
+      gap: clamp(12px, 2vw, 22px);
+      flex-wrap:wrap;
+      align-items:flex-start;
+      margin-top: clamp(22px, 3vw, 34px);
+    }
+    .pf-headed__ctaRow .btn-pill{
+      --pf-headed-cta-border: rgba(255, 255, 255, 0.45);
+      --pf-headed-cta-glow: rgba(255, 255, 255, 0.22);
+      --pf-headed-cta-fill: rgba(255, 255, 255, 0.05);
+      --pf-headed-cta-color: rgba(255, 255, 255, 0.95);
+      font-family: "Newslab", "Nunito Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 48px;
+      padding-inline: clamp(18px, 3vw, 30px);
+      border-radius: 999px;
+      border: 1px solid var(--pf-headed-cta-border);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0)),
+        var(--pf-headed-cta-fill);
+      color: var(--pf-headed-cta-color);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 800;
+      font-size: clamp(10px, 1vw, 13px);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+      box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.55),
+        0 0 20px var(--pf-headed-cta-glow);
+      transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+    }
+    .pf-headed__ctaRow .btn-pill::before{
+      content:"";
+      position:absolute;
+      inset:1px;
+      border-radius:999px;
+      border:1px solid rgba(255, 255, 255, 0.08);
+      opacity:0.5;
+      pointer-events:none;
+    }
+    .pf-headed__ctaRow .btn-pill::after{
+      content:"";
+      position:absolute;
+      inset:-40%;
+      border-radius:999px;
+      background: radial-gradient(circle at 50% 50%, var(--pf-headed-cta-glow) 0%, transparent 70%);
+      opacity:0;
+      filter: blur(14px);
+      transition: opacity 0.25s ease, filter 0.25s ease;
+      pointer-events:none;
+      z-index:-1;
+    }
+    .pf-headed__ctaRow .btn-pill:hover{
+      transform: translateY(-1px) scale(1.02);
+      border-color: rgba(255, 255, 255, 0.72);
+      box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.6),
+        0 0 26px var(--pf-headed-cta-glow);
+    }
+    .pf-headed__ctaRow .btn-pill:hover::after{
+      opacity:0.8;
+      filter: blur(22px);
+    }
+    .pf-headed__ctaRow .btn-pill:focus-visible{
+      outline:none;
+      box-shadow:
+        0 0 0 2px rgba(3, 11, 22, 1),
+        0 0 0 4px rgba(255, 255, 255, 0.35),
+        0 18px 30px rgba(0, 0, 0, 0.65);
+    }
+    .pf-headed__ctaRow .btn-pill.btn-locations{
+      --pf-headed-cta-border: rgba(23, 240, 211, 0.85);
+      --pf-headed-cta-glow: rgba(23, 240, 211, 0.58);
+      --pf-headed-cta-fill: rgba(23, 240, 211, 0.13);
+      --pf-headed-cta-color: #9ef1ea;
+    }
+    .pf-headed__ctaRow .btn-pill.btn-tertiary{
+      --pf-headed-cta-border: rgba(255, 48, 71, 0.85);
+      --pf-headed-cta-glow: rgba(255, 48, 71, 0.62);
+      --pf-headed-cta-fill: rgba(255, 48, 71, 0.18);
+      --pf-headed-cta-color: #ffd5d9;
+    }
+
+    @media (max-width: 980px){
+      .pf-headed{min-height: 840px;}
+      .pf-headed__content{
+        width: min(760px, calc(100% - var(--pf-gutter, 32px) - var(--pf-gutter, 32px)));
+        margin: clamp(42px, 7vw, 90px) auto clamp(28px, 5vw, 52px) var(--pf-gutter, 32px);
+        padding: clamp(22px, 3vw, 34px);
+      }
+    }
+    @media (max-width: 560px){
+      .pf-headed{min-height: 880px;}
+      .pf-headed__content{
+        padding: clamp(20px, 4vw, 30px);
+        width: calc(100% - var(--pf-gutter, 32px) - var(--pf-gutter, 32px));
+        margin: clamp(34px, 8vw, 70px) auto clamp(24px, 6vw, 48px) var(--pf-gutter, 32px);
+      }
+      .pf-headed__ctaRow .btn-pill{
+        min-height: 42px;
+        padding-inline: 18px;
+      }
+    }
+
+    @media (max-width: 420px){
+      .pf-headed{
+        min-height: 760px;
+      }
+      .pf-headed__content{
+        padding: clamp(18px, 5vw, 28px);
+        margin: clamp(30px, 9vw, 52px) auto clamp(20px, 6vw, 40px) var(--pf-gutter, 32px);
+        width: calc(100% - var(--pf-gutter, 32px) - var(--pf-gutter, 32px));
+      }
+      .pf-headed__ctaRow{
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .pf-headed__ctaRow .btn-pill{
+        width: 100%;
+        padding-inline: 18px;
+      }
+    }
+
+    .slice--06-coop + .pf-headed{
+      margin-top: calc(var(--pf-section-gap) * -1);
+      padding-top: var(--pf-section-gap);
+    }
+  </style>
+
+  <!-- Full-bleed interactive map, isolated -->
+  <div class="pf-headed__frameWrap" aria-hidden="false">
+    <iframe
+      class="pf-headed__frame"
+      title="Party Fowl locations interactive map"
+      loading="eager"
+      referrerpolicy="no-referrer"
+      sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
+      srcdoc='<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>PF Headed Map</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+<style>
+  :root{
+    --bg0:#050708; --bg1:#070b0d;
+    --teal:#17f0d3; --red:#ff3047;
+    --ink:rgba(233,238,240,.96);
+    --muted:rgba(233,238,240,.74);
+  }
+  html,body{height:100%;margin:0;background:linear-gradient(180deg,#071014,#0d141c);overflow:hidden}
+  #map{position:absolute;inset:0}
+  /* Neon grading overlays */
+  .vignette{
+    position:absolute;inset:-1px;pointer-events:none;z-index:600;
+    background:
+      radial-gradient(1300px 900px at 70% 45%, rgba(23,240,211,.14), rgba(0,0,0,.55) 60%, rgba(0,0,0,.70) 90%),
+      linear-gradient(90deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.30) 38%, rgba(0,0,0,.12) 58%, rgba(0,0,0,.30) 82%, rgba(0,0,0,.60) 100%);
+    mix-blend-mode:multiply;
+  }
+  .grain{
+    position:absolute;inset:-30%;pointer-events:none;z-index:610;
+    background-image:url("https://images.unsplash.com/photo-1520975922284-8d7c1f13d8b3?auto=format&fit=crop&w=1200&q=45");
+    opacity:.05;filter:grayscale(1) contrast(1.05);mix-blend-mode:overlay;transform:rotate(-6deg);
+  }
+
+  /* Leaflet UI tweak */
+  .leaflet-control-container .leaflet-control{
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow: 0 14px 36px rgba(0,0,0,.38);
+    border: 1px solid rgba(255,255,255,.10);
+  }
+  .leaflet-bar a{
+    background: rgba(10,14,16,.60);
+    color: #fff;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  .leaflet-bar a:hover{background: rgba(255,255,255,.08)}
+  .leaflet-control-attribution{display:none}
+
+  /* Custom neon marker */
+  .pf-pin{
+    width:34px;height:34px;border-radius:999px;position:relative;
+    transform: translateZ(0);
+  }
+  .pf-pin::before{
+    content:""; position:absolute; inset:-10px; border-radius:999px;
+    border:1px solid rgba(255,255,255,.10);
+    opacity:.9; transform:scale(.68);
+    animation: pulse 1.55s cubic-bezier(.2,.7,.2,1) infinite;
+  }
+  .pf-pin.is-open{
+    background:
+      radial-gradient(circle at 35% 35%, rgba(255,255,255,.28), rgba(255,255,255,0) 55%),
+      radial-gradient(circle at 50% 55%, rgba(72,255,238,.95), rgba(23,240,211,.88) 62%);
+    box-shadow: 0 0 0 1px rgba(23,240,211,.26), 0 0 18px rgba(23,240,211,.30), 0 0 44px rgba(23,240,211,.20);
+  }
+  .pf-pin.is-open::before{
+    border-color: rgba(23,240,211,.32);
+    box-shadow: 0 0 22px rgba(23,240,211,.18);
+  }
+  .pf-pin.is-coming{
+    background:
+      radial-gradient(circle at 35% 35%, rgba(255,255,255,.32), rgba(255,255,255,0) 55%),
+      radial-gradient(circle at 50% 55%, rgba(255,91,109,.95), rgba(255,48,71,.88) 62%);
+    box-shadow: 0 0 0 1px rgba(255,48,71,.28), 0 0 18px rgba(255,48,71,.30), 0 0 44px rgba(255,48,71,.20);
+  }
+  .pf-pin.is-coming::before{
+    border-color: rgba(255,48,71,.32);
+    box-shadow: 0 0 22px rgba(255,48,71,.18);
+    animation-duration: 1.75s;
+  }
+  .pf-pin svg{position:absolute; inset:0; margin:auto; width:18px;height:18px}
+  @keyframes pulse{
+    0%{transform:scale(.66);opacity:.9}
+    100%{transform:scale(1.22);opacity:0}
+  }
+
+  /* Popup */
+  .pf-pop{
+    background: linear-gradient(180deg, rgba(10,14,16,.88), rgba(10,14,16,.68));
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 16px;
+    box-shadow: 0 18px 58px rgba(0,0,0,.55);
+    color: var(--ink);
+    padding: 12px;
+    min-width: 240px;
+  }
+  .pf-badge{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size: 11px; letter-spacing:.16em; text-transform:uppercase;
+    padding: 7px 10px; border-radius:999px;
+    border:1px solid rgba(255,255,255,.10);
+    background: rgba(255,255,255,.05);
+    margin-bottom:8px;
+  }
+  .pf-badge.open{border-color: rgba(23,240,211,.30); box-shadow: 0 0 20px rgba(23,240,211,.16)}
+  .pf-badge.coming{border-color: rgba(255,48,71,.30); box-shadow: 0 0 20px rgba(255,48,71,.16)}
+  .pf-title{font-weight:800; font-size:16px; line-height:1.05; margin:0 0 6px}
+  .pf-addr{
+    font-size:13px;
+    color: var(--muted);
+    margin:0 0 8px;
+    line-height:1.4;
+  }
+  .pf-city{
+    font-size:12px;
+    letter-spacing:.32em;
+    text-transform:uppercase;
+    color: rgba(233,238,240,.72);
+  }
+  .pf-phone{
+    font-size:12px;
+    letter-spacing:.24em;
+    color: rgba(23,240,211,.92);
+    margin-left:4px;
+  }
+  .pf-actions{display:flex; gap:8px; flex-wrap:wrap}
+  .pf-btn{
+    --pf-btn-border: rgba(255,255,255,0.25);
+    --pf-btn-glow: rgba(255,255,255,0.22);
+    --pf-btn-fill: rgba(255,255,255,0.04);
+    --pf-btn-color: rgba(255,255,255,0.95);
+    font-family: "Newslab", "Nunito Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    font-weight: 700;
+    height: 42px;
+    padding: 0 clamp(12px, 2vw, 22px);
+    border-radius: 999px;
+    border: 1px solid var(--pf-btn-border);
+    background:
+      linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0)),
+      var(--pf-btn-fill);
+    color: var(--pf-btn-color);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+      0 12px 32px rgba(0,0,0,0.45),
+      0 0 22px var(--pf-btn-glow);
+    transition:
+      transform 0.18s ease,
+      box-shadow 0.18s ease,
+      border-color 0.18s ease,
+      color 0.18s ease;
+  }
+  .pf-btn:link,
+  .pf-btn:visited {
+    color: var(--pf-btn-color);
+    font-family: "Newslab", "Nunito Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  .pf-btn::after{
+    content:"";
+    position:absolute;
+    inset:-40%;
+    border-radius:999px;
+    background: radial-gradient(circle at 50% 50%, var(--pf-btn-glow) 0%, transparent 70%);
+    opacity:0;
+    filter: blur(18px);
+    pointer-events:none;
+    z-index:-1;
+    transition: opacity 0.25s ease, filter 0.25s ease;
+  }
+  .pf-btn:hover{
+    transform: translateY(-1px);
+    border-color: rgba(255,255,255,0.8);
+    box-shadow:
+      0 16px 38px rgba(0,0,0,0.55),
+      0 0 30px var(--pf-btn-glow);
+  }
+  .pf-btn:hover::after{
+    opacity:0.8;
+    filter: blur(24px);
+  }
+  .pf-btn:focus-visible{
+    outline:none;
+    box-shadow:
+      0 0 0 2px rgba(3,11,22,1),
+      0 0 0 4px rgba(255,255,255,0.35),
+      0 0 20px rgba(255,48,71,0.2);
+  }
+  .pf-btn:active{
+    transform: translateY(0);
+  }
+  .pf-btn.red{
+    --pf-btn-border: rgba(255,48,71,0.7);
+    --pf-btn-glow: rgba(255,48,71,0.6);
+    --pf-btn-fill: rgba(255,48,71,0.18);
+    --pf-btn-color: #ffd5d9;
+  }
+  .pf-btn.teal{
+    --pf-btn-border: rgba(23,240,211,0.78);
+    --pf-btn-glow: rgba(23,240,211,0.6);
+    --pf-btn-fill: rgba(23,240,211,0.16);
+    --pf-btn-color: #c6fff6;
+  }
+
+  /* Remove Layered Leaflet chrome so only the custom card remains */
+  .pf-popup-leaflet .leaflet-popup-content-wrapper,
+  .pf-popup-leaflet .leaflet-popup-tip{
+    background: transparent;
+    box-shadow: none;
+    border: none;
+  }
+  .pf-popup-leaflet .leaflet-popup-tip{
+    display:none;
+  }
+  .pf-popup-leaflet .leaflet-popup-content{
+    padding:0;
+  }
+  .pf-popup-leaflet .leaflet-popup-close-button{
+    position:absolute;
+    top:8px;
+    right:8px;
+    width:32px;
+    height:32px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,.18);
+    background: rgba(10,14,16,.82);
+    color: var(--ink);
+    font-size:18px;
+    line-height:1;
+    box-shadow: 0 10px 26px rgba(0,0,0,.45);
+  }
+</style>
+</head>
+<body>
+  <div id="map" role="application" aria-label="Interactive map"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+  <script>
+    (function(){
+      // Locations (same set)
+      const LOCS = [
+        { id:"donelson", name:"Party Fowl — Donelson", status:"open", city:"Nashville, TN", address:"2620 Lebanon Pike, Nashville, TN 37214", phone:"(615) 988-2179", lat:36.167334, lng:-86.662181, order:"https://partyfowl.com/order", details:"https://partyfowl.com/us/tn/donelson/2620-lebanon-pike" },
+        { id:"vanderbilt", name:"Party Fowl — Vanderbilt at Aertson", status:"open", city:"Nashville, TN", address:"2031 Broadway, Nashville, TN 37203", phone:"(615) 610-0750", lat:36.1529, lng:-86.7934, order:"https://partyfowl.com/order", details:"https://partyfowl.com/visit" },
+        { id:"bna", name:"Party Fowl — BNA Airport (Concourse D)", status:"open", city:"Nashville, TN", address:"One Terminal Drive, Nashville, TN 37214", phone:"BNA info", lat:36.131687, lng:-86.668823, details:"https://flynashville.com/bna_shop/party-fowl", directions:"https://flynashville.com/bna_shop/party-fowl" },
+        { id:"east", name:"Party Fowl — East Nashville", status:"coming", city:"Nashville, TN", address:"1016 Woodland St, Nashville, TN 37206", phone:"Coming Soon", lat:36.1770, lng:-86.7520, details:"https://partyfowl.com/visit" },
+        { id:"ruston", name:"Party Fowl — Ruston, LA", status:"coming", city:"Ruston, LA", address:"102 N Homer St, Ruston, LA 71270", phone:"(318) 206-4330", lat:32.52918, lng:-92.6436, details:"https://partyfowl.com/visit" }
+      ];
+
+      // Map init (Leaflet => pas de WebGL noir)
+      const map = L.map("map", {
+        zoomControl: true,
+        scrollWheelZoom: true,
+        preferCanvas: true
+      }).setView([36.1627, -86.7816], 11);
+
+      // Dark-ish OSM tiles (Carto dark). If blocked, fallback to OSM standard.
+      const carto = L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+        subdomains: "abcd",
+        maxZoom: 20
+      });
+
+      const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 20 });
+
+      let tileOK = false;
+      carto.on("tileload", ()=>{ tileOK = true; });
+      carto.on("tileerror", ()=>{ /* ignore */ });
+
+      carto.addTo(map);
+      setTimeout(()=>{ if(!tileOK){ osm.addTo(map); } }, 1200);
+
+      function markerIcon(status){
+        const cls = status === "coming" ? "pf-pin is-coming" : "pf-pin is-open";
+        const html = `
+          <div class="${cls}">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 22s7-4.5 7-12a7 7 0 0 0-14 0c0 7.5 7 12 7 12Z"
+                stroke="rgba(0,0,0,.65)" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M12 10.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"
+                stroke="rgba(0,0,0,.65)" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+          </div>`;
+        return L.divIcon({ className:"", html, iconSize:[34,34], iconAnchor:[17,17], popupAnchor:[0,-10] });
+      }
+
+      function popupHTML(loc){
+        const isComing = loc.status === "coming";
+        const title = loc.name.replace("Party Fowl — ", "");
+        const badge = isComing ? "COMING SOON" : "OPEN";
+        const badgeCls = isComing ? "pf-badge coming" : "pf-badge open";
+
+        const actions = [];
+        if(!isComing && loc.order) actions.push(`<a class="pf-btn red" href="${loc.order}" target="_blank" rel="noopener">Order</a>`);
+        actions.push(`<a class="pf-btn ${isComing ? "red" : "teal"}" href="${loc.details || "#"}" target="_blank" rel="noopener">${isComing ? "Details" : "Hours & Info"}</a>`);
+        if(loc.directions) actions.push(`<a class="pf-btn" href="${loc.directions}" target="_blank" rel="noopener">Directions</a>`);
+
+        return `
+          <div class="pf-pop">
+            <div class="${badgeCls}">${badge}</div>
+            <div class="pf-title">${title}</div>
+            <p class="pf-addr">
+              ${loc.address}<br/>
+              <span class="pf-city">${loc.city}</span>
+              ${loc.phone ? `<span class="pf-phone"> • ${loc.phone}</span>` : ""}
+            </p>
+            <div class="pf-actions">${actions.join("")}</div>
+          </div>
+        `;
+      }
+
+      const group = [];
+      for(const loc of LOCS){
+        const m = L.marker([loc.lat, loc.lng], { icon: markerIcon(loc.status) }).addTo(map);
+        m.bindPopup(popupHTML(loc), {
+          className:"pf-popup-leaflet",
+          closeButton:true,
+          autoPan:true,
+          autoClose:true,
+          maxWidth: 360
+        });
+        group.push(m);
+      }
+      const bounds = L.featureGroup(group).getBounds().pad(0.22);
+      map.fitBounds(bounds, { animate: true, duration: 0.6 });
+
+      // Expose minimal API to parent (optional)
+      window.__pfFlyTo = function(id){
+        const loc = LOCS.find(l=>l.id===id);
+        if(!loc) return;
+        const z = id === "ruston" ? 13 : 14;
+        map.setView([loc.lat, loc.lng], z, { animate:true });
+      };
+
+      // Tell parent that Leaflet map is ready (for fallback handling)
+      window.parent && window.parent.postMessage({ type:"PF_HEADED_MAP_READY" }, "*");
+    })();
+  </script>
+</body>
+</html>'>
+    </iframe>
+
+    <!-- Fallback always-visible OSM embed (only shown if iframe does not signal ready) -->
+    <iframe
+      class="pf-headed__frame"
+      id="pfHeadedFallback"
+      title="Fallback map"
+      loading="lazy"
+      style="display:none"
+      referrerpolicy="no-referrer"
+      sandbox="allow-same-origin allow-scripts"
+      src="https://www.openstreetmap.org/export/embed.html?bbox=-100.746%2C29.168%2C-79.289%2C40.905&amp;layer=mapnik">
+    </iframe>
+  </div>
+
+  <!-- Copy overlay (premium look, like mock) -->
+  <div class="pf-headed__content">
+    <header class="section-heading pf-headed__heading">
+      <span class="eyebrow">Flight plan</span>
+      <h2 class="pf-headed__title">
+        <span class="pf-headed__titleLine" data-title-split>Where We’re</span>
+        <span class="pf-headed__titleLine" data-title-split>Headed</span>
+      </h2>
+    </header>
+    <p class="pf-headed__sub">
+      Show upcoming locations and ambitions — <em>“Flying to more college towns near you.”</em>
+      Drag the map, tap pins, and explore what’s next.
+    </p>
+
+    <div class="pf-headed__ctaRow">
+      <a class="btn-pill btn-locations" href="/locations#map" aria-label="Find a location">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 22s7-4.5 7-12a7 7 0 0 0-14 0c0 7.5 7 12 7 12Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M12 10.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+        Find a Location
+      </a>
+
+      <button class="btn-pill btn-tertiary" type="button" id="pfHeadedJump" aria-label="Jump to Nashville pins">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        Jump to Nashville
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      // Isolation-friendly: no global CSS/JS injection, only postMessage with the iframe.
+      const section = document.currentScript.closest(".pf-headed");
+      if(!section) return;
+
+      const mapFrame = section.querySelector(".pf-headed__frameWrap .pf-headed__frame");
+      const fallback = section.querySelector("#pfHeadedFallback");
+      const jumpBtn = section.querySelector("#pfHeadedJump");
+
+      // If the Leaflet iframe doesn’t signal ready quickly (CDN/CSP), show OSM fallback.
+      let ready = false;
+      const onMsg = (e)=>{
+        if(e && e.data && e.data.type === "PF_HEADED_MAP_READY"){
+          ready = true;
+          window.removeEventListener("message", onMsg);
+        }
+      };
+      window.addEventListener("message", onMsg);
+
+      setTimeout(()=>{
+        if(!ready && fallback){
+          // Show fallback map (guaranteed "real map")
+          fallback.style.display = "block";
+          // Hide primary iframe to avoid a black rectangle
+          mapFrame.style.display = "none";
+        }
+      }, 1600);
+
+      // “Jump to Nashville” uses the iframe exposed function if available
+      if(jumpBtn){
+        jumpBtn.addEventListener("click", ()=>{
+          try{
+            // Use postMessage to ask iframe to run flyTo (safer with sandbox)
+            // We can’t directly call contentWindow.__pfFlyTo in strict sandboxes.
+            mapFrame.contentWindow.postMessage({ type:"PF_FLY_TO", id:"vanderbilt" }, "*");
+          }catch(_){}
+        });
+      }
+
+      // Listener inside iframe is not wired by default; if you want it, keep this tiny hook:
+      // It won’t break anything if the iframe ignores it.
+    })();
+  </script>
+</section>

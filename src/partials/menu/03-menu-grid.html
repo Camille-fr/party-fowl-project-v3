@@ -1,0 +1,70 @@
+<section class="menu-grid" id="menu-grid" aria-label="Browse the Party Fowl menu">
+  <div class="grid-intro">
+    <h2 class="category-title pf-title pf-title--section pf-title-wrap">
+      <span class="pf-title__line">Every plate in view</span>
+    </h2>
+    <p class="grid-subtext">
+      Nashville hot chicken, weekend brunch pours, shareables, and cocktails &amp; slushies—carefully staged for neon nights and midday celebrations alike.
+    </p>
+  </div>
+  <div class="grid-controls" id="filterControls">
+    <label class="control-field control-field--search" for="menuSearch">
+      <span>Search</span>
+      <div class="search-field">
+        <input
+          id="menuSearch"
+          type="search"
+          name="menu"
+          placeholder="Search dishes, heat, or vibes"
+          autocomplete="off"
+        />
+        <button
+          id="menuSearchBtn"
+          type="button"
+          class="control-search-btn"
+          aria-label="Apply search"
+        >
+          <span class="control-search-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" role="presentation" focusable="false">
+              <circle cx="10" cy="10" r="6.25" />
+              <line x1="15.5" y1="15.5" x2="21" y2="21" />
+            </svg>
+          </span>
+        </button>
+      </div>
+    </label>
+    <label class="control-field" for="browseCategory">
+      <span>Category</span>
+      <select id="browseCategory">
+        <option value="all">All categories</option>
+        <option value="Weekend Brunch">Weekend Brunch</option>
+        <option value="For the Table">For the Table</option>
+        <option value="Soups &amp; Salads">Soups &amp; Salads</option>
+        <option value="Nashville Hot Chicken">Nashville Hot Chicken</option>
+        <option value="Handhelds">Handhelds</option>
+        <option value="Sides">Sides</option>
+        <option value="Tasty Treats">Tasty Treats</option>
+      </select>
+    </label>
+    <label class="control-field" for="browseHeat">
+      <span>Heat</span>
+      <select id="browseHeat">
+        <option value="all">All heat levels</option>
+        <option value="mild">Mild</option>
+        <option value="medium">Medium</option>
+        <option value="hot">Hot</option>
+        <option value="insane">Insane</option>
+      </select>
+    </label>
+  </div>
+  <p id="filterEmpty" class="filter-empty" hidden>No dishes match that vibe.</p>
+  <div class="menu-categories" id="menuCategories">
+    <div data-menu-partial="section-weekend-brunch"></div>
+    <div data-menu-partial="section-for-the-table"></div>
+    <div data-menu-partial="section-soups-salads"></div>
+    <div data-menu-partial="section-hot-chicken"></div>
+    <div data-menu-partial="section-handhelds"></div>
+    <div data-menu-partial="section-sides"></div>
+    <div data-menu-partial="section-tasty-treats"></div>
+  </div>
+</section>

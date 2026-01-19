@@ -1,0 +1,854 @@
+
+<section class="section heat" id="heat" aria-labelledby="heat-title">
+  <style>
+    /* =============================
+       ABOUT / HEAT (video scrub)
+       Self-contained styling so this partial previews cleanly.
+       ============================= */
+
+    :root {
+      --heading-gutter: clamp(22px, 6vw, 120px);
+      --heading-red: #d51f26;
+      --heading-red-glow: 0 0 18px rgba(213,31,38,.55);
+      --muted: rgba(243,243,239,.82);
+    }
+
+    .section.heat {
+      position: relative;
+      width: 100%;
+      padding: clamp(56px, 7vw, 110px) 0;
+      color: rgba(255,255,255,.92);
+      background: #000;
+      overflow: hidden;
+    }
+
+    .heat .heat-neon {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 1px;
+      pointer-events: none;
+      z-index: 3;
+      background: rgba(255,255,255,.92);
+      box-shadow:
+        0 0 18px rgba(255,255,255,.38),
+        0 0 32px rgba(255,255,255,.15);
+      opacity: .9;
+    }
+
+    .heat .heat-neon--top {
+      top: 0;
+    }
+
+    .heat .heat-neon--bottom {
+      bottom: 0;
+    }
+
+    .heat::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      z-index: 0;
+      background-image:
+        radial-gradient(circle at 30% 20%, rgba(255,255,255,.06) 0 1px, transparent 2px),
+        radial-gradient(circle at 70% 60%, rgba(255,255,255,.05) 0 1px, transparent 2px),
+        radial-gradient(circle at 50% 90%, rgba(255,255,255,.035) 0 1px, transparent 2px);
+      background-size: 260px 260px;
+      opacity: .55;
+      pointer-events: none;
+      mix-blend-mode: overlay;
+      filter: blur(.2px);
+    }
+    .heat::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, .96) 0%, rgba(0, 0, 0, 0) 65%),
+        linear-gradient(0deg, rgba(0, 0, 0, .96) 0%, rgba(0, 0, 0, 0) 65%);
+      background-repeat: no-repeat, no-repeat;
+      background-size: 100% 32%, 100% 32%;
+      background-position: top, bottom;
+      z-index: 1;
+    }
+
+    .heat .section-content {
+      position: relative;
+      width: min(1320px, 100%);
+      max-width: 1320px;
+      margin: 0;
+      margin-right: auto;
+      padding-inline: var(--heading-gutter);
+      z-index: 2;
+    }
+
+    .heat .section-heading {
+      display: grid;
+      gap: 12px;
+      max-width: 920px;
+      margin: 0 0 18px;
+      text-align: left;
+      align-items: flex-start;
+    }
+
+    .heat .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Adrenaline', Impact, sans-serif;
+      font-size: clamp(18px, 1.1vw, 22px);
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--heading-red);
+      text-shadow: var(--heading-red-glow);
+      margin: 0;
+      opacity: .95;
+    }
+
+    .heat .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(213,31,38,.95), rgba(213,31,38,.35));
+      box-shadow: var(--heading-red-glow);
+    }
+
+    .heat h2 {
+      margin: 0;
+      font-family: 'AshwoodExtraBold', Impact, sans-serif;
+      font-size: clamp(38px, 4.6vw, 72px);
+      line-height: 1.02;
+      letter-spacing: .01em;
+      text-shadow: 0 1px 0 rgba(0,0,0,.35);
+    }
+
+    .heat .pf-title {
+      font-size: clamp(38px, 4.6vw, 72px);
+      line-height: 1.02;
+      letter-spacing: .01em;
+      color: rgba(255,255,255,.96);
+      text-wrap: balance;
+      text-transform: none;
+    }
+
+    .heat .pf-title__line,
+    .heat .pf-title__line--accent {
+      color: rgba(255,255,255,.96) !important;
+    }
+
+    .heat .pf-title__line {
+      display: inline;
+    }
+
+    .heat .heat-lede {
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(15px, 1.2vw, 18px);
+      line-height: 1.7;
+      max-width: 68ch;
+    }
+
+    /* Core layout: full-bleed feel but still aligned to page */
+    .heat-stage {
+      position: relative;
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      gap: 18px;
+      justify-items: center;
+    }
+
+    .heat-stage__visual,
+    .heat-stage__controls {
+      width: min(1100px, 100%);
+    }
+
+    .heat-stage__visual {
+      display: flex;
+      justify-content: center;
+    }
+
+    .heat-stage__controls {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: stretch;
+      width: 100%;
+    }
+
+    .heat-mobile-readout {
+      display: none;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 16px;
+      padding: 14px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow:
+        0 12px 32px rgba(0, 0, 0, 0.45),
+        0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+    }
+
+    .heat-mobile-readout__name {
+      margin: 0;
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .heat-mobile-readout__tag {
+      margin: 6px 0 0;
+      font-size: 0.85rem;
+      letter-spacing: 0.22em;
+      color: rgba(255, 255, 255, 0.78);
+      text-transform: uppercase;
+    }
+
+    .heat-mobile-readout__desc {
+      margin: 8px 0 0;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .heat-video-wrap {
+      position: relative;
+      width: min(1100px, 100%);
+      border-radius: 18px;
+      overflow: hidden;
+      /* No “card” frame: this is just for rounding + masking smoke edges */
+      background: #000;
+    }
+
+    .heat-video-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg,
+          rgba(0,0,0,.55) 0%,
+          rgba(0,0,0,.18) 10%,
+          rgba(0,0,0,0) 22%,
+          rgba(0,0,0,0) 78%,
+          rgba(0,0,0,.18) 90%,
+          rgba(0,0,0,.55) 100%
+        );
+      mix-blend-mode: multiply;
+    }
+
+    .heat-video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: #000;
+      border: 0;
+      outline: 0;
+      box-shadow:
+        0 18px 60px rgba(0, 0, 0, .6);
+    }
+
+    /* Live label overlay */
+    .heat-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: grid;
+      align-items: end;
+      padding: 18px;
+      background:
+        radial-gradient(900px 340px at 50% 110%, rgba(0,0,0,.72), transparent 70%);
+    }
+
+    .heat-badge {
+      width: min(560px, 100%);
+      border-radius: 14px;
+      padding: 12px 14px;
+      backdrop-filter: blur(8px);
+      background: rgba(0,0,0,.36);
+      box-shadow:
+        0 10px 40px rgba(0,0,0,.45),
+        0 0 0 1px rgba(255,255,255,.08) inset;
+    }
+
+    .heat-badge__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .heat-badge__label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      font-size: 12px;
+      color: rgba(255,255,255,.92);
+    }
+
+    .heat-badge__pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 26px;
+      padding: 0 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      color: rgba(0,0,0,.92);
+      background: rgba(170, 246, 255, .92);
+      box-shadow: 0 0 16px rgba(0, 220, 255, .28);
+      white-space: nowrap;
+    }
+
+    .heat-badge__note {
+      margin: 0;
+      color: rgba(255,255,255,.76);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    /* Scrubber */
+    .heat-controls {
+      width: min(1100px, 100%);
+      display: grid;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .heat-scrub {
+      width: 100%;
+      display: grid;
+      gap: 10px;
+    }
+
+    .heat-scrub__row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: rgba(255,255,255,.72);
+      font-size: 12px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .heat-scrub__markers {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      align-items: start;
+      text-align: center;
+      margin-top: -2px;
+      user-select: none;
+    }
+
+    .heat-marker {
+      display: grid;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .heat-marker__dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      margin: 0 auto;
+      background: rgba(255,255,255,.22);
+      box-shadow: 0 0 0 1px rgba(255,255,255,.18) inset;
+      transition: transform .18s ease, background-color .18s ease, box-shadow .18s ease;
+    }
+
+    .heat-marker__label {
+      font-size: 11px;
+      color: rgba(255,255,255,.66);
+      letter-spacing: .02em;
+      line-height: 1.15;
+    }
+
+    .heat-marker.is-active .heat-marker__dot {
+      background: rgba(170, 246, 255, .96);
+      box-shadow: 0 0 18px rgba(0, 220, 255, .34);
+      transform: scale(1.15);
+    }
+
+    .heat-marker.is-active .heat-marker__label {
+      color: rgba(255,255,255,.92);
+    }
+
+    /* Range styling (WebKit + Firefox) */
+    .heat-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 26px;
+      background: transparent;
+      margin: 0;
+    }
+
+    .heat-range:focus {
+      outline: none;
+    }
+
+    .heat-range::-webkit-slider-runnable-track {
+      height: 4px;
+      border-radius: 999px;
+      background:
+        linear-gradient(90deg,
+          rgba(170,246,255,.12) 0%,
+          rgba(170,246,255,.24) 35%,
+          rgba(255,120,120,.26) 65%,
+          rgba(255,70,70,.30) 100%);
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,.10) inset,
+        0 0 20px rgba(0,220,255,.12);
+    }
+
+    .heat-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      margin-top: -5px;
+      border-radius: 50%;
+      background: rgba(170,246,255,.98);
+      box-shadow:
+        0 0 0 2px rgba(0,0,0,.55),
+        0 0 22px rgba(0,220,255,.34);
+      cursor: ew-resize;
+    }
+
+    .heat-range:active::-webkit-slider-thumb {
+      box-shadow:
+        0 0 0 2px rgba(0,0,0,.55),
+        0 0 30px rgba(0,220,255,.42);
+    }
+
+    .heat-range::-moz-range-track {
+      height: 4px;
+      border-radius: 999px;
+      background:
+        linear-gradient(90deg,
+          rgba(170,246,255,.12) 0%,
+          rgba(170,246,255,.24) 35%,
+          rgba(255,120,120,.26) 65%,
+          rgba(255,70,70,.30) 100%);
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,.10) inset,
+        0 0 20px rgba(0,220,255,.12);
+    }
+
+    .heat-range::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(170,246,255,.98);
+      box-shadow:
+        0 0 0 2px rgba(0,0,0,.55),
+        0 0 22px rgba(0,220,255,.34);
+      cursor: ew-resize;
+    }
+
+    .heat-help {
+      margin: 6px 0 0;
+      text-align: left;
+      color: rgba(255,255,255,.62);
+      font-size: 13px;
+      line-height: 1.5;
+      max-width: 900px;
+    }
+
+    /* Responsive */
+    @media (max-width: 720px) {
+      .heat .section-heading {
+        align-items: center;
+        text-align: center;
+      }
+      .heat-help {
+        text-align: center;
+        margin: 6px auto 0;
+      }
+      .heat h2,
+      .heat .pf-title {
+        font-size: clamp(30px, 8vw, 40px);
+        text-align: center;
+        white-space: normal;
+      }
+      .heat .section-content { width: calc(100% - 30px); }
+      .heat .section-heading { margin-bottom: 18px; }
+      .heat-video-wrap { border-radius: 14px; }
+      .heat-overlay { padding: 12px; }
+      .heat-badge { padding: 10px 12px; }
+      .heat-stage__controls {
+        gap: 12px;
+      }
+      .heat-mobile-readout {
+        display: grid;
+      }
+      .heat-controls {
+        width: 100%;
+      }
+      .heat-scrub__row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .heat-scrub__markers {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 10px;
+        padding: 6px 0 8px;
+        overflow-x: auto;
+        scroll-snap-type: x proximity;
+        grid-template-columns: none;
+        justify-content: flex-start;
+      }
+      .heat-scrub__markers::-webkit-scrollbar {
+        height: 6px;
+      }
+      .heat-scrub__markers::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 999px;
+      }
+      .heat-marker {
+        flex: 0 0 auto;
+        min-width: 120px;
+        padding: 11px 12px;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        background: rgba(0, 0, 0, 0.35);
+        justify-content: center;
+        scroll-snap-align: start;
+      }
+      .heat-marker__dot {
+        width: 12px;
+        height: 12px;
+      }
+      .heat-marker.is-active {
+        background: rgba(170, 246, 255, 0.12);
+        border-color: rgba(170, 246, 255, 0.6);
+        box-shadow: 0 0 20px rgba(0, 220, 255, 0.25);
+      }
+      .heat-marker__label {
+        font-size: 0.82rem;
+        text-align: center;
+      }
+      .heat-range {
+        height: 26px;
+        border-radius: 999px;
+      }
+      .heat-marker:nth-child(5) {
+        grid-column: unset;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .heat .section-content {
+        width: calc(100% - 32px);
+        max-width: none;
+        padding-inline: 16px;
+      }
+      .heat-stage {
+        gap: 12px;
+      }
+      .heat-video-wrap {
+        width: 100%;
+        border-radius: 12px;
+      }
+      .heat-overlay {
+        padding: 10px;
+      }
+      .heat-badge {
+        padding: 10px 12px;
+        font-size: 0.75rem;
+      }
+      .heat-controls {
+        gap: 8px;
+      }
+      .heat-stage__controls {
+        gap: 10px;
+      }
+      .heat-mobile-readout {
+        padding: 12px 14px;
+        border-radius: 12px;
+      }
+      .heat-scrub__row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .heat-scrub__markers {
+        gap: 8px;
+        padding: 4px 0 6px;
+      }
+      .heat-marker {
+        min-width: 100px;
+        padding: 10px 10px;
+      }
+      .heat-marker__label {
+        font-size: 0.78rem;
+      }
+      .heat-range {
+        height: 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .heat-marker__dot { transition: none; }
+    }
+  </style>
+
+  <span class="heat-neon heat-neon--top" aria-hidden="true"></span>
+  <span class="heat-neon heat-neon--bottom" aria-hidden="true"></span>
+
+  <div class="section-content">
+    <header class="section-heading">
+      <p class="eyebrow">What is Nashville hot chicken?</p>
+      <h2 class="pf-title pf-title--section pf-title-wrap" id="heat-title">
+        <span class="pf-title__line" data-title-split>Pick your heat level.</span>
+      </h2>
+      <p class="heat-lede">Drag the slider. The pepper gets meaner, the flavor gets louder. Your order stays exactly the kind of chaotic you intended.</p>
+    </header>
+
+    <div class="heat-stage" data-heat-stage>
+      <div class="heat-stage__visual">
+        <div class="heat-video-wrap">
+          <video
+            class="heat-video"
+            data-heat-video
+            preload="metadata"
+            playsinline
+            muted
+            aria-label="Heat level preview video"
+          >
+            <source src="../assets/img/about/Heat/Heat01.mp4" type="video/mp4" />
+          </video>
+
+          <div class="heat-overlay" aria-hidden="false">
+            <div class="heat-badge" role="status" aria-live="polite" aria-atomic="true">
+              <div class="heat-badge__top">
+                <span class="heat-badge__label">
+                  <span aria-hidden="true">🌶️</span>
+                  <span data-heat-name>Medium</span>
+                </span>
+                <span class="heat-badge__pill" data-heat-tag>Balanced kick</span>
+              </div>
+              <p class="heat-badge__note" data-heat-desc>Great for first-timers who still want to feel something.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="heat-stage__controls">
+        <div class="heat-mobile-readout" aria-live="polite">
+          <p class="heat-mobile-readout__name" data-heat-name-mobile>Medium</p>
+          <p class="heat-mobile-readout__tag" data-heat-tag-mobile>Balanced kick</p>
+          <p class="heat-mobile-readout__desc" data-heat-desc-mobile>Great for first-timers who still want to feel something.</p>
+        </div>
+
+        <div class="heat-controls" aria-label="Heat scrubber controls">
+          <div class="heat-scrub">
+            <div class="heat-scrub__row">
+              <span>Less heat</span>
+              <span>More heat</span>
+            </div>
+            <input
+              class="heat-range"
+              type="range"
+              min="0"
+              max="100"
+              step="0.1"
+              value="35"
+              data-heat-range
+              aria-label="Heat level scrubber"
+            />
+
+            <div class="heat-scrub__markers" role="list" aria-label="Heat levels">
+              <button type="button" class="heat-marker" data-heat-jump="0" role="listitem">
+                <span class="heat-marker__dot" aria-hidden="true"></span>
+                <span class="heat-marker__label">Mild</span>
+              </button>
+              <button type="button" class="heat-marker is-active" data-heat-jump="35" role="listitem">
+                <span class="heat-marker__dot" aria-hidden="true"></span>
+                <span class="heat-marker__label">Medium</span>
+              </button>
+              <button type="button" class="heat-marker" data-heat-jump="55" role="listitem">
+                <span class="heat-marker__dot" aria-hidden="true"></span>
+                <span class="heat-marker__label">Hot</span>
+              </button>
+              <button type="button" class="heat-marker" data-heat-jump="75" role="listitem">
+                <span class="heat-marker__dot" aria-hidden="true"></span>
+                <span class="heat-marker__label">Damn Hot</span>
+              </button>
+              <button type="button" class="heat-marker" data-heat-jump="100" role="listitem">
+                <span class="heat-marker__dot" aria-hidden="true"></span>
+                <span class="heat-marker__label">Poultrygeist</span>
+              </button>
+            </div>
+          </div>
+
+          <p class="heat-help">Tip: scrub slowly near the end. That last level is for people who enjoy consequences.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const stage = document.querySelector('[data-heat-stage]');
+      if (!stage) return;
+
+      const video = stage.querySelector('[data-heat-video]');
+      const range = stage.querySelector('[data-heat-range]');
+
+      const nameEl = stage.querySelector('[data-heat-name]');
+      const tagEl = stage.querySelector('[data-heat-tag]');
+      const descEl = stage.querySelector('[data-heat-desc]');
+      const nameMobileEl = stage.querySelector('[data-heat-name-mobile]');
+      const tagMobileEl = stage.querySelector('[data-heat-tag-mobile]');
+      const descMobileEl = stage.querySelector('[data-heat-desc-mobile]');
+      const markers = Array.from(stage.querySelectorAll('.heat-marker'));
+
+      // Heat levels: keep these aligned with the site copy.
+      // If you later swap to exact Party Fowl names, just update this array.
+      const levels = [
+        {
+          name: 'Mild',
+          tag: 'Friendly glow',
+          desc: 'All flavor, no fear. Perfect if you want Nashville vibes without the sweat.',
+          at: 0,
+        },
+        {
+          name: 'Medium',
+          tag: 'Balanced kick',
+          desc: 'The crowd-pleaser. You feel it, you love it, you keep your dignity.',
+          at: 35,
+        },
+        {
+          name: 'Hot',
+          tag: 'Nashville tempo',
+          desc: 'Now we’re talking. Crisp, saucy, and loud enough to be memorable.',
+          at: 55,
+        },
+        {
+          name: 'Damn Hot',
+          tag: 'Tear-ready blaze',
+          desc: 'Heat with a warning label. Pair it with a drink and a plan.',
+          at: 75,
+        },
+        {
+          name: 'Poultrygeist',
+          tag: 'Ghost smoke',
+          desc: 'Maximum heat. Minimum regret is not guaranteed.',
+          at: 100,
+        },
+      ];
+
+      let duration = 0;
+      let raf = null;
+
+      function clamp(n, min, max) {
+        return Math.min(max, Math.max(min, n));
+      }
+
+      function setActiveMarker(val) {
+        const nearest = levels.reduce((best, lvl, idx) => {
+          const d = Math.abs(val - lvl.at);
+          return d < best.d ? { idx, d } : best;
+        }, { idx: 0, d: Infinity }).idx;
+
+        markers.forEach((m, i) => m.classList.toggle('is-active', i === nearest));
+
+        const lvl = levels[nearest];
+        if (nameEl) nameEl.textContent = lvl.name;
+        if (tagEl) tagEl.textContent = lvl.tag;
+        if (descEl) descEl.textContent = lvl.desc;
+        if (nameMobileEl) nameMobileEl.textContent = lvl.name;
+        if (tagMobileEl) tagMobileEl.textContent = lvl.tag;
+        if (descMobileEl) descMobileEl.textContent = lvl.desc;
+        if (range) {
+          range.setAttribute('aria-valuetext', `${lvl.name} heat level`);
+        }
+      }
+
+      function scrubToPercent(pct) {
+        if (!video || !duration) return;
+        const t = (clamp(pct, 0, 100) / 100) * duration;
+        video.currentTime = t;
+      }
+
+      function onRangeInput() {
+        const val = parseFloat(range.value || '0');
+        setActiveMarker(val);
+        scrubToPercent(val);
+      }
+
+      // Make marker clicks jump the range and time.
+      markers.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const jump = parseFloat(btn.getAttribute('data-heat-jump') || '0');
+          range.value = String(jump);
+          onRangeInput();
+        });
+      });
+
+      // iOS needs a user gesture to play; we don't autoplay audio anyway.
+      // We'll keep it paused and only scrub frames.
+      function safePause() {
+        try { video.pause(); } catch (e) {}
+      }
+
+      function pauseWhileScrubbing() {
+        safePause();
+      }
+
+      // When metadata is ready, lock duration and set initial frame.
+      video.addEventListener('loadedmetadata', () => {
+        duration = video.duration || 0;
+        safePause();
+        onRangeInput();
+      });
+
+      // If range is dragged quickly, keep updates smooth.
+      range.addEventListener('pointerdown', pauseWhileScrubbing);
+      range.addEventListener('touchstart', pauseWhileScrubbing, { passive: true });
+
+      range.addEventListener('input', () => {
+        if (raf) cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(onRangeInput);
+      });
+
+      range.addEventListener('change', onRangeInput);
+
+      // Ensure we start at a sane value even if metadata is slow.
+      setActiveMarker(parseFloat(range.value || '0'));
+
+      // Optional: click anywhere on the video to toggle preview play/pause.
+      // Still respects that audio is muted.
+      const videoWrap = stage.querySelector('.heat-video-wrap');
+      videoWrap.addEventListener('click', (e) => {
+        if (!duration) return;
+        // If the click originated from the range/markers area, do nothing.
+        if (e.target && (e.target.closest('.heat-controls') || e.target.closest('.heat-marker'))) return;
+        if (video.paused) {
+          video.play().catch(() => {});
+        } else {
+          safePause();
+        }
+      });
+
+      // If the video ends (because someone hit play), reset to the selected scrub position.
+      video.addEventListener('ended', () => {
+        safePause();
+        onRangeInput();
+      });
+    })();
+  </script>
+</section>

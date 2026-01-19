@@ -1,0 +1,66 @@
+:root {
+  --scroll-ambient-strength: 0.28;
+  --pf-bg: #00040a;
+  --pf-texture-a: url("../../img/home/background.png");
+  --pf-texture-b: url("../../img/home/backgg.png");
+  --pf-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cfilter id='pf-noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' seed='11'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23pf-noise)' opacity='0.18'/%3E%3C/svg%3E");
+}
+
+html {
+  background: var(--pf-bg);
+  background-color: var(--pf-bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--pf-bg);
+  background-color: var(--pf-bg);
+  color: #fdfdfd;
+  font-family: "Newslab", "Adrenaline", system-ui, sans-serif;
+  position: relative;
+  isolation: isolate;
+  overflow-x: hidden;
+  z-index: 0;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+body::before {
+  z-index: -2;
+  background:
+    radial-gradient(140% 120% at 18% 18%, rgba(125, 195, 184, 0.12), transparent 58%),
+    radial-gradient(140% 140% at 58% 24%, rgba(41, 148, 255, 0.1), transparent 62%),
+    radial-gradient(140% 160% at 32% 48%, rgba(6, 28, 60, 0.28), transparent 64%),
+    radial-gradient(140% 120% at 78% 12%, rgba(244, 0, 18, 0.08), transparent 58%),
+    linear-gradient(180deg, rgba(1, 12, 32, 0.96), rgba(1, 4, 14, 0.98) 42%, rgba(0, 0, 6, 1)),
+    var(--pf-texture-a);
+  background-size: 140% 140%, 140% 140%, 150% 150%, 140% 140%, 100% 100%, cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: saturate(0.78) brightness(0.78);
+  transform: translateZ(0);
+}
+
+body::after {
+  opacity: 0.48;
+  background:
+    linear-gradient(160deg, rgba(4, 18, 38, 0.95), rgba(2, 8, 18, 0.98)),
+    radial-gradient(210% 180% at 20% -8%, rgba(255, 43, 91, calc(var(--scroll-ambient-strength, 0.28) * 0.24)), transparent 62%),
+    radial-gradient(190% 150% at 78% -12%, rgba(53, 240, 255, calc(var(--scroll-ambient-strength, 0.28) * 0.26)), transparent 64%),
+    radial-gradient(180% 160% at 60% 45%, rgba(25, 118, 210, 0.22), transparent 58%),
+    var(--pf-texture-b),
+    var(--pf-noise);
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat;
+  background-size: cover, 150% 150%, 150% 150%, 180% 180%, 380px 380px, 220px 220px;
+  background-position: center;
+  background-blend-mode: normal, screen, screen, screen, soft-light, normal;
+  filter: saturate(0.72) brightness(0.82);
+}
